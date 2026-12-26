@@ -168,10 +168,10 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
       <label for="lien-meet">Lien de la réunion (tu dois en être l'organisateur)</label>
       <div class="row"><div><input id="lien-meet" autocomplete="off" placeholder="https://meet.google.com/abc-defg-hij"></div><div style="flex:0 0 auto"><button id="ouvrir-meet" disabled>Ouvrir mon Meet</button></div></div>
       <p id="etat-meet" class="etat-meet"></p>
-      <label class="auto"><input type="checkbox" id="auto-meet" disabled> Mode automatique pour cette séance</label>
+      <label class="auto"><input type="checkbox" id="auto-meet" disabled> Mode automatique (se coche tout seul avec « Ouvrir mon Meet »)</label>
       <details><summary>Ce que fait le mode automatique</summary>
         <ul>
-          <li><b>Micros des participants</b> : coupés, autorisés seulement au partage (pause 40:08), puis recoupés.</li>
+          <li><b>Micros des participants</b> : coupés dès que tu entres dans la réunion, autorisés seulement au partage (pause 40:08), puis recoupés.</li>
           <li><b>Ta caméra et ton micro</b> : coupés pendant les vidéos et la méditation à partir de 17:33, rallumés aux pauses.</li>
           <li><b>Message de bienvenue</b> : envoyé au lancement de la vidéo, puis à 13:24 pour les personnes arrivées après.</li>
           <li><b>Message de fin</b> : envoyé quand tu appuies sur le bouton du souffleur, après le namaskar.</li>
@@ -2897,8 +2897,9 @@ $('heure-l').value=$('heure').value;
 $('heure-l').addEventListener('input',()=>{$('heure').value=$('heure-l').value;store.set('heure',$('heure').value);if(!store.get('txt-bienvenue',''))$('txt-bienvenue').value=TXT.bienvenue();horloge();});
 $('lien-meet').value=store.get('lienMeet','');
 $('lien-meet').addEventListener('input',()=>{store.set('lienMeet',$('lien-meet').value.trim());$('auto-meet').checked=false;seance=null;meetSt=null;dessinerMeet();});
-$('ouvrir-meet').addEventListener('click',()=>{const c=codeMeet();if(!c)return dessinerMeet();const u=$('lien-meet').value.match(/[?&]authuser=(\d+)/);window.open('https://meet.google.com/'+c+(u?'?authuser='+u[1]:''),'bbx-meet','popup,width=1100,height=750');});
-$('auto-meet').addEventListener('change',()=>{seance=autoMeet()?moi+Date.now():null;enAttente={};garder=-1;suivreMeet();});
+$('ouvrir-meet').addEventListener('click',()=>{const c=codeMeet();if(!c)return dessinerMeet();const u=$('lien-meet').value.match(/[?&]authuser=(\d+)/);window.open('https://meet.google.com/'+c+(u?'?authuser='+u[1]:''),'bbx-meet','popup,width=1100,height=750');if(extVersion&&!autoMeet()){$('auto-meet').checked=true;demarrerAuto();}});
+const demarrerAuto=()=>{seance=autoMeet()?moi+Date.now():null;enAttente={};garder=-1;suivreMeet();};
+$('auto-meet').addEventListener('change',demarrerAuto);
 function voulu(){
   const joue=!video.paused&&enCours(),ici=enCours()?pauseIci():-1;
   if(joue&&garder>=0&&prochain!==garder)garder=-1;
@@ -2928,7 +2929,8 @@ function dessinerMeet(){
   const c=codeMeet(),s=meetSt;
   $('ouvrir-meet').disabled=!c;$('verif-meet').disabled=!(extVersion&&s&&s.salle==='dedans');$('auto-meet').disabled=!(extVersion&&c);
   let t=!$('lien-meet').value.trim()?'Colle le lien de ta réunion pour commencer.':!c?SALLE.lien:!extVersion?'Lien enregistré. L\'extension Boum Buddy n\'est pas installée dans ce Chrome : dans Meet, tout se fait à la main, le souffleur te le rappelle.':s?SALLE[s.salle]||'':'Recherche de la réunion…';
-  if(s&&s.salle==='dedans'&&autoMeet()){const f=aLaMain(s);t+=f.length?' ⚠️ À faire à la main : '+f.join(', ')+'.':' Mode automatique en marche.';}
+  if(s&&s.salle==='dedans'&&autoMeet()){const f=aLaMain(s);t+=s.part==='ferme'?' Micros des participants coupés ✅':s.part==='ouvert'?' Micros des participants autorisés.':' Coupure des micros des participants…';if(f.length)t+=' ⚠️ À faire à la main : '+f.join(', ')+'.';if(s.orga===false&&s.part===null)t+=' Meet n\'affiche pas les commandes de l\'organisateur : vérifie que tu es entré avec le compte Google qui a créé la réunion.';}
+  else if(s&&s.salle==='dedans')t+=' ⚠️ Mode automatique arrêté : les micros des participants ne sont pas coupés.';
   $('etat-meet').textContent=t;$('verif-txt').textContent=avertiVerif;
 }
 /* résumé envoyé au souffleur */
