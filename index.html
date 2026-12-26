@@ -73,6 +73,11 @@ ol.plan{padding-left:20px}ol.plan li{margin:6px 0}
 .cpt button{width:56px;font-size:22px}
 .msg{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;font-size:15px;overflow-wrap:anywhere;word-break:break-word}
 #rep,.rep,.texte,.carte{overflow-wrap:anywhere}
+button:disabled{opacity:.45;cursor:default}
+.meetbox{margin:16px 0;background:#1c1c20;border:1px solid #333;border-radius:12px;padding:12px 16px}
+.meetbox h3{color:#fff;font-size:20px;margin:0 0 8px}.meetbox details{margin-top:8px}.meetbox .auto{color:#ddd}.meetbox textarea,.meetbox input[type=time]{background:#111;color:#fff;border-color:#444}
+.etat-meet{color:#bbb;margin:8px 0;overflow-wrap:anywhere}
+.meet-s{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px}.meet-s button{margin-top:10px;width:100%}.meet-s.attention{border-color:#f0a020}
 .ok{color:var(--blue);font-size:14px;margin-left:8px}
 textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px}
 .lien{margin-top:12px;font-size:15px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
@@ -158,6 +163,29 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
     </div>
     <label class="auto" style="color:#ddd"><input type="checkbox" id="net-l" checked> Relier aussi par internet (souffleur sur téléphone)</label>
     <p style="color:#aaa;margin:4px 0 0" id="etat-l">Un souffleur ouvert dans une autre fenêtre de ce Chrome se reliera tout seul.</p>
+    <div class="meetbox">
+      <h3>Ta réunion Google Meet</h3>
+      <label for="lien-meet">Lien de la réunion (tu dois en être l'organisateur)</label>
+      <div class="row"><div><input id="lien-meet" autocomplete="off" placeholder="https://meet.google.com/abc-defg-hij"></div><div style="flex:0 0 auto"><button id="ouvrir-meet" disabled>Ouvrir mon Meet</button></div></div>
+      <p id="etat-meet" class="etat-meet"></p>
+      <label class="auto"><input type="checkbox" id="auto-meet" disabled> Mode automatique pour cette séance</label>
+      <details><summary>Ce que fait le mode automatique</summary>
+        <ul>
+          <li><b>Micros des participants</b> : coupés, autorisés seulement au partage (pause 40:08), puis recoupés.</li>
+          <li><b>Ta caméra et ton micro</b> : coupés pendant les vidéos et la méditation à partir de 17:33, rallumés aux pauses.</li>
+          <li><b>Message de bienvenue</b> : envoyé au lancement de la vidéo, puis à 13:24 pour les personnes arrivées après.</li>
+          <li><b>Message de fin</b> : envoyé quand tu appuies sur le bouton du souffleur, après le namaskar.</li>
+          <li><b>Caméras des participants</b> : jamais touchées.</li>
+        </ul>
+      </details>
+      <details><summary>Heure et messages envoyés en ton nom</summary>
+        <label for="heure-l">Heure annoncée</label><input id="heure-l" type="time">
+        <label for="txt-bienvenue">Message de bienvenue</label><textarea id="txt-bienvenue" rows="3" maxlength="480"></textarea>
+        <label for="txt-fin">Message de fin</label><textarea id="txt-fin" rows="4" maxlength="480"></textarea>
+      </details>
+      <div class="row"><button id="verif-meet" disabled>Vérifier Meet</button></div>
+      <p id="verif-txt" class="etat-meet"></p>
+    </div>
     <small>Pauses automatiques à :</small>
     <ul class="stops" id="liste-stops"></ul>
     <h3 style="margin-top:24px;color:#fff;font-size:20px">Touches pendant la séance</h3>
@@ -186,6 +214,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
     <label class="auto"><input type="checkbox" id="auto" checked> Suivre la vidéo automatiquement</label>
     <label class="auto"><input type="checkbox" id="bip"> Bip discret 10 s avant chaque pause (le téléphone vibre déjà s'il le peut)</label>
     <div class="alerte" id="alerte" hidden role="status" aria-live="assertive"></div>
+    <div class="meet-s" id="meet-s" hidden><div id="meet-txt"></div><button id="garder-s" hidden>Garder coupés</button><button id="fin-s" hidden>Envoyer le message de fin</button></div>
     <div class="barre" id="barre"></div>
     <div class="etape" id="etape"></div>
     <button class="telec" id="telec" hidden>▶ Reprendre la vidéo</button>
@@ -2780,7 +2809,7 @@ const recevoir=(m,net)=>{
   }else if(m.type==='cmd'&&vueL()&&scene.classList.contains('on')){
     if(m.pour&&m.pour!==moi)return;
     if(vus.has(m.id))return;vus.add(m.id);
-    if(m.a==='play')video.play().catch(()=>{});else if(m.a==='pause')video.pause();
+    if(m.a==='play')video.play().catch(()=>{});else if(m.a==='pause')video.pause();else if(m.a==='garder'||m.a==='fin')ordreMeet(m.a,m.n);
   }else if(m.type==='qui'&&vueL()){pousser();}
 };
 /* même ordinateur */
@@ -2822,7 +2851,7 @@ function majNet(){
 const envoyerNet=(sub,m)=>clis.forEach(c=>{if(c.connected){try{c.publish(topic+'/'+sub,JSON.stringify(m),{qos:0})}catch(e){}}});
 function pousser(){
   if(!vueL())return;
-  const m={type:'etat',de:moi,s:++numero,etat:{p:prochain,t:Math.round(video.currentTime||0),pa:video.paused,pr:scene.classList.contains('on')}};
+  const m={type:'etat',de:moi,s:++numero,etat:{p:prochain,t:Math.round(video.currentTime||0),pa:video.paused,pr:scene.classList.contains('on'),m:resumeMeet()}};
   envoyerLocal(m);if(netRole==='lecteur')envoyerNet('etat',m);
 }
 ['play','pause','seeked'].forEach(ev=>video.addEventListener(ev,pousser));
@@ -2854,6 +2883,89 @@ document.addEventListener('visibilitychange',reveil);addEventListener('online',r
 $('telec').addEventListener('click',()=>{if(!lect)return;const m={type:'cmd',de:moi,pour:lectDe,id:moi+Date.now(),a:lect.pa?'play':'pause'};envoyerLocal(m);envoyerNet('cmd',m);});
 setInterval(majLien,3000);
 setTimeout(demarrer,0);
+
+/* ---------- Google Meet (avec l'extension Boum Buddy) ---------- */
+let extVersion=null,meetSt=null,garder=-1,enAttente={},seance=null,avertiVerif='',dernierResume='';
+const codeMeet=()=>{const m=$('lien-meet').value.trim().toLowerCase().match(/(?:^|meet\.google\.com\/)([a-z]{3}-[a-z]{4}-[a-z]{3})(?:$|[/?#])/);return m?m[1]:null;};
+const autoMeet=()=>$('auto-meet').checked;
+const pauseIci=()=>video.paused?STOPS.findIndex(s=>Math.abs((video.currentTime||0)-s)<=1):-1;
+const enCours=()=>scene.classList.contains('on');
+/* messages : modifiables par le bénévole, gardés sur son ordinateur */
+const TXT={bienvenue:()=>MSGS[0].m(),fin:()=>MSGS[1].m()};
+['bienvenue','fin'].forEach(k=>{const c=$('txt-'+k);c.value=store.get('txt-'+k,'')||TXT[k]();c.addEventListener('input',()=>store.set('txt-'+k,c.value===TXT[k]()?'':c.value));});
+$('heure-l').value=$('heure').value;
+$('heure-l').addEventListener('input',()=>{$('heure').value=$('heure-l').value;store.set('heure',$('heure').value);if(!store.get('txt-bienvenue',''))$('txt-bienvenue').value=TXT.bienvenue();horloge();});
+$('lien-meet').value=store.get('lienMeet','');
+$('lien-meet').addEventListener('input',()=>{store.set('lienMeet',$('lien-meet').value.trim());$('auto-meet').checked=false;seance=null;meetSt=null;dessinerMeet();});
+$('ouvrir-meet').addEventListener('click',()=>{const c=codeMeet();if(!c)return dessinerMeet();const u=$('lien-meet').value.match(/[?&]authuser=(\d+)/);window.open('https://meet.google.com/'+c+(u?'?authuser='+u[1]:''),'bbx-meet','popup,width=1100,height=750');});
+$('auto-meet').addEventListener('change',()=>{seance=autoMeet()?moi+Date.now():null;enAttente={};garder=-1;suivreMeet();});
+function voulu(){
+  const joue=!video.paused&&enCours(),ici=enCours()?pauseIci():-1;
+  if(joue&&garder>=0&&prochain!==garder)garder=-1;
+  if(enCours()){
+    if(joue&&prochain===0)enAttente.b1='bienvenue';else delete enAttente.b1;
+    if(ici===0)enAttente.b2='bienvenue';
+  }
+  let moiV=null;
+  if(joue)moiV=prochain>=2&&prochain<=6?'off':prochain<2?'on':null;
+  else if(ici>=0&&garder!==ici)moiV='on';
+  return{auto:autoMeet(),seance,moi:moiV,part:ici===5?'ouvert':'ferme',msgs:Object.keys(enAttente).map(id=>({id,texte:$('txt-'+enAttente[id]).value}))};
+}
+const versExt=(type,v)=>{if(extVersion&&codeMeet())window.postMessage({src:'bbx-page',type,code:codeMeet(),voulu:v},location.origin);};
+function suivreMeet(){if(!vueL())return;versExt('etat',voulu());dessinerMeet();}
+addEventListener('message',e=>{
+  if(e.source!==window||!e.data||e.data.src!=='bbx-ext')return;
+  extVersion=e.data.version;
+  if(e.data.type==='statut'&&e.data.statut){meetSt=e.data.statut;if(meetSt.verif){const o=meetSt.verif,l=[['cam','ta caméra'],['mic','ton micro'],['orga','les micros des participants'],['chat','le chat']];const k=l.filter(x=>!o[x[0]]).map(x=>x[1]);avertiVerif=k.length?`⚠️ Introuvable dans Meet : ${k.join(', ')}. À faire à la main.`:'✅ Tout est trouvé : ta caméra, ton micro, les micros des participants et le chat.';}const r=JSON.stringify(resumeMeet());if(r!==dernierResume){dernierResume=r;pousser();}}
+  dessinerMeet();
+});
+const demanderExt=()=>window.postMessage({src:'bbx-page',type:'bonjour'},location.origin);
+$('verif-meet').addEventListener('click',()=>{avertiVerif='Vérification en cours…';dessinerMeet();versExt('verifier');});
+const SALLE={lien:'Le lien Meet n\'est pas valable.',fermee:'Réunion pas encore ouverte : clique sur « Ouvrir mon Meet ».',double:'La réunion est ouverte dans deux onglets : fermes-en un.',recharger:'Recharge l\'onglet Meet pour que l\'extension s\'y connecte.',attente:'Meet est ouvert : clique sur « Participer » dans Meet.',dedans:'Tu es dans la réunion.',perdue:'Extension mise à jour : recharge cette page.'};
+const SOUCI={cam:'ta caméra (Ctrl+E dans Meet)',mic:'ton micro (Ctrl+D dans Meet)',part:'les micros des participants (Commandes de l\'organisateur)','msg-b1':'le message de bienvenue','msg-b2':'le message de bienvenue','msg-fin':'le message de fin'};
+const aLaMain=s=>s&&s.soucis?[...new Set(Object.keys(s.soucis).map(k=>SOUCI[k]).filter(Boolean))]:[];
+function dessinerMeet(){
+  const c=codeMeet(),s=meetSt;
+  $('ouvrir-meet').disabled=!c;$('verif-meet').disabled=!(extVersion&&s&&s.salle==='dedans');$('auto-meet').disabled=!(extVersion&&c);
+  let t=!$('lien-meet').value.trim()?'Colle le lien de ta réunion pour commencer.':!c?SALLE.lien:!extVersion?'Lien enregistré. L\'extension Boum Buddy n\'est pas installée dans ce Chrome : dans Meet, tout se fait à la main, le souffleur te le rappelle.':s?SALLE[s.salle]||'':'Recherche de la réunion…';
+  if(s&&s.salle==='dedans'&&autoMeet()){const f=aLaMain(s);t+=f.length?' ⚠️ À faire à la main : '+f.join(', ')+'.':' Mode automatique en marche.';}
+  $('etat-meet').textContent=t;$('verif-txt').textContent=avertiVerif;
+}
+/* résumé envoyé au souffleur */
+const resumeMeet=()=>!autoMeet()?null:{salle:meetSt?meetSt.salle:'fermee',cam:meetSt&&meetSt.cam,mic:meetSt&&meetSt.mic,part:meetSt&&meetSt.part,f:Object.keys(meetSt&&meetSt.soucis||{}),fin:meetSt&&meetSt.msgs&&meetSt.msgs.fin||(enAttente.fin?'encours':null),g:garder};
+function ordreMeet(a,n){
+  if(!autoMeet())return;
+  if(a==='garder'){garder=n|0;}
+  else if(a==='fin'&&enCours()&&pauseIci()===6||a==='fin'&&enCours()&&prochain>=7)enAttente.fin='fin';
+  suivreMeet();pousser();
+}
+/* côté souffleur */
+function meetSouffleur(){
+  const b=$('meet-s');if(!vueS()||!lect||!lect.pr){b.hidden=true;return;}
+  const m=lect.m,p=lect.p|0,ici=lect.pa?STOPS.findIndex(s=>Math.abs((lect.t|0)-s)<=1):-1,joue=!lect.pa;
+  const est=joue?(lect.t||0)+(Date.now()-lectAt)/1000:0,reste=joue&&p<STOPS.length?STOPS[p]-est:99;
+  let t='',g=false,fin=false;
+  if(!m){
+    t=joue&&p>=2&&p<=6?'Dans Meet, à la main : ta caméra (Ctrl+E) et ton micro (Ctrl+D) coupés.':ici>=2?'Dans Meet, à la main : rallume ta caméra (Ctrl+E) et ton micro (Ctrl+D).'+(ici===5?' Autorise les micros des participants.':ici===6?' Colle le message de fin après le namaskar.':''):'';
+  }else if(m.salle!=='dedans')t='⚠️ '+(SALLE[m.salle]||'Meet ne répond pas.');
+  else{
+    const f=aLaMain({soucis:Object.fromEntries((m.f||[]).map(k=>[k,1]))});
+    t=`Meet · ta caméra ${m.cam==='off'?'coupée':'allumée'} · ton micro ${m.mic==='off'?'coupé':'ouvert'} · participants : micros ${m.part==='ouvert'?'autorisés':m.part==='ferme'?'coupés':'?'}`;
+    if(joue&&p>=2&&p<=6&&reste<=15&&m.g!==p){t=`Ta caméra et ton micro se rallument dans ${Math.max(0,Math.ceil(reste))} s.`;g=true;}
+    else if(joue&&m.g===p&&p>=2)t='Ta caméra et ton micro resteront coupés à la prochaine pause.';
+    if(ici===6||p>=7){fin=!m.fin;if(m.fin)t+=m.fin==='ok'?' · Message de fin envoyé ✅':m.fin==='ko'?'':' · Envoi du message de fin…';}
+    if(f.length)t+=' ⚠️ À faire à la main : '+f.join(', ')+'.';
+  }
+  b.hidden=!t;$('meet-txt').textContent=t;$('garder-s').hidden=!g;$('fin-s').hidden=!fin;b.classList.toggle('attention',t.includes('⚠️'));
+}
+const commander=(a,n)=>{if(!lect)return;const m={type:'cmd',de:moi,pour:lectDe,id:moi+Date.now()+a,a,n};envoyerLocal(m);envoyerNet('cmd',m);};
+$('garder-s').addEventListener('click',()=>commander('garder',lect.p|0));
+$('fin-s').addEventListener('click',()=>{$('fin-s').hidden=true;commander('fin');});
+setInterval(meetSouffleur,500);
+setInterval(suivreMeet,2000);['play','pause','seeked'].forEach(ev=>video.addEventListener(ev,()=>{suivreMeet();[500,1100,2600].forEach(d=>setTimeout(suivreMeet,d));}));
+$('go').addEventListener('click',()=>setTimeout(suivreMeet,60));
+addEventListener('hashchange',()=>{if(!vueL()&&autoMeet()){$('auto-meet').checked=false;seance=null;}});
+demanderExt();dessinerMeet();
 
 /* ---------- alertes de l'étape suivante ---------- */
 let bip=store.get('bip',false),ac=null,dejaAlerte={};
