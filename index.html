@@ -118,17 +118,17 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
       <a href="#souffleur">
         <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="4" width="24" height="48" rx="5" fill="none" stroke="#1f5fbf" stroke-width="3"/><path d="M22 16h12M22 24h12M22 32h8" stroke="#1f5fbf" stroke-width="3"/></svg>
         <h2>Souffleur</h2>
-        <div>Dans une autre fenêtre du même ordinateur (que tu ne partages pas), ou sur ton téléphone avec le code de séance. Étape en cours, texte, alertes, télécommande.</div>
+        <div>Dans une autre fenêtre du même ordinateur (que tu ne partages pas), ou sur ton téléphone avec le QR code. Étape en cours, texte, alertes, télécommande.</div>
       </a>
     </div>
     <h3 style="margin-top:32px;font-size:22px">Comment s'installer</h3>
     <ol class="plan">
       <li>Ouvre ce fichier dans Chrome, choisis <b>Lecteur</b> et charge la vidéo officielle de la séance (« Expérience Boum Buddy »).</li>
-      <li><b>Souffleur sur le même ordinateur</b> : ouvre ce même fichier dans une deuxième fenêtre Chrome, placée à côté, et choisis <b>Souffleur</b>. Ils se relient tout seuls.<br><b>Ou sur ton téléphone</b> : ouvre la page en ligne (si elle a été mise sur internet), choisis Souffleur et tape le <b>code de séance</b> affiché par le lecteur.</li>
+      <li><b>Souffleur sur le même ordinateur</b> : ouvre ce même fichier dans une deuxième fenêtre Chrome, placée à côté, et choisis <b>Souffleur</b>. Ils se relient tout seuls.<br><b>Ou sur ton téléphone</b> : ouvre la page en ligne (si elle a été mise sur internet), ou plus simplement scanne le <b>QR code</b> affiché par le lecteur. À faire une seule fois : ensuite, le téléphone se relie tout seul.</li>
       <li>Dans Meet, « Présenter » → « Onglet Chrome » → l'onglet du lecteur, en cochant <b>Partager aussi l'audio de l'onglet</b>. Puis <b>F</b> dans le lecteur pour le plein écran.</li>
       <li>15 minutes avant l'heure annoncée, Espace dans le lecteur (ou le bouton bleu du souffleur). La vidéo s'arrête seule aux bons moments ; tu dis ton texte, puis tu relances.</li>
     </ol>
-    <p class="mute">Le souffleur suit le lecteur tout seul : il passe à la bonne étape à chaque pause, et son gros bouton relance la vidéo à distance. Si la liaison tombe, « Étape suivante » dans le souffleur et Espace dans le lecteur marchent toujours à la main. Pour le téléphone, la liaison passe par un service gratuit et public (HiveMQ) : seules la position de la vidéo et les commandes lecture/pause y transitent, jamais de nom ni de message.</p>
+    <p class="mute">Le souffleur suit le lecteur tout seul : il passe à la bonne étape à chaque pause, et son gros bouton relance la vidéo à distance. Si la liaison tombe, « Étape suivante » dans le souffleur et Espace dans le lecteur marchent toujours à la main. Pour le téléphone, la liaison passe par deux services gratuits et publics (HiveMQ et EMQX ; si l'un tombe, l'autre continue). Seules la position de la vidéo et les commandes lecture/pause y transitent, jamais de nom ni de message.</p>
     <h3 style="margin-top:32px;font-size:22px">Dans Meet, avant d'ouvrir la salle</h3>
     <p class="mute">Meet sait faire lui-même ce qu'un assistant humain ferait pour les micros et l'entrée des participants. Ces réglages sont dans « Commandes de l'organisateur » (le cadenas, en bas à droite). Vérifie pendant ton test qu'ils apparaissent bien sur ton compte.</p>
     <ol class="plan">
@@ -153,7 +153,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
       <div><button class="main" id="go" disabled>Prêt : afficher la vidéo</button></div>
     </div>
     <div class="codebox">
-      <div><small>Code de séance (pour le souffleur sur téléphone)</small><div class="code" id="code-l">------</div></div>
+      <div><small>Code de séance : à scanner une seule fois, il reste le même ensuite</small><div class="code" id="code-l">------</div><button id="nouveau-code" style="font-size:14px;margin-top:6px">Changer de code</button></div>
       <div id="qr" class="qr" hidden></div>
     </div>
     <label class="auto" style="color:#ddd"><input type="checkbox" id="net-l" checked> Relier aussi par internet (souffleur sur téléphone)</label>
@@ -181,7 +181,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
       <div><a href="#accueil">← Accueil</a></div>
       <div style="text-align:right"><div class="horloge" id="horloge">--:--</div><div id="compte" class="mute"></div></div>
     </div>
-    <div class="row" style="margin:12px 0 0"><div><label for="code-s">Code de séance (seulement sur téléphone)</label><input id="code-s" maxlength="6" autocapitalize="characters" placeholder="ex. K4P9QX"></div><div style="flex:0 0 auto"><button id="relier">Relier</button></div></div>
+    <div class="row" style="margin:12px 0 0"><div><label for="code-s">Code de séance (une seule fois, si tu es sur un autre appareil)</label><input id="code-s" maxlength="6" autocapitalize="characters" placeholder="ex. K4P9QX"></div><div style="flex:0 0 auto"><button id="relier">Relier</button> <button id="oublier" hidden>Oublier</button></div></div>
     <div class="lien" id="lien">Lecteur non relié : avance les étapes à la main.</div>
     <label class="auto"><input type="checkbox" id="auto" checked> Suivre la vidéo automatiquement</label>
     <label class="auto"><input type="checkbox" id="bip"> Bip discret 10 s avant chaque pause (le téléphone vibre déjà s'il le peut)</label>
@@ -204,10 +204,16 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
       </div>
       <div class="boite" style="grid-column:1/-1">
         <h3>Répondre dans le chat</h3>
-        <small>Réponses toutes prêtes :</small>
-        <div class="rapides" id="rapides"></div>
+        <label for="question">Colle ici la question reçue dans le chat</label>
+        <div class="row" style="margin:4px 0 8px"><div><input id="question" autocomplete="off" placeholder="ex. Je n'entends rien"></div><div style="flex:0 0 auto"><button id="vider-q">Effacer</button></div></div>
+        <small id="rep-titre"></small>
         <div class="msg" id="reponse" hidden></div>
         <div class="row" style="margin:8px 0"><button id="copier-rep" hidden>Copier la réponse</button><span class="ok" id="ok-rep"></span></div>
+        <small id="autres-txt" hidden>Si ce n'est pas la bonne :</small>
+        <div class="rapides" id="autres-rep"></div>
+        <small style="display:block;margin-top:12px">Les plus utiles :</small>
+        <div class="rapides" id="rapides"></div>
+        <details style="margin-top:8px"><summary>Toutes les réponses</summary><div class="rapides" id="toutes-rep"></div></details>
         <small>Pour les questions sur la pratique, on ne répond pas soi-même : on renvoie vers miracleofmind@sadhguru.org.</small>
       </div>
       <div class="boite">
@@ -2579,7 +2585,9 @@ $('fichier').addEventListener('change',e=>{const f=e.target.files[0];if(!f)retur
 const lireDepart=()=>{const m=$('depart').value.trim().match(/^(\d{1,2}):(\d{2})$/);return m?(+m[1])*60+(+m[2]):0};
 const recaler=()=>{const t=video.currentTime;prochain=STOPS.findIndex(s=>s>t+0.3);if(prochain<0)prochain=STOPS.length;};
 $('go').addEventListener('click',()=>{scene.classList.add('on');$('prep').style.display='none';video.currentTime=lireDepart();recaler();montrerAide(4000);});
-function boucle(){if(!video.paused&&prochain<STOPS.length&&video.currentTime>=STOPS[prochain]-0.06){video.pause();video.currentTime=STOPS[prochain];prochain++;}requestAnimationFrame(boucle);}
+function arret(){if(!video.paused&&prochain<STOPS.length&&video.currentTime>=STOPS[prochain]-0.06){video.pause();video.currentTime=STOPS[prochain];prochain++;}}
+function boucle(){arret();requestAnimationFrame(boucle);}
+video.addEventListener('timeupdate',arret);/* marche aussi si la fenêtre est cachée */
 requestAnimationFrame(boucle);
 video.addEventListener('seeked',()=>{if(video.paused&&prochain>0&&Math.abs(video.currentTime-STOPS[prochain-1])<0.2)return;recaler();});
 let tAide;
@@ -2683,18 +2691,55 @@ function horloge(){
 setInterval(horloge,15000);horloge();
 
 /* ---------- réponses du chat ---------- */
-const RAPIDES=[
-['Pas de son','Montez le son de votre ordinateur ou de votre téléphone, la vidéo est bien en cours 🙏 Si ça ne revient pas, quittez et rejoignez avec le même lien.'],
-['Pas d\'image','Essayez de recharger la page de Meet, puis rejoignez avec le même lien. Nous vous attendons 🙏'],
-['Arrivé en retard','Bienvenue ! Installez-vous tranquillement, micro coupé, vous pouvez suivre à partir de maintenant 🙏'],
-['Question sur la pratique','Merci pour votre question 🙏 Pour tout ce qui concerne la pratique, l\'équipe vous répondra à miracleofmind@sadhguru.org'],
-['L\'appli','L\'appli Miracle of Mind est gratuite : https://link.miracleofmind.org/Aoy32/pnp0/r_9542134daf'],
-['Doit partir','Merci d\'être venu(e) 🙏 Vous pouvez retrouver cette méditation de 7 minutes dans l\'appli Miracle of Mind, gratuite.']
+const MAIL='miracleofmind@sadhguru.org',APPLI='https://link.miracleofmind.org/Aoy32/pnp0/r_9542134daf',SEANCES='https://isha.co/en_savoir_plus';
+/* t = titre, r = réponse, k = motifs (texte sans accents, en minuscules), p = priorité */
+const REPONSES=[
+{t:'Pas de son',v:1,k:[/\b(pas|plus|aucun|le|du|de) son\b/,/entend/,/muet/,/volume/,/haut.?parleur/,/audio/],r:'Montez le son de votre ordinateur ou de votre téléphone, la vidéo est bien en cours 🙏 Si ça ne revient pas, quittez et rejoignez avec le même lien.'},
+{t:'Pas d\'image',v:1,k:[/image/,/vois (rien|pas)/,/voit (rien|pas)/,/ecran (est )?(noir|blanc|fige)/,/video.*(marche|fonctionne|affiche|bloque)/,/affiche pas/],r:'Il y a de courts écrans noirs, c\'est normal 🙏 Si ça dure, rechargez la page de Meet et rejoignez avec le même lien.'},
+{t:'Ça coupe ou ça saccade',k:[/saccad/,/\bcoupe\b/,/\blag/,/\brame\b/,/ralenti/,/hache/,/connexion/,/\bbug/],r:'Fermez les autres onglets et applications, et rapprochez-vous de votre box si vous pouvez. Si ça continue, quittez et rejoignez avec le même lien 🙏'},
+{t:'Micro coupé',k:[/micro/,/parler/,/m'entendez/,/prendre la parole/],r:'Les micros sont coupés pendant la séance pour que chacun soit au calme. Nous les ouvrirons à la fin, au moment du partage 🙏'},
+{t:'Quand ça commence ?',k:[/commenc/,/debut/,/quelle heure/,/demarre/,/attend/],r:()=>`La séance commence à ${$('heure').value.replace(':','h')}. En attendant, installez-vous tranquillement 🙏`},
+{t:'Combien de temps ?',k:[/combien de temps/,/dure/,/\bfini/,/termine/,/quelle heure.*fin/],r:'La séance dure environ 45 minutes, dont une méditation guidée de 7 minutes 🙏'},
+{t:'Arrivé en retard',v:1,k:[/retard/,/viens d'arriver/,/j'arrive/,/rate le debut/,/manque le debut/],r:'Bienvenue ! Installez-vous tranquillement, micro coupé, vous pouvez suivre à partir de maintenant 🙏'},
+{t:'Doit partir',v:1,k:[/partir/,/(dois|doit) (y aller|quitter|filer)/,/je quitte/,/je vous laisse/],r:'Merci d\'être venu(e) 🙏 Vous pouvez retrouver cette méditation de 7 minutes dans l\'appli Miracle of Mind, gratuite.'},
+{t:'L\'appli',v:1,k:[/\bappli/,/application/,/telecharg/,/qr/,/install/,/miracle of mind/,/refaire.*(maison|seul|chez)/],r:`L'appli Miracle of Mind est gratuite : ${APPLI}`},
+{t:'C\'est gratuit ?',p:1,k:[/gratuit/,/pay(er|ant)/,/\bprix/,/coute/,/tarif/,/abonnement/,/\bdon\b/],r:'Oui, la séance est offerte par des bénévoles, et l\'appli Miracle of Mind est gratuite 🙏'},
+{t:'Prochaines séances',k:[/prochaine/,/autres? (seance|date)/,/d'autres seances/,/revenir/,/\bdates?\b/,/calendrier/,/toute l'annee/],r:`Il y a des séances en ligne toute l'année, offertes par des bénévoles. Dates et inscription ici : ${SEANCES}`},
+{t:'S\'inscrire, inviter un proche',k:[/inscri/,/invite/,/\b(un|une|mon|ma|mes|des) (ami|amie|amis|proche|proches|famille|collegue|collegues)\b/,/partager le lien/],r:`Pour s'inscrire à une séance, vous ou un proche, tout est ici : ${SEANCES} (la liste est un peu plus bas dans la page) 🙏`},
+{t:'Pas reçu le lien',k:[/pas recu/,/rien recu/,/mail/,/confirmation/],r:'Le lien arrive dans l\'e-mail de confirmation après l\'inscription, puis dans un rappel la veille. Pensez à regarder dans les courriers indésirables 🙏'},
+{t:'Les enfants',k:[/enfant/,/\bfils\b/,/\bfille\b/,/quel age/,/\bans\b/,/\bados?\b/],r:'La séance est possible à partir de 7 ans, si l\'enfant peut rester assis pendant toute la durée 🙏'},
+{t:'Qui êtes-vous ? Isha, Sadhguru',k:[/sadhguru/,/\bisha\b/,/qui (etes|est|organise)/,/fondation/,/association/,/benevole/,/religi/,/secte/],r:'Je suis bénévole auprès de la Fondation Isha, une organisation internationale à but non lucratif fondée par Sadhguru, yogi et mystique 🙏'},
+{t:'Devenir Boum Buddy',k:[/devenir/,/boum|boom/,/formation/,/(aider|animer|offrir|donner).*(seance|autres)?/],r:'Avec plaisir 🙏 La formation en ligne pour offrir cette séance dure environ une heure : https://yoga-classique-lyon.systeme.io/mom-francais-formation'},
+{t:'Partager son expérience',k:[/partag/,/experience/,/temoign/,/raconter/,/ressenti/],r:'Merci 🙏 Il y aura un moment de partage après la méditation : vous pourrez lever la main ou écrire dans le chat.'},
+{t:'Merci, bonjour',k:[/^\W*(merci|bonjour|bonsoir|namaskar\w*|hello|coucou|salut)\b/,/merci\W*$/,/bravo/,/magnifique/,/super seance/],r:'Merci à vous d\'être là 🙏'},
+{t:'Comment s\'asseoir ?',p:2,k:[/assis/,/asseoir/,/position/,/posture/,/allong/,/couche/,/chaise/,/coussin/,/me lever/],r:'Installez-vous en position assise et restez assis pendant toute la méditation. Sadhguru guide chaque étape, il suffit de suivre 🙏'},
+{t:'Question sur la pratique',v:1,p:3,k:[/pratiqu/,/medit/,/respir/,/mantra/,/pensees?/,/concentr/,/yeux/,/\bmains?\b/,/instruction/,/technique/,/dormi|endorm/,/rythme|trop (vite|lent|rapide)/,/combien de fois/,/tous les jours/,/sensation/,/vibration/,/energie/],r:`Merci pour votre question 🙏 Pour tout ce qui concerne la pratique, l'équipe vous répondra à ${MAIL}`},
+{t:'Question de santé',p:5,k:[/sante/,/malad/,/medica/,/medecin/,/traitement/,/enceinte|grossesse/,/epilep/,/depress/,/anxi|angoiss/,/bipolaire|schizo|psych/,/douleur/,/\bmal (a|au|aux)\b/,/tension/,/cardia|coeur/,/operation|opere/],r:`Je ne suis pas en mesure de répondre aux questions de santé. Parlez-en à votre médecin, et pour la pratique vous pouvez écrire à ${MAIL} 🙏`},
+{t:'Quelqu\'un ne se sent pas bien',p:9,k:[/sens (pas bien|mal|tres mal)/,/pas bien du tout/,/malaise/,/vertige/,/tete (qui )?tourne/,/panique/,/evanoui/,/urgence/,/suicid/,/mourir/,/en finir/],r:'Arrêtez-vous et prenez votre temps, vous n\'êtes pas obligé(e) de continuer. Si vous avez besoin d\'aide maintenant, appelez le 15 ou le 112 (en France), ou un proche près de vous.'}
 ];
+const GENERALE={t:'Réponse générale',r:`Merci pour votre question 🙏 Je préfère ne pas vous répondre au hasard : écrivez à ${MAIL}, l'équipe vous répondra.`};
+const dire=x=>typeof x.r==='function'?x.r():x.r;
+const plat=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'").replace(/œ/g,'oe').replace(/\s+/g,' ').trim();
+function chercher(q){
+  const s=plat(q);if(s.length<3)return[];
+  return REPONSES.map((x,i)=>{const n=x.k.filter(k=>k.test(s)).length;return{x,i,n,score:n?n+(x.p||0)*10:0}}).filter(o=>o.n).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,3).map(o=>o.x);
+}
+window.chercherReponse=q=>chercher(q).map(x=>x.t);
 let repCourante='';
-const montrerRep=t=>{repCourante=t;$('reponse').textContent=t;$('reponse').hidden=!t;$('copier-rep').hidden=!t;};
-$('rapides').innerHTML=RAPIDES.map((r,i)=>`<button data-r="${i}">${esc(r[0])}</button>`).join('');
-$('rapides').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b)montrerRep(RAPIDES[+b.dataset.r][1]);});
+const montrerRep=x=>{repCourante=x?dire(x):'';$('rep-titre').textContent=x?x.t:'';$('reponse').textContent=repCourante;$('reponse').hidden=!x;$('copier-rep').hidden=!x;};
+const boutons=l=>l.map(x=>`<button data-r="${REPONSES.indexOf(x)}">${esc(x.t)}</button>`).join('');
+$('rapides').innerHTML=boutons(REPONSES.filter(x=>x.v));
+$('toutes-rep').innerHTML=boutons(REPONSES);
+const choisir=e=>{const b=e.target.closest('button[data-r]');if(!b)return;const i=+b.dataset.r;montrerRep(i<0?GENERALE:REPONSES[i]);if(b.closest('#toutes-rep'))$('reponse').scrollIntoView({block:'center'});};
+['rapides','toutes-rep','autres-rep'].forEach(id=>$(id).addEventListener('click',choisir));
+function proposer(){
+  const q=$('question').value;
+  if(plat(q).length<3){montrerRep(null);$('autres-rep').innerHTML='';$('autres-txt').hidden=true;return;}
+  const l=chercher(q);montrerRep(l[0]||GENERALE);
+  const reste=l.slice(1);$('autres-rep').innerHTML=boutons(reste)+(l.length?'<button data-r="-1">Réponse générale</button>':'');$('autres-txt').hidden=!l.length;
+}
+$('question').addEventListener('input',proposer);
+$('vider-q').addEventListener('click',()=>{$('question').value='';proposer();$('question').focus();});
 $('copier-rep').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(repCourante);$('ok-rep').textContent='Copié';}catch(err){$('ok-rep').textContent='Copie refusée : sélectionne le texte';}setTimeout(()=>$('ok-rep').textContent='',2500);});
 
 /* ---------- lien lecteur / souffleur ---------- */
@@ -2704,7 +2749,7 @@ const etapeDe=l=>{if(!l.pr)return null;const p=l.p|0;if(l.pa&&p>0&&Math.abs((l.t
 function majLien(){
   const el=$('lien'),tb=$('telec');
   if(lect&&Date.now()-vuA>9000)lect=null;
-  if(!lect||!lect.pr){el.textContent=lect?'Lecteur ouvert : charge la vidéo et clique sur « Prêt ».':'Lecteur non relié : ouvre le lecteur (même ordinateur), ou tape le code de séance (téléphone). Tu peux aussi avancer à la main.';el.classList.remove('on');tb.hidden=true;return;}
+  if(!lect||!lect.pr){el.textContent=lect?'Lecteur ouvert : charge la vidéo et clique sur « Prêt ».':(netMsg||'Lecteur non relié : ouvre le lecteur sur cet ordinateur, ou tape le code de séance si tu es sur un autre appareil.')+' Tu peux aussi avancer à la main.';el.classList.remove('on');tb.hidden=true;return;}
   el.classList.add('on');
   el.textContent=`Lecteur relié${viaNet?' (internet)':''} · ${lect.pa?'en pause':'en lecture'} à ${fmt(lect.t||0)}`+((lect.p|0)<STOPS.length?` · prochaine pause ${fmt(STOPS[lect.p|0])}`:'');
   tb.hidden=false;tb.textContent=lect.pa?'▶ Reprendre la vidéo':'⏸ Mettre la vidéo en pause';
@@ -2712,72 +2757,101 @@ function majLien(){
 }
 $('auto').addEventListener('change',()=>{auto=$('auto').checked;store.set('auto',auto);majLien();});
 /* ---------- liaison sans Claude : même ordinateur + internet ---------- */
-let viaNet=false;
+let viaNet=false,lectDe=null,netMsg='';
 const ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const nouveauCode=()=>Array.from({length:6},()=>ALPHA[Math.floor(Math.random()*ALPHA.length)]).join('');
+const propre=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
 let codeL=store.get('codeL',null);if(!codeL){codeL=nouveauCode();store.set('codeL',codeL);}
 $('code-l').textContent=codeL;
 const moi=Math.random().toString(36).slice(2,10);
-const vus=new Set();
+const vus=new Set(),derniers={};
+let numero=0;
+const vueL=()=>location.hash.startsWith('#lecteur'),vueS=()=>location.hash.startsWith('#souffleur');
 const recevoir=(m,net)=>{
   if(!m||m.de===moi)return;
-  if(m.type==='etat'&&location.hash.startsWith('#souffleur')){
+  if(m.type==='etat'&&vueS()){
     const nl=m.etat;if(!nl)return;
-    if(!lect||nl.t!==lect.t||nl.pa!==lect.pa||nl.p!==lect.p)lectAt=Date.now();
-    lect=nl;vuA=Date.now();viaNet=!!net;majLien();
-  }else if(m.type==='cmd'&&location.hash.startsWith('#lecteur')&&scene.classList.contains('on')){
+    /* le même état arrive par plusieurs chemins : on garde le premier, jamais un plus ancien */
+    if(m.s){if(derniers[m.de]>=m.s)return;derniers[m.de]=m.s;}
+    /* deux lecteurs ouverts : on reste sur celui qu'on suit, sauf s'il n'a pas encore de vidéo */
+    if(lect&&m.de!==lectDe&&Date.now()-vuA<7000&&(lect.pr||!nl.pr))return;
+    if(!lect||m.de!==lectDe||nl.t!==lect.t||nl.pa!==lect.pa||nl.p!==lect.p)lectAt=Date.now();
+    lect=nl;lectDe=m.de;vuA=Date.now();viaNet=!!net;majLien();
+  }else if(m.type==='cmd'&&vueL()&&scene.classList.contains('on')){
+    if(m.pour&&m.pour!==moi)return;
     if(vus.has(m.id))return;vus.add(m.id);
     if(m.a==='play')video.play().catch(()=>{});else if(m.a==='pause')video.pause();
-  }else if(m.type==='qui'&&location.hash.startsWith('#lecteur')){pousser();}
+  }else if(m.type==='qui'&&vueL()){pousser();}
 };
 /* même ordinateur */
 let bc=null;try{bc=new BroadcastChannel('bbx-seance');bc.onmessage=e=>recevoir(e.data,false);}catch(e){}
 addEventListener('storage',e=>{if(e.key==='bbx-msg'&&e.newValue){try{recevoir(JSON.parse(e.newValue),false)}catch(err){}}});
 const envoyerLocal=m=>{try{bc&&bc.postMessage(m)}catch(e){}try{localStorage.setItem('bbx-msg',JSON.stringify(Object.assign({n:Math.random()},m)))}catch(e){}};
-/* internet (téléphone) */
-let cli=null,topic=null;
-let netTimer=null;
+/* internet : deux relais publics en parallèle, si l'un tombe l'autre continue */
+const RELAIS=window.RELAIS_TEST||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+let clis=[],topic=null,netRole=null,netDebut=0,codeNet='';
+function fermerNet(){clis.forEach(c=>{try{c.end(true)}catch(e){}});clis=[];netRole=null;codeNet='';netMsg='';}
 function relierNet(code,role){
-  if(typeof mqtt==='undefined'||typeof WebSocket==='undefined'){majNet('Liaison internet impossible ici : ouvre cette page dans Chrome, pas dans l\'aperçu de WhatsApp.');return;}
-  clearTimeout(netTimer);netTimer=setTimeout(()=>{if(!cli||!cli.connected)majNet('Liaison internet impossible : vérifie la connexion et ouvre la page dans Chrome (pas dans l\'aperçu de WhatsApp).');},12000);
-  if(role==='souffleur')majNet('Connexion en cours…');
-  if(cli){try{cli.end(true)}catch(e){}cli=null;}
-  topic='boumbuddy-seance/v1/'+code;
-  try{
-    cli=mqtt.connect('wss://broker.hivemq.com:8884/mqtt',{clientId:'bbx_'+moi,clean:true,reconnectPeriod:3000,connectTimeout:8000});
-    cli.on('connect',()=>{
-      if(role==='souffleur'){cli.subscribe(topic+'/etat');majNet('Relié par internet, en attente du lecteur…');}
-      else{cli.subscribe(topic+'/cmd');majNet('Internet : prêt pour le téléphone.');pousser();}
-    });
-    cli.on('message',(t,buf)=>{try{recevoir(JSON.parse(buf.toString()),true)}catch(e){}});
-    cli.on('offline',()=>majNet('Internet coupé : nouvelle tentative…'));
-    cli.on('error',()=>majNet('Liaison internet impossible pour le moment.'));
-  }catch(e){majNet('Liaison internet impossible pour le moment.');}
+  fermerNet();netRole=role;codeNet=code;netDebut=Date.now();topic='boumbuddy-seance/v1/'+code;
+  if(typeof mqtt!=='undefined'&&typeof WebSocket!=='undefined')RELAIS.forEach((u,i)=>{
+    try{
+      const c=mqtt.connect(u,{clientId:'bbx_'+moi+i,clean:true,keepalive:20,reconnectPeriod:3000,connectTimeout:8000});
+      c.on('connect',()=>{
+        if(!clis.includes(c))return;
+        c.subscribe(topic+(role==='souffleur'?'/etat':'/cmd'),()=>{if(role==='souffleur')envoyerNet('cmd',{type:'qui',de:moi});else pousser();});
+        majNet();
+      });
+      c.on('message',(t,buf,pk)=>{if(!clis.includes(c)||(pk&&pk.retain))return;try{recevoir(JSON.parse(buf.toString()),true)}catch(e){}});
+      ['close','offline','error'].forEach(ev=>c.on(ev,()=>{if(clis.includes(c))majNet();}));
+      clis.push(c);
+    }catch(e){}
+  });
+  majNet();setTimeout(majNet,12500);
 }
-function majNet(t){if(location.hash.startsWith('#lecteur'))$('etat-l').textContent=t+' Un souffleur dans une autre fenêtre de ce Chrome se relie aussi tout seul.';else if(!lect)$('lien').textContent=t;}
-const envoyerNet=(sub,m,retain)=>{if(cli&&cli.connected){try{cli.publish(topic+'/'+sub,JSON.stringify(m),{qos:0,retain:!!retain})}catch(e){}}};
+const nbRelais=()=>clis.filter(c=>c.connected).length;
+function majNet(){
+  if(!netRole){netMsg='';}
+  else{
+    const n=nbRelais(),essai=Date.now()-netDebut<12000;
+    if(n)netMsg=netRole==='lecteur'?`Internet : prêt pour le téléphone (${n} relais sur ${RELAIS.length}).`:`Connecté avec le code ${codeNet}, en attente du lecteur. Ouvre le lecteur sur l'ordinateur.`;
+    else netMsg=essai?'Connexion en cours…':'Liaison internet impossible pour le moment : vérifie la connexion, et ouvre la page dans Chrome (pas dans l\'aperçu de WhatsApp). Nouvel essai automatique.';
+  }
+  if(vueL())$('etat-l').textContent=(netMsg||'Internet désactivé.')+' Un souffleur dans une autre fenêtre de ce Chrome se relie aussi tout seul.';
+  else majLien();
+}
+const envoyerNet=(sub,m)=>clis.forEach(c=>{if(c.connected){try{c.publish(topic+'/'+sub,JSON.stringify(m),{qos:0})}catch(e){}}});
 function pousser(){
-  if(!location.hash.startsWith('#lecteur'))return;
-  const m={type:'etat',de:moi,etat:{p:prochain,t:Math.round(video.currentTime||0),pa:video.paused,pr:scene.classList.contains('on')}};
-  envoyerLocal(m);if($('net-l').checked)envoyerNet('etat',m,true);
+  if(!vueL())return;
+  const m={type:'etat',de:moi,s:++numero,etat:{p:prochain,t:Math.round(video.currentTime||0),pa:video.paused,pr:scene.classList.contains('on')}};
+  envoyerLocal(m);if(netRole==='lecteur')envoyerNet('etat',m);
 }
 ['play','pause','seeked'].forEach(ev=>video.addEventListener(ev,pousser));
 $('go').addEventListener('click',()=>setTimeout(pousser,50));
 setInterval(pousser,2000);
 $('net-l').checked=store.get('netL',true);
-$('net-l').addEventListener('change',()=>{store.set('netL',$('net-l').checked);if($('net-l').checked)relierNet(codeL,'lecteur');else if(cli){try{cli.end(true)}catch(e){}cli=null;majNet('Internet désactivé.');}});
+$('net-l').addEventListener('change',()=>{store.set('netL',$('net-l').checked);if($('net-l').checked)relierNet(codeL,'lecteur');else{fermerNet();majNet();}});
+$('nouveau-code').addEventListener('click',()=>{codeL=nouveauCode();store.set('codeL',codeL);$('code-l').textContent=codeL;afficherQR();if($('net-l').checked)relierNet(codeL,'lecteur');});
 function afficherQR(){
   if(!/^https?:/.test(location.protocol)||typeof qrcode==='undefined'){$('qr').hidden=true;return;}
   try{const q=qrcode(0,'M');q.addData(location.href.split('#')[0]+'#souffleur='+codeL);q.make();$('qr').innerHTML=q.createImgTag(4,0);$('qr').hidden=false;}catch(e){}
 }
-window.relierCode=c=>{$('code-s').value=c;store.set('codeS',c);relierNet(c,'souffleur');};
-$('relier').addEventListener('click',()=>{const c=$('code-s').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(c.length===6)window.relierCode(c);else $('lien').textContent='Le code fait 6 caractères : regarde l\'écran du lecteur.';});
+/* le code est gardé sur cet appareil : la fois suivante, la liaison se refait toute seule */
+const oublierLect=()=>{lect=null;lectDe=null;vuA=0;};
+window.relierCode=c=>{c=propre(c);$('code-s').value=c;$('oublier').hidden=false;store.set('codeS',c);oublierLect();relierNet(c,'souffleur');};
+$('relier').addEventListener('click',()=>{const c=propre($('code-s').value);if(c.length===6)window.relierCode(c);else $('lien').textContent='Le code fait 6 caractères : regarde l\'écran du lecteur.';});
+$('oublier').addEventListener('click',()=>{store.set('codeS','');$('code-s').value='';$('oublier').hidden=true;fermerNet();oublierLect();if(location.hash.includes('='))history.replaceState(null,'','#souffleur');majLien();});
 const demarrer=()=>{
-  if(location.hash.startsWith('#lecteur')){afficherQR();if($('net-l').checked)relierNet(codeL,'lecteur');}
-  else if(location.hash.startsWith('#souffleur')){envoyerLocal({type:'qui',de:moi});const c=store.get('codeS','');if(c&&!location.hash.includes('=')){$('code-s').value=c;}}
+  if(vueL()){oublierLect();afficherQR();if($('net-l').checked)relierNet(codeL,'lecteur');else{fermerNet();majNet();}}
+  else if(vueS()){
+    envoyerLocal({type:'qui',de:moi});
+    if(!location.hash.includes('=')){const c=propre(store.get('codeS',''));if(c.length===6)window.relierCode(c);else{fermerNet();majLien();}}
+  }else{fermerNet();oublierLect();}
 };
 addEventListener('hashchange',demarrer);
-$('telec').addEventListener('click',()=>{if(!lect)return;const m={type:'cmd',de:moi,id:moi+Date.now(),a:lect.pa?'play':'pause'};envoyerLocal(m);envoyerNet('cmd',m,false);});
+/* téléphone sorti de veille : on refait la liaison tout de suite */
+const reveil=()=>{if(document.visibilityState==='visible'&&vueS()&&codeNet&&Date.now()-vuA>5000&&Date.now()-netDebut>5000)relierNet(codeNet,'souffleur');};
+document.addEventListener('visibilitychange',reveil);addEventListener('online',reveil);
+$('telec').addEventListener('click',()=>{if(!lect)return;const m={type:'cmd',de:moi,pour:lectDe,id:moi+Date.now(),a:lect.pa?'play':'pause'};envoyerLocal(m);envoyerNet('cmd',m);});
 setInterval(majLien,3000);
 setTimeout(demarrer,0);
 
