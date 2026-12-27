@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Assistant de séance Boum Buddy (version autonome)</title>
+<title>Boum Buddy : tout pour ta séance</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -22,15 +22,91 @@ label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
 .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
 .view{display:none}.view.on{display:block}
 small,.mute{color:var(--mute)}
-/* accueil */
-#accueil .hero{background:var(--red);color:#fff;padding:40px 16px 56px}
-#accueil .hero p{max-width:60ch;font-size:17px;margin:12px 0 0}
-.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:-32px}
-.choix a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;color:var(--ink);text-decoration:none}
-.choix a:hover{border-color:var(--red)}
-.choix h2{font-size:26px;margin-bottom:8px}
-.choix .ico{width:56px;height:56px;margin-bottom:12px}
-ol.plan{padding-left:20px}ol.plan li{margin:6px 0}
+/* accueil (règles limitées à cette vue) */
+#accueil{
+  --bg:light-dark(#fff,#141416);--mute:light-dark(#5a5a63,#adadb6);--line:light-dark(#dedbd6,#34343b);--red:#d51717;--rt:light-dark(#c41212,#ff8078);--soft:light-dark(#fdeeec,#2b1918);
+  background:var(--bg);font-size:17px;
+  h1{font-size:clamp(34px,6vw,52px)}
+  h2{font-size:clamp(30px,4.5vw,42px)}
+  h3{font-size:22px;margin-bottom:10px}
+  h1,h2,h3{text-wrap:balance}
+  .suite{margin-top:32px}
+  p{margin:12px 0;max-width:64ch}
+  a{color:var(--rt);text-underline-offset:3px}
+  .band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+  .in{max-width:1120px;margin:auto}
+  .two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+  p+.two{margin-top:24px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border:2px solid transparent;border-radius:12px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+  .btn:hover{background:#b01010}
+  .hero{background:var(--red);color:#fff}
+  .hero .two{align-items:center}
+  .hero p{font-size:18px}
+  .hero .btn{background:#fff;color:#b81010}
+  .hero .btn:hover{background:#ffe9e6}
+  .hero .creux{background:none;border-color:#fff;color:#fff}
+  .hero .creux:hover{background:#b01010}
+  .hero .btn:focus-visible,.sos a:focus-visible{outline-color:#fff}
+  .time{background:var(--bg);color:var(--ink);border-radius:20px;padding:24px}
+  .time label{font:500 22px/1.2 Outfit,sans-serif;color:var(--ink);margin-bottom:10px}
+  .time input{font:700 34px Outfit,sans-serif;height:60px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+  .time ol{list-style:none;margin:16px 0 0;padding:0}
+  .time li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
+  .time li b{font:700 20px/1.2 Outfit,sans-serif;color:var(--rt);font-variant-numeric:tabular-nums}
+  .time li em{display:block;font-style:normal;font-weight:600;color:var(--rt)}
+  .time small{display:block;font-size:14px;margin-top:8px}
+  nav{border-bottom:1px solid var(--line)}
+  nav .in{display:grid;grid-template-columns:repeat(4,1fr);padding:0 max(5vw,16px);max-width:none}
+  nav a{padding:18px 8px;color:var(--ink);font:500 18px/1.2 Outfit,sans-serif;text-decoration:none;text-align:center}
+  nav a:hover{color:var(--rt);text-decoration:underline}
+  nav a:last-child{color:var(--rt)}
+  .soft{background:var(--soft)}
+  .lnk,.chk{list-style:none;margin:0;padding:0}
+  .lnk li{border-top:1px solid var(--line);padding:14px 0}
+  .lnk a{font-weight:600}
+  .lnk span{display:block;color:var(--mute);font-size:16px}
+  .chk label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:11px 0;margin:0;font-size:17px;color:var(--ink);cursor:pointer}
+  .chk input{width:26px;height:26px;min-height:0;padding:0;margin:0;accent-color:var(--red)}
+  .chk input:checked+span{color:var(--mute);text-decoration:line-through}
+  button{font-weight:600;font-size:16px;border-color:var(--mute);border-radius:12px;background:none}
+  .choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:24px 0}
+  .choix a{display:grid;grid-template-columns:64px 1fr;column-gap:18px;align-items:center;background:var(--red);border-radius:20px;padding:22px;color:#fff;text-decoration:none}
+  .choix a+a{background:#1f4f9e}
+  .choix a:hover{background:#b01010}
+  .choix a+a:hover{background:#183f80}
+  .choix svg{width:64px;grid-row:span 2}
+  .choix b{font:700 28px/1.1 Outfit,sans-serif;align-self:end}
+  .choix span{font-size:16px;line-height:1.4;align-self:start;margin-top:6px}
+  .steps{margin:0;padding-left:26px;max-width:76ch}
+  .steps li{padding:5px 0 5px 6px}
+  .steps li::marker{font-weight:700;color:var(--rt)}
+  .film{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:3px;grid-template-columns:repeat(7,1fr)}
+  .film li{background:#0c0c0e;color:#fff;padding:16px 14px;font-size:15px;line-height:1.4}
+  .film li:first-child{border-radius:14px 0 0 14px}
+  .film li:last-child{border-radius:0 14px 14px 0}
+  .film b{display:block;font:700 24px/1.2 Outfit,sans-serif;margin-bottom:6px;font-variant-numeric:tabular-nums}
+  #bilan{font-weight:600}
+  details{margin:0;border-top:1px solid var(--line)}
+  summary{display:list-item;padding:12px 0}
+  details>:not(summary){margin:0 0 18px}
+  .sos{background:var(--red);color:#fff;border-radius:20px;padding:24px;align-self:start}
+  .sos a{color:#fff}
+  .sos h3:not(:first-child){margin-top:22px}
+  .sos p{margin:0}
+  footer.band{color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding-block:24px}
+  @media(max-width:900px){
+    .film{grid-template-columns:1fr}
+    .film li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 16px}
+    .film b{margin:0;font-size:21px}
+    .film li:first-child{border-radius:14px 14px 0 0}
+    .film li:last-child{border-radius:0 0 14px 14px}
+  }
+  @media(max-width:560px){
+    nav .in{grid-template-columns:repeat(2,1fr);padding-block:8px}
+    nav a{padding:12px 4px;text-align:left}
+  }
+}
 /* lecteur */
 #lecteur{background:#000;color:#eee;min-height:100vh}
 #prep{max-width:720px;margin:0 auto;padding:24px 16px}
@@ -109,40 +185,95 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <body>
 
 <section id="accueil" class="view">
-  <div class="hero"><div class="wrap" style="padding:0">
-    <h1>Assistant de séance Boum Buddy</h1>
-    <p>Pour animer seul une séance en ligne. Le lecteur met la vidéo en pause tout seul sur les 7 écrans noirs. Le souffleur te dit où tu en es et ce que tu dois dire. Aucun compte n'est nécessaire : Chrome et une connexion internet suffisent.</p>
-  </div></div>
-  <div class="wrap">
-    <div class="choix">
-      <a href="#lecteur">
-        <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="10" width="48" height="30" rx="4" fill="none" stroke="#ef1e1e" stroke-width="3"/><path d="M24 18v14l12-7z" fill="#ef1e1e"/><path d="M18 48h20M28 40v8" stroke="#ef1e1e" stroke-width="3"/></svg>
-        <h2>Lecteur</h2>
-        <div>Sur l'ordinateur. C'est cet onglet que tu partages dans Meet, avec le son.</div>
-      </a>
-      <a href="#souffleur">
-        <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="4" width="24" height="48" rx="5" fill="none" stroke="#1f5fbf" stroke-width="3"/><path d="M22 16h12M22 24h12M22 32h8" stroke="#1f5fbf" stroke-width="3"/></svg>
-        <h2>Souffleur</h2>
-        <div>Dans une autre fenêtre du même ordinateur (que tu ne partages pas), ou sur ton téléphone avec le QR code. Étape en cours, texte, alertes, télécommande.</div>
-      </a>
-    </div>
-    <h3 style="margin-top:32px;font-size:22px">Comment s'installer</h3>
-    <ol class="plan">
-      <li>Ouvre ce fichier dans Chrome, choisis <b>Lecteur</b> et charge la vidéo officielle de la séance (« Expérience Boum Buddy »).</li>
-      <li><b>Souffleur sur le même ordinateur</b> : ouvre ce même fichier dans une deuxième fenêtre Chrome, placée à côté, et choisis <b>Souffleur</b>. Ils se relient tout seuls.<br><b>Ou sur ton téléphone</b> : ouvre la page en ligne (si elle a été mise sur internet), ou plus simplement scanne le <b>QR code</b> affiché par le lecteur. À faire une seule fois : ensuite, le téléphone se relie tout seul.</li>
-      <li>Dans Meet, « Présenter » → « Onglet Chrome » → l'onglet du lecteur, en cochant <b>Partager aussi l'audio de l'onglet</b>. Puis <b>F</b> dans le lecteur pour le plein écran.</li>
-      <li>15 minutes avant l'heure annoncée, Espace dans le lecteur (ou le bouton bleu du souffleur). La vidéo s'arrête seule aux bons moments ; tu dis ton texte, puis tu relances.</li>
-    </ol>
-    <p class="mute">Le souffleur suit le lecteur tout seul : il passe à la bonne étape à chaque pause, et son gros bouton relance la vidéo à distance. Si la liaison tombe, « Étape suivante » dans le souffleur et Espace dans le lecteur marchent toujours à la main. Pour le téléphone, la liaison passe par deux services gratuits et publics (HiveMQ et EMQX ; si l'un tombe, l'autre continue). Seules la position de la vidéo et les commandes lecture/pause y transitent, jamais de nom ni de message.</p>
-    <h3 style="margin-top:32px;font-size:22px">Dans Meet, avant d'ouvrir la salle</h3>
-    <p class="mute">Meet sait faire lui-même ce qu'un assistant humain ferait pour les micros et l'entrée des participants. Ces réglages sont dans « Commandes de l'organisateur » (le cadenas, en bas à droite). Vérifie pendant ton test qu'ils apparaissent bien sur ton compte.</p>
-    <ol class="plan">
-      <li><b>Personne n'attend à la porte</b> : active « Accès rapide », ou mets « Accès à la réunion » sur « Ouvert ». Les participants entrent sans que tu aies à les accepter.</li>
-      <li><b>Micros coupés pour tous</b> : désactive « Activer leur micro ». Personne ne peut faire de bruit, même en arrivant en retard.</li>
-      <li><b>Partage d'expérience</b> : le souffleur te dira quand réactiver « Activer leur micro » (pause 40:08), puis quand le couper de nouveau.</li>
-      <li><b>Chat</b> : laisse « Envoyer des messages dans le chat » activé ; le souffleur t'aide à répondre.</li>
-    </ol>
-  </div>
+<header class="hero band"><div class="in two">
+<div>
+<h1>Bienvenue, Boum Buddy</h1>
+<p>Tout pour offrir une séance de méditation Miracle of Mind en ligne, au même endroit : préparer, animer, conclure, et savoir quoi faire si quelque chose bloque.</p>
+<p>Aucun compte n'est nécessaire.</p>
+<div class="actions"><a class="btn" href="#lecteur" target="_blank">Ouvrir le lecteur</a><a class="btn creux" href="#souffleur" target="_blank" data-souffleur>Ouvrir le souffleur</a></div>
+</div>
+<div class="time">
+<label for="h-seance">À quelle heure est ta séance ?</label>
+<input type="time" id="h-seance" value="19:30">
+<ol id="plan"></ol>
+<small id="coupe"></small>
+</div>
+</div></header>
+
+<nav aria-label="Étapes"><div class="in"><a href="#preparer">Préparer</a><a href="#animer">Animer</a><a href="#conclure">Conclure</a><a href="#depannage">Ça bloque ?</a></div></nav>
+
+<main>
+<section class="band soft" id="preparer"><div class="in">
+<h2>Préparer</h2>
+<p>Il te faut un ordinateur avec Chrome. Coche au fur et à mesure : tes coches restent sur cet appareil.</p>
+<div class="two">
+<div><h3>Quelques jours avant</h3><ul class="chk" id="c1"></ul></div>
+<div><h3>Le jour même, 45 minutes avant</h3><ul class="chk" id="c2"></ul>
+<h3 class="suite">Dans Meet, avec le cadenas « Commandes de l'organisateur »</h3><ul class="chk" id="c3"></ul></div>
+</div>
+<p><button id="raz" type="button">Tout remettre à zéro pour une nouvelle séance</button></p>
+</div></section>
+
+<section class="band" id="animer"><div class="in">
+<h2>Animer</h2>
+<p>Sadhguru guide la méditation dans la vidéo. Ton rôle : lancer la vidéo, puis dire le texte du script à chaque écran noir. La vidéo se met en pause toute seule au bon moment et ton texte s'affiche.</p>
+<div class="choix">
+<a href="#lecteur" target="_blank">
+<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="10" width="48" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 18v14l12-7z" fill="currentColor"/><path d="M18 48h20M28 40v8" stroke="currentColor" stroke-width="3"/></svg>
+<b>Lecteur</b><span>Sur l'ordinateur. C'est l'onglet que tu partages dans Meet, avec le son.</span></a>
+<a href="#souffleur" target="_blank" data-souffleur>
+<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="4" width="24" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 16h12M22 24h12M22 32h8" stroke="currentColor" stroke-width="3"/></svg>
+<b>Souffleur</b><span>Pour toi seulement, dans une autre fenêtre ou sur ton téléphone. Ton texte, les alertes et la télécommande.</span></a>
+</div>
+<ol class="steps">
+<li>Ouvre le <b>Lecteur</b>, choisis la vidéo sur ton ordinateur, puis clique sur <b>Prêt : afficher la vidéo</b>.</li>
+<li>Ouvre le <b>Souffleur</b> sur le même ordinateur : il se relie tout seul. Sur ton téléphone, scanne une fois le QR code affiché par le lecteur.</li>
+<li>Dans Meet, clique sur <b>Présenter</b>, puis <b>Onglet Chrome</b>. Choisis l'onglet du lecteur et coche <b>Partager aussi l'audio de l'onglet</b>. Dans le lecteur, la touche <b>F</b> met la vidéo en plein écran.</li>
+<li>15 minutes avant l'heure annoncée, lance la vidéo avec la touche <b>Espace</b> ou le bouton bleu du souffleur.</li>
+<li>À chaque pause, dis ton texte, puis relance la vidéo.</li>
+</ol>
+<h3 class="suite">Les 7 écrans noirs de la vidéo</h3>
+<ol class="film" id="film"></ol>
+<p>En France, pas de namaskar à l'ouverture, sauf si ton public connaît déjà Sadhguru. Le namaskar se fait à la fin. Suis la vidéo et le script dans l'ordre, sans rien ajouter.</p>
+</div></section>
+
+<section class="band soft" id="conclure"><div class="in two">
+<div><h2>Conclure</h2>
+<p>Remplis ton compte rendu juste après la séance. Il prend environ une minute. Garde sous la main le nombre de participants.</p>
+<p id="bilan" hidden></p>
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe9MUDAALwZAkYu1IFu5cuWLr26zYDxY2UqnkAjcudx4_lMsQ/viewform" target="_blank" rel="noopener">Remplir le compte rendu</a></div>
+<div><h3>L'appli Miracle of Mind, pour tes participants</h3>
+<ul class="lnk">
+<li><a href="https://apps.apple.com/fr/app/id6737795677" target="_blank" rel="noopener">Pour iPhone</a><span>Gratuite, sur l'App Store.</span></li>
+<li><a href="https://play.google.com/store/apps/details?id=org.sadhguru.miracleofmind" target="_blank" rel="noopener">Pour Android</a><span>Gratuite, sur Google Play.</span></li>
+</ul>
+<p>Pense aussi à raconter ta séance dans le groupe WhatsApp, et à prévoir la prochaine.</p></div>
+</div></section>
+
+<section class="band" id="depannage"><div class="in">
+<h2>Ça bloque ?</h2>
+<p>Pas de panique : mets la vidéo en pause avec la touche Espace, puis cherche ton problème ici.</p>
+<div class="two">
+<div>
+<details open><summary>Les participants n'entendent pas la vidéo</summary><ol class="steps"><li>Mets la vidéo en pause.</li><li>Dans Meet, clique sur <b>Arrêter le partage</b>.</li><li>Partage de nouveau l'onglet du lecteur en cochant <b>Partager aussi l'audio de l'onglet</b>.</li><li>Relance : la vidéo reprend au même endroit.</li></ol></details>
+<details><summary>La vidéo ne se télécharge pas</summary><p>Ouvre le lien sur un ordinateur et clique sur la flèche <b>Télécharger</b>, en haut à droite. Le fichier pèse environ 280 Mo. Si Google dit qu'il ne peut pas l'analyser, c'est à cause de sa taille : choisis <b>Télécharger quand même</b>.</p></details>
+<details><summary>Le souffleur ne suit pas la vidéo</summary><p>Sur ton téléphone, vérifie que le code à 6 caractères est le même que dans le lecteur, et ouvre la page dans Chrome, pas dans l'aperçu de WhatsApp. Si rien ne change, continue à la main : <b>Étape suivante</b> dans le souffleur, <b>Espace</b> dans le lecteur.</p></details>
+<details><summary>Le lecteur ne marche pas</summary><p>Ouvre la vidéo dans un onglet Chrome en y glissant le fichier, et partage cet onglet. Garde le script à côté et mets toi-même en pause aux 7 temps indiqués <a href="#animer">dans la partie Animer</a>.</p></details>
+<details><summary>Un micro fait du bruit</summary><p>Dans Meet, ouvre <b>Commandes de l'organisateur</b> (le cadenas, en bas à droite) et désactive <b>Activer leur micro</b>. Réactive-le pour le partage d'expérience, à 40:08.</p></details>
+<details><summary>Des participants restent bloqués à l'entrée</summary><p>Dans <b>Commandes de l'organisateur</b>, active <b>Accès rapide</b> ou mets <b>Accès à la réunion</b> sur <b>Ouvert</b>. Tu dois être l'organisateur, connecté au compte Google qui a créé la réunion.</p></details>
+<details><summary>La réunion s'est coupée</summary><p>Avec un compte gratuit, Meet s'arrête au bout de 60 minutes à partir de 3 personnes. Rouvre la même réunion : les participants peuvent revenir avec le même lien. Pour l'éviter, n'ouvre pas la salle plus de 17 minutes avant l'heure annoncée.</p></details>
+<details><summary>Un lien de cette page ne marche pas</summary><p>Écris-le dans le groupe WhatsApp des Boum Buddies, avec le nom du lien. Un coordinateur le corrigera.</p></details>
+<details><summary>Quelles informations passent par internet ?</summary><p>Seulement la position de la vidéo, l'état de Meet et les commandes de lecture ou de pause, pour relier ton téléphone. Elles passent par deux services gratuits et publics, HiveMQ et EMQX. Aucun nom ni message n'y circule.</p></details>
+</div>
+<div class="sos">
+<h3>Quelqu'un ne se sent pas bien</h3><p>Arrête la vidéo. La personne peut s'arrêter, rien ne l'oblige à continuer. Si elle a besoin d'une aide urgente en France, appelez le <b>15</b> ou le <b>112</b>.</p>
+<h3>Une question sur la pratique</h3><p>N'y réponds pas toi-même. Donne cette adresse : <a href="mailto:miracleofmind@sadhguru.org">miracleofmind@sadhguru.org</a></p>
+<h3>Une question de santé</h3><p>Oriente la personne vers son médecin.</p>
+</div>
+</div>
+</div></section>
+</main>
+<footer class="band"><div class="in">Page des bénévoles Miracle of Mind France. Les séances sont gratuites.</div></footer>
 </section>
 
 <section id="lecteur" class="view">
@@ -2603,7 +2734,13 @@ const store={get(k,d){try{const v=localStorage.getItem('bbx-'+k);return v===null
 
 /* ---------- vues ---------- */
 const vues=['accueil','lecteur','souffleur'];
-function route(){const h0=location.hash.slice(1),h=h0.split('=')[0];if(h==='souffleur'&&h0.includes('=')){const c=h0.split('=')[1].toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(c&&window.relierCode)window.relierCode(c);}const v=vues.includes(h)?h:'accueil';vues.forEach(x=>$(x).classList.toggle('on',x===v));if(v==='souffleur')rendre();}
+/* le titre aide à choisir le bon onglet dans Meet */
+const TITRES={accueil:document.title,lecteur:'Lecteur (à partager) · Boum Buddy',souffleur:'Souffleur (ne pas partager) · Boum Buddy'};
+let vueCourante=null;
+function route(){const h0=location.hash.slice(1),h=h0.split('=')[0];if(h==='souffleur'&&h0.includes('=')){const c=h0.split('=')[1].toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(c&&window.relierCode)window.relierCode(c);}const v=vues.includes(h)?h:'accueil';vues.forEach(x=>$(x).classList.toggle('on',x===v));if(v==='souffleur')rendre();document.title=TITRES[v];
+  /* retour vers une partie de l'accueil : elle était masquée quand le navigateur a voulu y défiler */
+  if(v!==vueCourante){vueCourante=v;if(v==='accueil')majAccueil();const but=v==='accueil'&&h?$(h):null;if(but)but.scrollIntoView();else scrollTo(0,0);}
+}
 addEventListener('hashchange',route);
 
 /* ---------- lecteur ---------- */
@@ -2690,7 +2827,7 @@ const texte=k=>typeof T[k]==='function'?T[k]():T[k];
 let idx=store.get('idx',0),nb=store.get('nb',0);
 ['heure','prenom','metier','orga','annee'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>{store.set(id,$(id).value);rendre();});});
 const MSGS=[
-{t:'Accueil (à 19h15)',m:()=>`Bienvenue 🙏 La séance commence à ${$('heure').value.replace(':','h')}. Gardez votre micro coupé et mettez votre téléphone en mode silencieux.`},
+{t:'Accueil (15 min avant)',m:()=>`Bienvenue 🙏 La séance commence à ${$('heure').value.replace(':','h')}. Gardez votre micro coupé et mettez votre téléphone en mode silencieux.`},
 {t:'Fin (après le namaskar)',m:()=>`Merci d'avoir partagé ce moment 🙏 L'appli Miracle of Mind est gratuite : https://link.miracleofmind.org/Aoy32/pnp0/r_9542134daf. Pour vos questions sur la pratique : miracleofmind@sadhguru.org`}
 ];
 function rendre(){
@@ -3002,6 +3139,66 @@ function alerte(){
   a.innerHTML=`<div class="gros">${esc(gros)}</div><div class="det">${esc(det)}</div>`;
 }
 setInterval(alerte,250);
+
+/* ---------- accueil ---------- */
+/* Fichiers de Loïc sur Drive : adresse à renseigner ici seulement avec son accord, ce dépôt est public. */
+const LIENS={video:'',script:'',consignes:''};
+const lien=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:`<b>${t}</b>`;
+const LISTES={
+c1:[
+['video',`Télécharger ${lien(LIENS.video,'la vidéo de la séance')} sur l'ordinateur (280 Mo).`],
+['script',`Lire ${lien(LIENS.script,'le script')} et ${lien(LIENS.consignes,'les consignes de la séance')}.`+(LIENS.video?'':' Tu n\'as pas ces fichiers ? Demande-les à ton coordinateur.')],
+['meet','Créer la réunion Google Meet avec ton compte et envoyer le lien aux invités.'],
+['net',`Tester ta connexion sur ${lien('https://www.speedtest.net','speedtest.net')}.`],
+['repet','Faire une répétition complète sur Meet avec une autre personne. Elle doit voir et entendre la vidéo.'],
+['soutien','Si possible, trouver une personne pour accueillir et suivre le chat.'],
+['visuel','Une affiche ou un visuel ? Le faire valider par un coordinateur avant de le partager.']],
+c2:[
+['secteur','Brancher l\'ordinateur et couper les notifications.'],
+['lien','Tester le lien : c\'est bien la bonne réunion.'],
+['son','Vérifier ton micro, ta caméra et la lumière.'],
+['tenue','S\'installer au calme, avec une tenue claire et neutre.'],
+['assist','Ouvrir le lecteur et charger la vidéo.']],
+c3:[
+['acces','Activer <b>Accès rapide</b>, ou mettre <b>Accès à la réunion</b> sur <b>Ouvert</b> : personne n\'attend à la porte.'],
+['micros','Désactiver <b>Activer leur micro</b>. Le souffleur te dira quand le réactiver, à 40:08.'],
+['chat','Laisser <b>Envoyer des messages dans le chat</b> activé.']]
+};
+let coches=store.get('coches',{});
+const dessinerListes=()=>Object.entries(LISTES).forEach(([id,l])=>{$(id).innerHTML=l.map(([k,t])=>`<li><label><input type="checkbox" id="k-${k}"${coches[k]?' checked':''}><span>${t}</span></label></li>`).join('');});
+dessinerListes();
+$('preparer').addEventListener('change',e=>{if(e.target.type==='checkbox'){coches[e.target.id.slice(2)]=e.target.checked;store.set('coches',coches);}});
+const afficherBilan=()=>{$('nb').textContent=nb;$('bilan').hidden=!nb;$('bilan').textContent=`Compté dans le souffleur : ${nb} participant${nb>1?'s':''}.`;};
+$('raz').addEventListener('click',()=>{coches={};store.set('coches',coches);nb=0;store.set('nb',nb);dessinerListes();afficherBilan();});
+$('film').innerHTML=['Accueille, à l\'heure annoncée.','Présente-toi et présente Isha.','Pose les questions, fais la démonstration des mains.','Annonce la méditation.','Invite à ouvrir les yeux.','Ouvre les micros pour le partage d\'expérience.','Présente l\'appli, remercie, namaskar.'].map((x,i)=>`<li><b>${fmt(STOPS[i])}</b><span>${x}</span></li>`).join('');
+
+/* horaires de la séance, avec le temps restant jusqu'à la prochaine action */
+const PLAN=[[-45,'Installe-toi et teste le son'],[-17,'Ouvre la salle Meet, pas avant'],[-15,'Lance la vidéo : la musique commence'],[0,'Accueille les participants au premier écran noir']];
+function horaires(){
+  const m=/^(\d\d):(\d\d)/.exec($('h-seance').value);if(!m)return;
+  const debut=+m[1]*60+ +m[2],d=new Date(),la=d.getHours()*60+d.getMinutes();
+  const at=x=>{const v=(debut+x+1440)%1440;return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');};
+  const suite=PLAN.findIndex(([x])=>debut+x>=la);
+  const dans=n=>n<1?'Maintenant':n<60?`Dans ${n} min`:`Dans ${Math.floor(n/60)} h ${String(n%60).padStart(2,'0')}`;
+  $('plan').innerHTML=PLAN.map(([x,t],i)=>`<li><b>${at(x)}</b><span>${t}${i===suite?`<em>${dans(debut+x-la)}</em>`:''}</span></li>`).join('');
+  $('coupe').textContent=`Avec un Meet gratuit, la réunion s'arrête vers ${at(43)} si tu ouvres la salle à ${at(-17)}.`;
+}
+/* une seule heure pour l'accueil, le lecteur et le souffleur */
+$('h-seance').addEventListener('input',()=>{const v=$('h-seance').value;if(!v)return;$('heure-l').value=v;$('heure-l').dispatchEvent(new Event('input'));rendre();horaires();});
+function majAccueil(){$('h-seance').value=$('heure').value;horaires();afficherBilan();}
+setInterval(horaires,15000);
+/* réglages changés dans une autre fenêtre du même navigateur */
+addEventListener('storage',e=>{
+  if(e.key==='bbx-heure'){const v=store.get('heure','');if(!v)return;$('heure').value=$('heure-l').value=v;if(!store.get('txt-bienvenue',''))$('txt-bienvenue').value=TXT.bienvenue();rendre();horloge();majAccueil();}
+  else if(e.key==='bbx-nb'){nb=store.get('nb',0);afficherBilan();}
+  else if(e.key==='bbx-coches'){coches=store.get('coches',{});dessinerListes();}
+});
+/* sur ordinateur, le souffleur s'ouvre dans sa propre fenêtre, à côté de l'onglet partagé */
+document.querySelectorAll('[data-souffleur]').forEach(a=>a.addEventListener('click',e=>{
+  if(!matchMedia('(hover:hover) and (min-width:800px)').matches||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const w=window.open(a.href,'bbx-souffleur','popup,width=560,height=860');if(w){e.preventDefault();w.focus();}
+}));
+majAccueil();
 route();
 
 }
