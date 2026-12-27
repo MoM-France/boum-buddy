@@ -3141,13 +3141,17 @@ function alerte(){
 setInterval(alerte,250);
 
 /* ---------- accueil ---------- */
-/* Fichiers de Loïc sur Drive : adresse à renseigner ici seulement avec son accord, ce dépôt est public. */
-const LIENS={video:'',script:'',consignes:''};
-const lien=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:`<b>${t}</b>`;
+/* Fichiers de Loïc sur Drive, publiés ici avec son accord */
+const LIENS={
+  video:'https://drive.google.com/file/d/1DW1z0nNS-4_Yjo1N0DnDtEypmBTkuNQn/view',
+  script:'https://drive.google.com/file/d/1sPwEvOOXKdpZ6zQ14Awj6Lb6dEgGV_d0/view',
+  consignes:'https://drive.google.com/file/d/1VujnoZud-FP0mUlJLUvL0Zka70JXt-ZW/view'
+};
+const lien=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
 const LISTES={
 c1:[
 ['video',`Télécharger ${lien(LIENS.video,'la vidéo de la séance')} sur l'ordinateur (280 Mo).`],
-['script',`Lire ${lien(LIENS.script,'le script')} et ${lien(LIENS.consignes,'les consignes de la séance')}.`+(LIENS.video?'':' Tu n\'as pas ces fichiers ? Demande-les à ton coordinateur.')],
+['script',`Lire ${lien(LIENS.script,'le script')} et ${lien(LIENS.consignes,'les consignes de la séance')}.`],
 ['meet','Créer la réunion Google Meet avec ton compte et envoyer le lien aux invités.'],
 ['net',`Tester ta connexion sur ${lien('https://www.speedtest.net','speedtest.net')}.`],
 ['repet','Faire une répétition complète sur Meet avec une autre personne. Elle doit voir et entendre la vidéo.'],
