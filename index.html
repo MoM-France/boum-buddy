@@ -174,7 +174,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
           <li><b>Micros des participants</b> : coupés dès que tu entres dans la réunion, autorisés seulement au partage (pause 40:08), puis recoupés.</li>
           <li><b>Ta caméra et ton micro</b> : coupés pendant les vidéos et la méditation à partir de 17:33, rallumés aux pauses.</li>
           <li><b>Message de bienvenue</b> : envoyé au lancement de la vidéo, puis à 13:24 pour les personnes arrivées après.</li>
-          <li><b>Message de fin</b> : envoyé quand tu appuies sur le bouton du souffleur, après le namaskar.</li>
+          <li><b>Message de fin</b> : envoyé tout seul quand tu relances la vidéo après le namaskar (pause 40:54), ou plus tôt avec le bouton du souffleur.</li>
           <li><b>Caméras des participants</b> : jamais touchées.</li>
         </ul>
       </details>
@@ -214,7 +214,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
     <label class="auto"><input type="checkbox" id="auto" checked> Suivre la vidéo automatiquement</label>
     <label class="auto"><input type="checkbox" id="bip"> Bip discret 10 s avant chaque pause (le téléphone vibre déjà s'il le peut)</label>
     <div class="alerte" id="alerte" hidden role="status" aria-live="assertive"></div>
-    <div class="meet-s" id="meet-s" hidden><div id="meet-txt"></div><button id="garder-s" hidden>Garder coupés</button><button id="fin-s" hidden>Envoyer le message de fin</button></div>
+    <div class="meet-s" id="meet-s" hidden><div id="meet-txt"></div><button id="garder-s" hidden>Garder coupés</button><button id="fin-s" hidden>Envoyer le message de fin maintenant</button></div>
     <div class="barre" id="barre"></div>
     <div class="etape" id="etape"></div>
     <button class="telec" id="telec" hidden>▶ Reprendre la vidéo</button>
@@ -2906,6 +2906,8 @@ function voulu(){
   if(enCours()){
     if(joue&&prochain===0)enAttente.b1='bienvenue';else delete enAttente.b1;
     if(ici===0)enAttente.b2='bienvenue';
+    /* message de fin : au bouton, sinon tout seul quand la vidéo repart après le namaskar */
+    if(joue&&prochain>=7)enAttente.fin='fin';
   }
   let moiV=null;
   if(joue)moiV=prochain>=2&&prochain<=6?'off':prochain<2?'on':null;
