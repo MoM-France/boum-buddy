@@ -15,6 +15,10 @@ Tout tient dans `index.html`. GitHub Pages publie la branche `main` : une modifi
 
 `invitation/` donne la photo (`photo.jpg`) que WhatsApp affiche avec le message d'invitation. Le code de la réunion, le jour et l'heure sont après le `#` du lien (`#abc-defg-hij-20261231-1930`) : ils ne sont jamais écrits dans le site. Pour changer la photo, remplace `photo.jpg` par une image de moins de 600 Ko.
 
+## Confidentialité de l'extension
+
+`confidentialite/` est la page que le Chrome Web Store demande pour l'extension « Boum Buddy pour Google Meet ». Si l'extension ou les relais changent, mets cette page à jour avant de publier.
+
 ## Couleurs
 
 - Écran sombre : la vidéo passe, rien à faire. Écran clair : le bénévole parle ou agit.
