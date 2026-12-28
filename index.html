@@ -44,6 +44,7 @@ small,.mute{color:var(--mute)}
 #accueil .carte{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,30px)}
 #accueil .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 #accueil .btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;border:1.5px solid var(--red);border-radius:99px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+#accueil .gros{min-height:64px;padding:14px 32px;font-size:21px}
 #accueil .btn:hover{background:#a51a15;border-color:#a51a15}
 #accueil .creux{background:none;border-color:currentColor;color:var(--nuit-texte)}
 #accueil .creux:hover{background:var(--nuit);border-color:var(--nuit);color:#fff}
@@ -212,6 +213,17 @@ textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:1px so
 #lire .ecran input{min-height:58px;font-size:21px}
 #lire .bas button,#lire summary{font-size:19px}
 #lire .bas details p,#lire .bas li{font-size:19px}
+#lire .consignes{font-size:clamp(19px,2.8vw,22px);line-height:1.45;padding-left:1.4em;margin:14px 0}
+#lire .consignes li{padding:7px 0}
+#lire .etape-n{color:var(--mute);font-size:18px;margin:0 0 6px}
+#lire .dessin{display:block;width:100%;max-width:420px;margin:14px 0;border-radius:12px}
+#lire progress{width:100%;height:22px;accent-color:var(--nuit-texte)}
+#lire .ecran input[type=file]{height:auto;padding:14px}
+#lire input::file-selector-button,#auto-prep input::file-selector-button{font:inherit;font-weight:600;min-height:48px;margin-right:14px;padding:8px 18px;border:0;border-radius:12px;background:#1d3352;color:#fff;cursor:pointer}
+#auto-prep{text-align:center;padding:12vh 0}
+#auto-prep button{min-height:120px;width:100%;font-size:30px;border-radius:20px}
+#auto-prep p{font-size:20px}
+.mode-auto>:not(#auto-prep){display:none}
 #lire .micro{display:inline-block;background:var(--nuit);color:#fff;border-radius:12px;padding:10px 18px;font-size:20px;font-weight:600}
 details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}
 .liste button{display:block;width:100%;text-align:left;margin:6px 0;border-radius:10px}
@@ -229,8 +241,8 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;p
 <div>
 <h1>Bienvenue, Boum Buddy</h1>
 <p>Tout pour offrir une séance de méditation Miracle of Mind en ligne, au même endroit : préparer, animer, conclure, et savoir quoi faire si quelque chose bloque.</p>
-<p>Aucun compte n'est nécessaire.</p>
-<div class="actions"><a class="btn" href="#lecteur" target="_blank">Ouvrir le lecteur</a><a class="btn creux" href="#souffleur" target="_blank" data-souffleur>Ouvrir le souffleur</a></div>
+<p><b>Laisse-toi guider : une seule chose à faire à la fois.</b> Il te faut un ordinateur avec Chrome et un compte Google.</p>
+<div class="actions"><a class="btn gros" href="#seance" target="_blank" data-seance>Commencer ma séance</a><a class="btn creux" href="#animer">Je connais déjà : lecteur et souffleur</a></div>
 </div>
 <div class="time">
 <label for="h-seance">À quelle heure est ta séance ?</label>
@@ -331,6 +343,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;p
 
 <section id="lecteur" class="view" role="main">
   <div id="prep">
+    <div id="auto-prep" hidden><h1>Vidéo de la séance</h1><p id="auto-txt" role="status">Un instant, je prépare la vidéo…</p><button class="main" id="auto-go" hidden>Clique ici</button><div id="auto-fichier" hidden><label for="fichier-auto" style="font-size:20px">Choisis la vidéo de la séance</label><input id="fichier-auto" type="file" accept="video/*"></div></div>
     <p><a href="#accueil" style="color:#aaa">← Accueil</a></p>
     <h1>Lecteur</h1>
     <p>Charge la vidéo avant de partager l'onglet. Rien de cet écran ne sera vu une fois la séance lancée : seulement la vidéo, sur fond noir.</p>
@@ -2825,7 +2838,7 @@ const vues=['accueil','lecteur','souffleur','lire'];
 /* le titre aide à choisir le bon onglet dans Meet */
 const TITRES={accueil:document.title,lecteur:'Lecteur (à partager) · Boum Buddy',souffleur:'Souffleur (ne pas partager) · Boum Buddy',lire:'Ma séance (ne pas partager) · Boum Buddy'};
 let vueCourante=null,prete=false;
-function route(){const h0=location.hash.slice(1),h=h0.split('=')[0];if(h==='lire')lireLien(h0);if((h==='souffleur'||h==='lire')&&h0.includes('=')){const c=h0.split('=')[1].toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(c&&window.relierCode)window.relierCode(c);}const v=vues.includes(h)?h:'accueil';vues.forEach(x=>$(x).classList.toggle('on',x===v));if(v==='souffleur')rendre();if(v==='lire')dessinerLire();document.title=TITRES[v];
+function route(){const h0=location.hash.slice(1),h=h0.split('=')[0];if(h==='lire')lireLien(h0);if((h==='souffleur'||h==='lire')&&h0.includes('=')){const c=h0.split('=')[1].toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(c&&window.relierCode)window.relierCode(c);}const v=h==='seance'?'lire':vues.includes(h)?h:'accueil';vues.forEach(x=>$(x).classList.toggle('on',x===v));if(v==='souffleur')rendre();if(v==='lire')dessinerLire();document.title=TITRES[v];
   /* retour vers une partie de l'accueil : elle était masquée quand le navigateur a voulu y défiler */
   if(v!==vueCourante){vueCourante=v;if(v==='accueil')majAccueil();const but=v==='accueil'&&h?$(h):null;if(but)but.scrollIntoView();else scrollTo(0,0);if(prete){const f=but||$(v).querySelector('h1');f.tabIndex=-1;f.focus({preventScroll:true});}}
   prete=true;veiller();
@@ -2909,6 +2922,38 @@ async function veiller(){
 }
 document.addEventListener('visibilitychange',veiller);
 addEventListener('pointerdown',veiller);
+
+/* ---------- vidéo gardée sur l'ordinateur, pour ne la choisir qu'une fois ---------- */
+const modeAuto=()=>location.hash==='#lecteur=auto';
+const dureeDe=f=>new Promise((ok,non)=>{const v=document.createElement('video'),u=URL.createObjectURL(f),fin=g=>x=>{URL.revokeObjectURL(u);g(x);};v.preload='metadata';v.onloadedmetadata=()=>fin(ok)(v.duration);v.onerror=fin(non);v.src=u;});
+async function garderVideo(f,avance){
+  const dir=await navigator.storage.getDirectory(),h=await dir.getFileHandle('seance-video',{create:true}),w=await h.createWritable();
+  let n=0;
+  try{const r=f.stream().getReader();for(;;){const{done,value}=await r.read();if(done)break;await w.write(value);n+=value.length;avance(n/f.size);}await w.close();}
+  catch(e){try{await w.abort();}catch(e2){}throw e;}
+  if((await h.getFile()).size!==f.size)throw new Error('copie incomplète');
+  try{await navigator.storage.persist();}catch(e){}
+}
+const videoGardee=async()=>{try{const f=await(await(await navigator.storage.getDirectory()).getFileHandle('seance-video')).getFile();return f.size?f:null;}catch(e){return null;}};
+const chargerVideo=f=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);erreurVideo=false;video.src=url;$('go').disabled=false;};
+let autoCharge=false;
+async function preparerAuto(){
+  $('prep').classList.toggle('mode-auto',modeAuto());$('auto-prep').hidden=!modeAuto();
+  if(!modeAuto()||autoCharge)return;
+  autoCharge=true;
+  const f=await videoGardee();
+  if(f){chargerVideo(f);autoPret();}
+  else{$('auto-txt').textContent='Je n\'ai pas encore la vidéo sur cet ordinateur.';$('auto-fichier').hidden=false;}
+}
+function autoPret(){
+  $('auto-txt').textContent='La vidéo est prête. Clique sur le bouton rouge.';$('auto-go').hidden=false;$('auto-fichier').hidden=true;
+  /* onglet fermé ou rechargé pendant la séance : on reprend au même endroit */
+  const r=store.get('reprise',null);$('depart').value=r&&Date.now()-r.q<30*60e3&&r.t>=STOPS[0]?fmt(r.t):'00:00';
+}
+$('fichier-auto').addEventListener('change',e=>{const f=e.target.files[0];if(f){chargerVideo(f);autoPret();}});
+video.addEventListener('error',()=>{if(modeAuto()&&video.getAttribute('src')){$('auto-txt').textContent='Chrome ne peut pas lire cette vidéo. Choisis de nouveau le fichier.';$('auto-go').hidden=true;$('auto-fichier').hidden=false;}});
+$('auto-go').addEventListener('click',()=>$('go').click());
+addEventListener('hashchange',preparerAuto);
 
 /* ---------- souffleur ---------- */
 const T={
@@ -3084,7 +3129,7 @@ $('code-l').textContent=codeL;
 const moi=Math.random().toString(36).slice(2,10);
 const vus=new Set(),derniers={};
 let numero=0;
-const vueL=()=>location.hash.startsWith('#lecteur'),vueS=()=>/^#(souffleur|lire)/.test(location.hash);
+const vueL=()=>location.hash.startsWith('#lecteur'),vueS=()=>/^#(souffleur|lire|seance)/.test(location.hash);
 const recevoir=(m,net)=>{
   if(!m||m.de===moi)return;
   if(m.type==='etat'&&vueS()){
@@ -3098,7 +3143,9 @@ const recevoir=(m,net)=>{
   }else if(m.type==='cmd'&&vueL()&&scene.classList.contains('on')){
     if(m.pour&&m.pour!==moi)return;
     if(vus.has(m.id))return;vus.add(m.id);
-    if(m.a==='play')video.play().catch(()=>{});else if(m.a==='pause')video.pause();else if(m.a==='garder'||m.a==='fin')ordreMeet(m.a,m.n);
+    if(m.a==='play'){if(Number.isFinite(m.t)&&prochain===0&&video.currentTime<2){video.currentTime=Math.min(m.t,STOPS[0]-10);}video.play().catch(()=>{});}
+    else if(m.a==='debut'){video.pause();video.currentTime=0;recaler();store.set('reprise',null);}
+    else if(m.a==='pause')video.pause();else if(m.a==='garder'||m.a==='fin')ordreMeet(m.a,m.n);
   }else if(m.type==='qui'&&vueL()){vuSouffleur=Date.now();verifierPret();if(!m.la)pousser();}
 };
 /* même ordinateur */
@@ -3164,7 +3211,8 @@ const demarrer=()=>{
   if(vueL()){oublierLect();afficherQR();if($('net-l').checked)relierNet(codeL,'lecteur');else{fermerNet();majNet();}}
   else if(vueS()){
     envoyerLocal({type:'qui',de:moi});
-    if(!location.hash.includes('=')){const c=propre(store.get('codeS',''));if(c.length===6)window.relierCode(c);else{fermerNet();majLien();}}
+    if(solo()){fermerNet();majLien();}
+    else if(!location.hash.includes('=')){const c=propre(store.get('codeS',''));if(c.length===6)window.relierCode(c);else{fermerNet();majLien();}}
   }else{fermerNet();oublierLect();}
 };
 addEventListener('hashchange',demarrer);
@@ -3182,7 +3230,7 @@ setInterval(majLien,3000);
 setTimeout(demarrer,0);
 
 /* ---------- Google Meet (avec l'extension Boum Buddy) ---------- */
-let extVersion=null,meetSt=null,garder=-1,enAttente={},seance=null,avertiVerif='',dernierResume='';
+let autoFait=false,extVersion=null,meetSt=null,garder=-1,enAttente={},seance=null,avertiVerif='',dernierResume='';
 const codeMeet=()=>{const m=$('lien-meet').value.trim().toLowerCase().match(/(?:^|meet\.google\.com\/)([a-z]{3}-[a-z]{4}-[a-z]{3})(?:$|[/?#])/);return m?m[1]:null;};
 const autoMeet=()=>$('auto-meet').checked;
 const pauseIci=()=>video.paused?STOPS.findIndex(s=>Math.abs((video.currentTime||0)-s)<=1):-1;
@@ -3217,6 +3265,7 @@ addEventListener('message',e=>{
   if(e.source!==window||!e.data||e.data.src!=='bbx-ext')return;
   extVersion=e.data.version;
   if(e.data.type==='statut'&&e.data.statut){meetSt=e.data.statut;if(meetSt.verif){const o=meetSt.verif,l=[['cam','ta caméra'],['mic','ton micro'],['orga','les micros des participants'],['chat','le chat']];const k=l.filter(x=>!o[x[0]]).map(x=>x[1]);avertiVerif=k.length?`⚠️ Introuvable dans Meet : ${k.join(', ')}. À faire à la main.`:'✅ Tout est trouvé : ta caméra, ton micro, les micros des participants et le chat.';}const r=JSON.stringify(resumeMeet());if(r!==dernierResume){dernierResume=r;pousser();}}
+  if(modeAuto()&&!autoFait&&codeMeet()){autoFait=true;$('auto-meet').checked=true;demarrerAuto();}
   dessinerMeet();
 });
 const demanderExt=()=>window.postMessage({src:'bbx-page',type:'bonjour'},location.origin);
@@ -3317,25 +3366,131 @@ const dansMin=s=>s<60?'moins d\'une minute':s<90?'environ une minute':`environ $
 /* les indications entre crochets ne se lisent pas à voix haute */
 const texteALire=k=>esc(texte(k)).replace(/\[[^\]]*\]|\((?:Pause|Ils peuvent)[^)]*\)/g,m=>`<span class="geste">${m}</span>`);
 const CHAMPS=[['prenom','Ton prénom'],['metier','Ta profession'],['orga','Où tu travailles'],['annee','Année de ton premier programme Isha']];
+/* ---------- parcours du bénévole seul : #seance ---------- */
+const solo=()=>location.hash.startsWith('#seance');
+let soloJ=Date.now()-store.get('soloQuand',0)<3*3600e3?store.get('soloJ',0):0,soloModif='',importer=null,importErreur='',lancement=0;
+const essai=()=>store.get('soloEssai',false);
+function allerJ(n){soloJ=n;store.set('soloJ',n);store.set('soloQuand',Date.now());}
+const debutSeance=()=>{const [a,m,j]=($('jour').value||'').split('-').map(Number),[h,mn]=($('heure').value||'').split(':').map(Number);return a&&Number.isFinite(h)?new Date(a,m-1,j,h,mn).getTime():0;};
+const heureDe=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}h${String(d.getMinutes()).padStart(2,'0')}`;};
+const jourDe=t=>new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const PREPA=[
+['infos',()=>store.get('soloInfos',false)],
+['meet',()=>!!codeMeet()],
+['video',()=>!!store.get('videoOk','')],
+['date',()=>store.get('soloDate','')===$('jour').value+$('heure').value&&$('jour').value>=aujourdhui()],
+['inviter',()=>store.get('soloInvite','')===$('jour').value]];
+/* trois fenêtres rangées : la réunion et la vidéo à gauche, les consignes à droite */
+const largeurGuide=()=>Math.round(Math.min(560,Math.max(420,screen.availWidth*.36)));
+const fenetre=(u,nom,guide)=>{const g=largeurGuide(),L=screen.availWidth,x=screen.availLeft||0;return window.open(u,nom,`popup,top=${screen.availTop||0},height=${screen.availHeight},left=${guide?x+L-g:x},width=${guide?g:L-g}`);};
+const urlMeet=()=>{const u=$('lien-meet').value.match(/[?&]authuser=(\d+)/);return 'https://meet.google.com/'+codeMeet()+(u?'?authuser='+u[1]:'');};
+const DESSIN=`<svg class="dessin" viewBox="0 0 420 210" role="img" aria-label="Fenêtre de Chrome : choisir Onglet Chrome, puis Lecteur (à partager), puis Partager"><rect width="420" height="210" rx="12" fill="#fff" stroke="#cbc2b4" stroke-width="2"/><g font-family="Inter,Arial,sans-serif" font-size="14" fill="#2a2421"><text x="20" y="32" font-weight="600">1. Onglet Chrome</text><path d="M20 41h112" stroke="#1d3352" stroke-width="3"/><text x="160" y="32" fill="#6a6057">Fenêtre</text><text x="250" y="32" fill="#6a6057">Écran entier</text><rect x="20" y="58" width="380" height="42" rx="8" fill="#e4ded4" stroke="#1d3352" stroke-width="2"/><text x="36" y="84" font-weight="600">2. Lecteur (à partager) · Boum Buddy</text><rect x="20" y="112" width="380" height="32" rx="8" fill="#f5f1ea"/><text x="36" y="133" fill="#6a6057">Autre onglet</text><rect x="20" y="163" width="34" height="20" rx="10" fill="#1d3352"/><circle cx="44" cy="173" r="7" fill="#fff"/><text x="62" y="178">3. Audio de l'onglet</text><rect x="288" y="156" width="112" height="36" rx="18" fill="#1d3352"/><text x="304" y="179" fill="#fff" font-weight="600">4. Partager</text></g></svg>`;
+function ecranSolo(btn){
+  const petit=(id,t)=>btn(id,t,'second');
+  if(screen.width<800&&!matchMedia('(hover:hover)').matches)return{c:'',a:'',h:`<h1>Il te faut un ordinateur</h1><p class="grand">Un téléphone ne peut pas partager la vidéo dans la réunion. Ouvre cette page dans Chrome, sur un ordinateur.</p>`};
+  const k=soloModif||(PREPA.find(([,ok])=>!ok())||[])[0],rang=PREPA.findIndex(x=>x[0]===k)+1,n=`<p class="etape-n">Préparation : étape ${rang} sur ${PREPA.length}</p>`;
+  if(soloJ===0&&k){
+    if(k==='infos')return{c:'',a:'',h:`${n}<h1>Bonjour !</h1><p class="grand">Remplis ces quatre lignes. Elles complètent les textes que tu vas lire.</p>${CHAMPS.map(([c,t])=>`<label for="l-${c}">${t}</label><input id="l-${c}" value="${esc($(c).value)}" autocomplete="off"${c==='annee'?' inputmode="numeric"':''}>`).join('')}${btn('l-s-infos','C\'est bon, je continue')}`};
+    if(k==='meet')return{c:'',a:'',h:`${n}<h1>Crée ta réunion</h1><p class="grand">À faire une seule fois. Le même lien servira à toutes tes séances.</p>${btn('l-s-creer','Ouvrir Google Meet','second')}<ol class="consignes"><li>Clique sur <b>Nouvelle réunion</b>.</li><li>Choisis la ligne pour créer une réunion <b>pour plus tard</b>.</li><li>Une adresse s'affiche. Clique sur le petit dessin à côté pour la <b>copier</b>.</li></ol><label for="l-lien">Colle l'adresse ici (touches Ctrl et V)</label><input id="l-lien" autocomplete="off" placeholder="meet.google.com/abc-defg-hij"><p class="grand" id="l-lien-txt" role="status"></p>${btn('l-s-meet','Continuer')}`};
+    if(k==='video')return importer!==null?{c:'',a:'',h:`${n}<h1>Je garde la vidéo</h1><p class="grand">Ne ferme pas cette page. Cela prend une minute environ.</p><progress id="l-avance" max="1" value="0" aria-label="Copie de la vidéo"></progress>`}:{c:'',a:importErreur,h:`${n}<h1>La vidéo</h1><p class="grand">À faire une seule fois. Ensuite, elle s'ouvrira toute seule.</p><p class="grand"><b>1. Télécharge la vidéo.</b> Dans la page qui s'ouvre, clique sur la flèche en haut à droite. Si Google affiche un avertissement, choisis <b>Télécharger quand même</b>. Attends la fin : elle est lourde.</p><a class="action second" href="${esc(LIENS.video)}" target="_blank" rel="noopener">Télécharger la vidéo</a><p class="grand"><b>2. Donne-moi la vidéo.</b> Elle est dans le dossier <b>Téléchargements</b>.</p><label for="l-video">Choisir la vidéo</label><input id="l-video" type="file" accept="video/*">${importErreur?`<p class="grand"><b>${esc(importErreur)}</b></p>`:''}`};
+    if(k==='date')return{c:'',a:'',h:`${n}<h1>Quand est ta séance ?</h1><label for="l-jour">Le jour</label><input id="l-jour" type="date" min="${aujourdhui()}" value="${esc($('jour').value)}"><label for="l-heure-s">L'heure d'accueil des participants</label><input id="l-heure-s" type="time" value="${esc($('heure').value)}">${btn('l-s-date','C\'est bon, je continue')}`};
+    return{c:'',a:'',h:`${n}<h1>Invite tes participants</h1><p class="grand">Voici ton message. Copie-le, puis colle-le dans WhatsApp ou dans un e-mail.</p><p class="msg grand" style="white-space:pre-line">${esc(texteInvit())}</p>${btn('l-s-copier','Copier le message')}<p class="grand" id="l-copie" role="status"></p>${petit('l-s-invite','C\'est fait, je continue')}`};
+  }
+  const d=debutSeance(),t=Date.now(),e=essai(),titre=(i)=>`<p class="etape-n">${e?'Essai':'Séance'} : étape ${i} sur 4</p>`;
+  if(soloJ===0){
+    const loin=t<d-45*60e3;
+    return{c:'',a:'',h:`<h1>${loin?'Tout est prêt !':'C\'est le moment'}</h1><p class="grand">Ta séance : <b>${jourDe(d)} à ${heureDe(d)}</b>.</p>${loin?`<p class="grand">Reviens sur cette page ce jour-là à <b>${heureDe(d-45*60e3)}</b>.</p>${btn('l-s-essai','Faire un essai')}`:`<p class="grand">Installe-toi au calme. Branche ton ordinateur.</p>${btn('l-s-go','Commencer')}`}${petit('l-s-changer','Changer le jour ou l\'heure')}`};
+  }
+  if(soloJ===1){
+    if(lect&&lect.pr){allerJ(2);return ecranSolo(btn);}
+    return{c:'',a:'',h:`${titre(1)}<h1>Ouvre la vidéo</h1>${btn('l-lecteur','Ouvrir la vidéo')}<p class="grand">Dans la page noire qui s'ouvre, clique sur le gros bouton rouge. Ensuite, regarde de nouveau ici, à droite.</p>`};
+  }
+  if(!lect||!lect.pr)return null;
+  const dedans=lect.m&&lect.m.salle==='dedans';
+  if(soloJ===2){
+    if(dedans){allerJ(3);return ecranSolo(btn);}
+    if(!e&&t<d-17*60e3&&!store.get('soloTot',false))return{c:'',a:'',h:`${titre(2)}<h1>Attends un peu</h1><p class="grand">À <b>${heureDe(d-17*60e3)}</b>, tu entreras dans la réunion. Cette page changera toute seule.</p><p class="grand">Pas avant : une réunion gratuite s'arrête au bout de 60 minutes.</p>${petit('l-s-tot','Entrer maintenant')}`};
+    return{c:'parle',k:'meet',a:'Entre dans la réunion.',h:`${titre(2)}<h1>Entre dans la réunion</h1>${btn('l-s-entrer','Ouvrir la réunion')}<ol class="consignes"><li>À gauche, clique sur <b>Participer</b>.</li><li>Si on te le demande, autorise le micro et la caméra.</li></ol>${petit('l-s-dedans','Je suis dans la réunion')}`};
+  }
+  if(soloJ===3)return{c:'',a:'',h:`${titre(3)}<h1>Ouvre la porte</h1><p class="grand">Ainsi, tes participants entrent sans attendre.</p><ol class="consignes"><li>En bas à droite de la réunion, clique sur le <b>cadenas</b>.</li><li>Sous <b>Accès à la réunion</b>, choisis <b>Ouvert</b>.</li>${dedans?'':'<li>Désactive <b>Activer leur micro</b>.</li>'}</ol>${btn('l-s-porte','C\'est fait')}`};
+  if(soloJ===4)return{c:'',a:'',h:`${titre(4)}<h1>Montre la vidéo</h1><ol class="consignes"><li>En bas de la réunion, clique sur <b>Présenter</b> (un écran avec une flèche).</li><li>Dans la fenêtre qui s'ouvre, fais comme sur ce dessin :</li></ol>${DESSIN}${btn('l-s-partage','La vidéo est partagée')}`};
+  return null;
+}
+/* avant le lancement : la vidéo part toute seule 15 minutes avant l'heure, et rattrape un petit retard */
+function ecranDepart(btn,muet){
+  if(essai())return{c:'',a:'',h:`<h1>Lance l'essai</h1><p class="grand">La vidéo démarre, puis s'arrête au bout de 30 secondes. Ton premier texte s'affiche alors ici.</p>${muet}${btn('l-s-lancer','Lancer l\'essai')}`};
+  const d=debutSeance(),t=Date.now();
+  if(t<d-15*60e3)return{c:'',a:'Tout est prêt. La vidéo démarrera toute seule.',h:`<h1>Tout est prêt</h1><p class="grand">La vidéo démarrera toute seule à <b>${heureDe(d-15*60e3)}</b>. Tu n'as rien à faire.</p><p class="micro">Coupe ton micro en attendant</p>`};
+  return{c:'bientot',a:'',h:`<h1>On démarre</h1>${muet}${btn('l-s-lancer','Lancer la vidéo')}`};
+}
+function lancerVideo(){
+  const d=debutSeance(),t=essai()?775:Math.max(0,Math.floor((Date.now()-(d-15*60e3))/1000));
+  if(!lect)return;
+  const m={type:'cmd',de:moi,pour:lectDe,id:moi+Date.now()+'l',a:'play',t:t>60?Math.min(t,STOPS[0]-10):0};
+  lancement=Date.now();$('telec-txt').textContent='';envoyerLocal(m);
+  setTimeout(()=>{if(lect&&lect.pa&&(lect.t|0)<2)$('telec-txt').textContent='La vidéo ne répond pas.';},4500);
+}
+function lancerAHeure(){
+  if(!solo()||soloJ!==5||essai()||!lect||!lect.pr||!lect.pa||(lect.p|0)!==0||(lect.t|0)>=2)return;
+  const d=debutSeance(),t=Date.now(),cle=$('jour').value+$('heure').value;
+  if(t>=d-15*60e3&&t<d&&store.get('soloLance','')!==cle){store.set('soloLance',cle);lancerVideo();}
+}
+setInterval(lancerAHeure,1000);
+async function importerVideo(f){
+  importErreur='';
+  let d;try{d=await dureeDe(f);}catch(e){importErreur='Chrome ne peut pas lire ce fichier. Attends la fin du téléchargement, puis réessaie.';dessinerLire();return;}
+  if(Number.isFinite(d)&&Math.abs(d-DUREE)>3){importErreur=`Ce n'est pas la bonne vidéo : elle dure ${fmt(d)}, la vidéo de la séance dure ${fmt(DUREE)}.`;dessinerLire();return;}
+  importer=0;dessinerLire();
+  try{await garderVideo(f,x=>{const b=$('l-avance');if(b)b.value=x;});store.set('videoOk','gardee');}
+  catch(e){store.set('videoOk','a-choisir');}/* pas de place : la vidéo sera choisie à chaque séance */
+  importer=null;soloModif='';dessinerLire();
+}
+const reglerHeure=v=>{$('h-seance').value=v;$('h-seance').dispatchEvent(new Event('input'));};
+const ACTIONS={
+  'l-s-infos':()=>{store.set('soloInfos',true);},
+  'l-s-creer':()=>fenetre('https://meet.google.com/landing','bbx-creer',false),
+  'l-s-meet':()=>{$('lien-meet').value=$('l-lien').value.trim();$('lien-meet').dispatchEvent(new Event('input'));if(!codeMeet()){$('l-lien-txt').textContent='Ce n\'est pas une adresse de réunion. Elle ressemble à meet.google.com/abc-defg-hij.';return false;}majAccueil();},
+  'l-s-date':()=>{const j=$('l-jour').value,h=$('l-heure-s').value;if(!j||!h||j<aujourdhui())return false;$('jour').value=j;store.set('jour',j);reglerHeure(h);store.set('soloDate',j+h);soloModif='';},
+  'l-s-copier':async()=>{let t='Copié. Colle-le dans WhatsApp.';try{await navigator.clipboard.writeText(texteInvit());}catch(e){t='Copie refusée : sélectionne le texte.';}if($('l-copie'))$('l-copie').textContent=t;},
+  'l-s-invite':()=>store.set('soloInvite',$('jour').value),
+  'l-s-changer':()=>{soloModif='date';},
+  'l-s-essai':()=>{store.set('soloEssai',true);allerJ(1);},
+  'l-s-go':()=>{store.set('soloEssai',false);store.set('soloTot',false);allerJ(1);},
+  'l-s-tot':()=>store.set('soloTot',true),
+  'l-lecteur':()=>{const w=fenetre(location.href.split('#')[0]+'#lecteur=auto','bbx-lecteur',false);if(w)w.focus();},
+  'l-s-entrer':()=>{const w=fenetre(urlMeet(),'bbx-meet',false);if(w)w.focus();},
+  'l-s-dedans':()=>allerJ(3),
+  'l-s-porte':()=>allerJ(4),
+  'l-s-partage':()=>allerJ(5),
+  'l-s-lancer':()=>{if(Date.now()-lancement>3000)lancerVideo();},
+  'l-fin-essai':()=>{envoyerLocal({type:'cmd',de:moi,pour:lectDe,id:moi+Date.now()+'d',a:'debut'});store.set('soloEssai',false);allerJ(0);},
+  'l-prochaine':()=>{$('jour').value='';store.set('jour','');store.set('soloDate','');store.set('soloLance','');store.set('soloTot',false);allerJ(0);}
+};
+
 function ecranLire(){
   const btn=(id,t,c='')=>`<button class="action ${c}" id="${id}">${t}</button>`;
-  if(lireEtape===0)return{c:'',a:'',h:`<h1>Bonjour !</h1><p class="grand">On prépare ta séance ensemble. Remplis ces quatre lignes : elles complètent les textes que tu vas lire.</p>${CHAMPS.map(([k,t])=>`<label for="l-${k}">${t}</label><input id="l-${k}" value="${esc($(k).value)}" autocomplete="off"${k==='annee'?' inputmode="numeric"':''}>`).join('')}${btn('l-infos','C\'est bon, je continue')}`};
-  if(lireEtape===1)return{c:'',a:'',h:`<h1>Entre dans la réunion</h1><p class="grand">${lireMeet?'Appuie sur le bouton rouge. Dans la page qui s\'ouvre, clique sur <b>Participer</b>. Ensuite, reviens ici.':'Ouvre le lien de la réunion que tu as reçu et clique sur <b>Participer</b>. Ensuite, reviens ici.'}</p>${lireMeet?btn('l-meet','Ouvrir la réunion'):''}${btn('l-dedans','Je suis dans la réunion','second')}`};
-  const l=lect&&lect.pr?lect:null;
+  if(solo()){const r=ecranSolo(btn);if(r)return r;}
+  else if(lireEtape===0)return{c:'',a:'',h:`<h1>Bonjour !</h1><p class="grand">On prépare ta séance ensemble. Remplis ces quatre lignes : elles complètent les textes que tu vas lire.</p>${CHAMPS.map(([k,t])=>`<label for="l-${k}">${t}</label><input id="l-${k}" value="${esc($(k).value)}" autocomplete="off"${k==='annee'?' inputmode="numeric"':''}>`).join('')}${btn('l-infos','C\'est bon, je continue')}`};
+  else if(lireEtape===1)return{c:'',a:'',h:`<h1>Entre dans la réunion</h1><p class="grand">${lireMeet?'Appuie sur le bouton rouge. Dans la page qui s\'ouvre, clique sur <b>Participer</b>. Ensuite, reviens ici.':'Ouvre le lien de la réunion que tu as reçu et clique sur <b>Participer</b>. Ensuite, reviens ici.'}</p>${lireMeet?btn('l-meet','Ouvrir la réunion'):''}${btn('l-dedans','Je suis dans la réunion','second')}`};
+  const l=lect&&lect.pr?lect:null,autoM=!!(l&&l.m&&l.m.salle==='dedans');
+  const couper=autoM?'<p class="micro">Ton micro se coupe tout seul</p>':'<p class="micro">Coupe ton micro</p>';
+  if(solo()&&!l)return dejaRelie||performance.now()>8000?{c:'bientot',a:'La vidéo s\'est fermée.',h:`<h1>La vidéo s'est fermée</h1><p class="grand">Ce n'est pas grave. Elle reprendra au même endroit.</p>${btn('l-lecteur','Rouvrir la vidéo')}<p class="grand">Ensuite, dans la réunion, présente de nouveau l'onglet <b>Lecteur (à partager)</b>.</p>`}:{c:'',a:'',h:'<h1>Un instant…</h1>'};
   if(!l){
     if(dejaRelie){const e=E[idx];return{c:'bientot',a:'La liaison est coupée.',main:true,h:`<h1>La liaison est coupée</h1><p class="grand">Ce n'est pas grave. Ton aide peut relancer la vidéo. Tu peux continuer à lire ici.</p>${e.t?`<p class="grand"><b>${esc(e.titre)}</b></p><div class="dire">${texteALire(e.t)}</div>`:'<p class="grand">Pas de texte à lire pendant cette partie.</p>'}`};}
     return{c:'',a:'',h:`<h1>Tout est prêt pour toi</h1><p class="grand">La vidéo n'a pas encore démarré. Reste sur cette page : elle changera toute seule.</p><p class="micro">Coupe ton micro en attendant</p>`};
   }
-  const p=l.p|0,ici=l.pa&&p>0&&Math.abs((l.t|0)-STOPS[p-1])<=1,muet=$('telec-txt').textContent?'<p class="grand"><b>La vidéo ne répond pas. Demande à ton aide de la relancer.</b></p>':'';
-  if(ici){const e=E[2*(p-1)+1];return{c:'parle',a:`À toi de parler. ${e.titre}`,k:'p'+p,h:`<h1>À toi de parler</h1><p class="micro">1. Allume ton micro</p><p class="grand"><b>2. Lis ce texte à voix haute${p===6?', puis laisse les personnes parler':''}</b></p><div class="dire">${texteALire(e.t)}</div>${muet}${btn('l-fini',p===6?'Le partage est terminé':'J\'ai fini de lire')}`};}
+  const p=l.p|0,ici=l.pa&&p>0&&Math.abs((l.t|0)-STOPS[p-1])<=1,muet=$('telec-txt').textContent?`<p class="grand"><b>La vidéo ne répond pas. ${solo()?'Clique une fois sur la page de la vidéo, puis appuie sur la barre d\'espace.':'Demande à ton aide de la relancer.'}</b></p>`:'';
+  if(ici){const e=E[2*(p-1)+1];return{c:'parle',a:`À toi de parler. ${e.titre}`,k:'p'+p,h:`<h1>À toi de parler</h1>${autoM?'':'<p class="micro">1. Allume ton micro</p>'}<p class="grand"><b>${autoM?'':'2. '}Lis ce texte à voix haute${p===6?', puis laisse les personnes parler':''}</b></p>${p===6&&solo()&&!autoM?'<p class="grand">Avant : dans la réunion, ouvre le cadenas et active <b>Activer leur micro</b>. Désactive-le quand le partage est terminé.</p>':''}<div class="dire">${texteALire(e.t)}</div>${muet}${btn('l-fini',p===6?'Le partage est terminé':'J\'ai fini de lire')}`};}
+  if(solo()&&l.pa&&p===0&&(l.t|0)<2)return ecranDepart(btn,muet);
+  if(solo()&&essai()&&p>=1&&!l.pa)return{c:'',a:'Essai réussi.',h:`<h1>Essai réussi, bravo !</h1><p class="grand">Le jour de la séance, ce sera pareil.</p>${btn('l-fin-essai','Terminer l\'essai')}`};
   if(l.pa)return p===0&&(l.t|0)<2?{c:'',a:'',h:`<h1>Tout est prêt</h1><p class="grand">La vidéo va démarrer${lireHeure?' 15 minutes avant '+heureDite(lireHeure):''}. Tu n'as rien à faire.</p><p class="micro">Coupe ton micro en attendant</p>`}:{c:'bientot',a:'La vidéo est arrêtée.',h:`<h1>La vidéo est arrêtée</h1>${muet}${btn('l-fini','Relancer la vidéo')}`};
-  if(p>=STOPS.length)return{c:'',a:'La séance est terminée. Merci !',h:`<h1>C'est terminé, merci !</h1><p class="grand">Tu n'as plus rien à lire. Laisse la musique aller jusqu'au bout.</p><a class="action second" href="https://docs.google.com/forms/d/e/1FAIpQLSe9MUDAALwZAkYu1IFu5cuWLr26zYDxY2UqnkAjcudx4_lMsQ/viewform" target="_blank" rel="noopener">Remplir le compte rendu</a>`};
+  if(p>=STOPS.length)return{c:'',a:'La séance est terminée. Merci !',h:`<h1>C'est terminé, merci !</h1><p class="grand">Tu n'as plus rien à lire. Laisse la musique aller jusqu'au bout.</p>${solo()?'<p class="grand">Ensuite, dans la réunion, clique sur <b>Arrêter la présentation</b>, puis sur le téléphone rouge.</p>':''}<a class="action second" href="https://docs.google.com/forms/d/e/1FAIpQLSe9MUDAALwZAkYu1IFu5cuWLr26zYDxY2UqnkAjcudx4_lMsQ/viewform" target="_blank" rel="noopener">Remplir le compte rendu</a>${solo()?btn('l-prochaine','Préparer ma prochaine séance','second'):''}`};
   const reste=Math.max(0,STOPS[p]-((l.t||0)+(Date.now()-lectAt)/1000)),e=E[2*p+1];
   if(reste<=30)return{c:'bientot',a:'Prépare-toi, tu parles bientôt.',k:'b'+p,h:`<h1>Prépare-toi</h1><p class="grand">Tu parles dans quelques secondes. Le texte va s'afficher ici.</p><p class="grand">Ensuite : <b>${esc(e.titre)}</b></p>`};
-  return{c:'',a:'La vidéo passe. Tu n\'as rien à faire.',k:'v'+p,h:`<h1>La vidéo passe</h1><p class="grand">Tu n'as rien à faire. Tu parles dans ${dansMin(reste)}.</p><p class="micro">Coupe ton micro</p>`};
+  return{c:'',a:'La vidéo passe. Tu n\'as rien à faire.',k:'v'+p,h:`<h1>La vidéo passe</h1><p class="grand">Tu n'as rien à faire. Tu parles dans ${dansMin(reste)}.</p>${couper}`};
 }
 function dessinerLire(){
-  if(!location.hash.startsWith('#lire'))return;
+  if(!/^#(lire|seance)/.test(location.hash))return;
   const x=ecranLire();
   if(x.h!==dernierLire){
     dernierLire=x.h;$('lire-ecran').className='ecran '+x.c;$('lire-ecran').innerHTML=x.h;$('lire-main').hidden=!x.main;
@@ -3344,20 +3499,22 @@ function dessinerLire(){
   }
   if(x.a!==derniereAnnonceLire){derniereAnnonceLire=x.a;$('lire-annonce').textContent=x.a;}
   const f=$('l-fini');if(f)f.disabled=Date.now()<lireAttente;
-  const t=lireHeure?`Séance à ${heureDite(lireHeure)}`:'';if($('lire-heure').textContent!==t)$('lire-heure').textContent=t;
-  $('lire-meet').hidden=!lireMeet;$('lire-stop').disabled=!(lect&&lect.pr&&!lect.pa);
+  const h1=solo()?(soloJ?$('heure').value:''):lireHeure,t=essai()&&solo()?'Essai':h1?`Séance à ${heureDite(h1)}`:'';if($('lire-heure').textContent!==t)$('lire-heure').textContent=t;
+  $('lire-meet').hidden=solo()?!codeMeet():!lireMeet;$('lire-stop').disabled=!(lect&&lect.pr&&!lect.pa);
 }
-const ouvrirMeet=()=>window.open('https://meet.google.com/'+lireMeet,'_blank','noopener');
+const ouvrirMeet=()=>solo()?ACTIONS['l-s-entrer']():window.open('https://meet.google.com/'+lireMeet,'_blank','noopener');
 $('lire-ecran').addEventListener('input',e=>{const k=e.target.id.slice(2);if(!CHAMPS.some(c=>c[0]===k))return;$(k).value=e.target.value;store.set(k,e.target.value);});
+$('lire-ecran').addEventListener('change',e=>{if(e.target.id==='l-video'&&e.target.files[0])importerVideo(e.target.files[0]);});
 $('lire-ecran').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.id==='l-infos')allerEtape(1);
+  if(ACTIONS[b.id]){if(ACTIONS[b.id]()!==false){dessinerLire();$('lire-ecran').scrollIntoView({block:'nearest'});}}
+  else if(b.id==='l-infos')allerEtape(1);
   else if(b.id==='l-meet')ouvrirMeet();
   else if(b.id==='l-dedans')allerEtape(2);
   else if(b.id==='l-fini'&&lect&&lect.pa){lireAttente=Date.now()+5000;b.disabled=true;$('telec').click();}
 });
 $('lire-meet').addEventListener('click',ouvrirMeet);
-$('lire-debut').addEventListener('click',()=>allerEtape(0));
+$('lire-debut').addEventListener('click',()=>{if(solo()){allerJ(lect&&lect.pr?2:1);dessinerLire();}else allerEtape(0);});
 $('lire-stop').addEventListener('click',()=>{if(lect&&!lect.pa){lireAttente=0;$('telec').click();}});
 $('lire-prec').addEventListener('click',()=>{idx--;rendre();dessinerLire();});
 $('lire-suiv').addEventListener('click',()=>{idx++;rendre();dessinerLire();});
@@ -3451,6 +3608,8 @@ addEventListener('storage',e=>{
   else if(e.key==='bbx-lienMeet'){const v=store.get('lienMeet','');if(v!==$('lien-meet').value&&!scene.classList.contains('on')){$('lien-meet').value=v;$('lien-meet').dispatchEvent(new Event('input'));majAccueil();}}
   else if(e.key==='bbx-coches'){coches=store.get('coches',{});dessinerListes();}
 });
+/* le parcours guidé s'ouvre à droite de l'écran */
+document.querySelectorAll('[data-seance]').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||!matchMedia('(hover:hover) and (min-width:800px)').matches)return;const w=fenetre(a.href,'bbx-seance',true);if(w){e.preventDefault();w.focus();}}));
 /* sur ordinateur, le souffleur s'ouvre dans sa propre fenêtre, à côté de l'onglet partagé */
 document.querySelectorAll('[data-souffleur]').forEach(a=>a.addEventListener('click',e=>{
   if(!matchMedia('(hover:hover) and (min-width:800px)').matches||e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -3458,6 +3617,7 @@ document.querySelectorAll('[data-souffleur]').forEach(a=>a.addEventListener('cli
 }));
 majAccueil();
 route();
+preparerAuto();
 
 }
 </script>
