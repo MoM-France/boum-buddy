@@ -16,35 +16,51 @@
 <meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="Miracle of Mind, Sadhguru. Méditez pendant 7 minutes.">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Andada+Pro:wght@700&family=Ruluko&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Andada+Pro:wght@800&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{color-scheme:light;--filet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 34' fill='none' stroke='%23efbf62' stroke-linecap='round'%3E%3Cpath stroke-width='2.6' d='M14 21C42 8 70 5 96 13s44 14 74 5 40-7 62 0 34 3 52-4 46 4 74 5'/%3E%3Cpath stroke-width='2' d='M95 30c4-14 13-23 28-19s34 17 60 15 32-15 52-11 20 12 40 7'/%3E%3Cpath stroke-width='2.4' d='M4 27h.1M9 24h.1M367 18h.1M375 17h.1'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#f8f6f2;color:#26221f;font:19px/1.6 Ruluko,'Trebuchet MS',Verdana,sans-serif;letter-spacing:.02em;text-align:center}
-main{max-width:750px;margin:auto;padding:28px 22px 60px}
+body{margin:0;background:#fafaf8;color:#1c1a18;font:21px/1.5 'Atkinson Hyperlegible Next',Verdana,Arial,sans-serif}
+main{max-width:750px}
 img{display:block;width:100%;height:auto}
-h1{font:700 32px/1.25 'Andada Pro',Georgia,serif;letter-spacing:0;margin:36px 0 26px;text-wrap:balance}
-h1::after{content:"";display:block;height:27px;max-width:300px;margin:26px auto 0;background:var(--filet) center/contain no-repeat}
-a.btn{display:inline-block;margin:14px 0;padding:15px 38px;border-radius:3px;background:#a92a1f;color:#fff;text-decoration:none}
-a.btn:hover{background:#86190f}
-a.btn:focus-visible{outline:3px solid #1d3352;outline-offset:3px}
+.in{padding:28px 24px 48px}
+h1{font:800 40px/1.12 'Andada Pro',Georgia,serif;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 16px}
+a.btn{display:flex;align-items:center;justify-content:center;min-height:64px;margin:28px 0 20px;padding:12px 30px;background:#c8161d;color:#fff;font-weight:700;text-decoration:none}
+a.btn:hover{background:#a50f15}
+a.btn:focus-visible{outline:4px solid #1d3352;outline-offset:3px}
+.note{color:#57514b;font-size:19px}
+@media(min-width:800px){main{margin:48px 8vw}.in{padding:36px 0 48px}a.btn{width:max-content}}
 </style>
 </head>
 <body>
 <main>
 <img src="photo.jpg" width="1600" height="900" alt="Miracle of Mind, Sadhguru. Méditez pendant 7 minutes.">
-<h1>Séance de méditation Miracle of Mind</h1>
+<div class="in">
+<h1 id="titre">On médite ensemble</h1>
 <div id="ok" hidden>
-<p>À l'heure de la séance, appuie sur ce bouton pour nous rejoindre.</p>
-<p><a class="btn" id="aller" rel="noreferrer">Rejoindre la séance</a></p>
-<p>La réunion s'ouvre dans Google Meet.</p>
+<p id="quand">En ligne, gratuit, environ 45 minutes.</p>
+<a class="btn" id="aller" rel="noreferrer">Rejoindre la séance</a>
+<p class="note" id="note">Le bouton ouvre Google Meet. À l'heure de la séance, appuie dessus pour nous rejoindre.</p>
 </div>
 <p id="non">Ce lien est incomplet. Demande à la personne qui t'invite de te renvoyer son message.</p>
+</div>
 </main>
 <script>
-/* le code de la réunion est après le # : il n'est écrit nulle part dans le site, ni envoyé à son serveur */
-const lire=()=>{const c=/^#([a-z]{3}-[a-z]{4}-[a-z]{3})$/.exec(location.hash.toLowerCase());document.getElementById('ok').hidden=!c;document.getElementById('non').hidden=!!c;if(c)document.getElementById('aller').href='https://meet.google.com/'+c[1];};
+/* après le # : code de la réunion, puis jour et heure (abc-defg-hij-20261231-1930). Rien n'est écrit dans le site, ni envoyé à son serveur */
+const $=id=>document.getElementById(id);
+function lire(){
+  const m=/^#([a-z]{3}-[a-z]{4}-[a-z]{3})(?:-(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d))?$/.exec(location.hash.toLowerCase());
+  $('ok').hidden=!m;$('non').hidden=!!m;if(!m)return;
+  $('aller').href='https://meet.google.com/'+m[1];
+  if(!m[2])return;
+  const d=new Date(+m[2],m[3]-1,+m[4],+m[5],+m[6]),dit=o=>d.toLocaleDateString('fr-FR',o).replace(/\b1 /,'1er '),long=dit({weekday:'long',day:'numeric',month:'long'}),reste=d-Date.now();
+  const heure=`${+m[5]}h${m[6]}`,jour=d.toDateString()===new Date().toDateString()?'aujourd\'hui':reste>0&&reste<6*864e5?dit({weekday:'long'}):'le '+long;
+  if(reste<-3*36e5){$('quand').textContent=`Cette séance a eu lieu le ${long}. Pour la prochaine, demande à la personne qui t'a invité.`;$('note').textContent='Le bouton ouvre Google Meet.';return;}
+  $('titre').textContent=`On médite ensemble ${jour} à ${heure}`;
+  $('quand').textContent=`${long[0].toUpperCase()+long.slice(1)}. En ligne, gratuit, environ 45 minutes.`;
+  $('note').textContent='Le bouton ouvre Google Meet. Garde ce message : il servira le jour de la séance.';
+}
 lire();addEventListener('hashchange',lire);
 </script>
 </body>
