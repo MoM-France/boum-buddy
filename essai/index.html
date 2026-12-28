@@ -6,245 +6,206 @@
 <title>Boum Buddy : tout pour ta séance</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Andada+Pro:wght@700&family=Ruluko&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{color-scheme:light;--bg:#f5f1ea;--card:#fff;--ink:#2a2421;--mute:#6a6057;--line:#e2dacd;--red:#c9281f;--nuit:#1d3352;--nuit-texte:#1d3352;--blue:#7a5a34;--rt:#b3201a;--repere:#e8574c;--filet:#cbc2b4;--bord:#cdbfa9;--prepa:#fff6e0;--urgent:#ffe9e9;--d1:#d6cab8;--d2:#c4b39c;--d3:#f5f1ea}
-#accueil{--bg:#fffdfa;--card:#fff;--soft:#f5f1ea;--fiche:#fff;--sable:#e4ded4}
-@media(prefers-color-scheme:dark){
-:root:not([data-theme=light]){color-scheme:dark;--bg:#1a1715;--card:#262220;--ink:#f3eee6;--mute:#b5aaa0;--line:#3b342f;--nuit:#243854;--nuit-texte:#b4c8e4;--blue:#d8bd97;--rt:#f39a8c;--repere:#f39a8c;--filet:#453d37;--bord:#6b5d50;--prepa:#2b2412;--urgent:#2e1416;--d1:#3a332d;--d2:#2f2925;--d3:#211d1a}
-:root:not([data-theme=light]) #accueil{--bg:#1a1715;--card:#262220;--soft:#211d1a;--fiche:#1a1715;--sable:#2b2622}
-}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1a1715;--card:#262220;--ink:#f3eee6;--mute:#b5aaa0;--line:#3b342f;--nuit:#243854;--nuit-texte:#b4c8e4;--blue:#d8bd97;--rt:#f39a8c;--repere:#f39a8c;--filet:#453d37;--bord:#6b5d50;--prepa:#2b2412;--urgent:#2e1416;--d1:#3a332d;--d2:#2f2925;--d3:#211d1a}
-:root[data-theme=dark] #accueil{--bg:#1a1715;--card:#262220;--soft:#211d1a;--fiche:#1a1715;--sable:#2b2622}
+:root{color-scheme:light;--bg:#f8f6f2;--card:#fffefb;--ink:#26221f;--mute:#5f574f;--line:#dcd3c4;--red:#a92a1f;--nuit:#1d3352;--nuit-texte:#1d3352;--rt:#a3261b;--ocre:#f3c872;--bord:#a89a86;--prepa:#fdf0cf;--urgent:#fbe3dd;
+--titre:'Andada Pro',Georgia,serif;--texte:Ruluko,'Trebuchet MS',Verdana,sans-serif;
+--filet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 34' fill='none' stroke='%23efbf62' stroke-linecap='round'%3E%3Cpath stroke-width='2.6' d='M14 21C42 8 70 5 96 13s44 14 74 5 40-7 62 0 34 3 52-4 46 4 74 5'/%3E%3Cpath stroke-width='2' d='M95 30c4-14 13-23 28-19s34 17 60 15 32-15 52-11 20 12 40 7'/%3E%3Cpath stroke-width='2.4' d='M4 27h.1M9 24h.1M367 18h.1M375 17h.1'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1c1917;--card:#24201d;--ink:#f1ebe1;--mute:#bdb2a5;--line:#453d35;--nuit:#2a4166;--nuit-texte:#bccfe8;--rt:#f0a395;--bord:#8a7d6d;--prepa:#33290f;--urgent:#3a1b17}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c1917;--card:#24201d;--ink:#f1ebe1;--mute:#bdb2a5;--line:#453d35;--nuit:#2a4166;--nuit-texte:#bccfe8;--rt:#f0a395;--bord:#8a7d6d;--prepa:#33290f;--urgent:#3a1b17}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
-h1{font-size:clamp(32px,6vw,48px)}
-button,input{font:inherit}
-button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-button.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
-input{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;width:100%}
-label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
-.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
-.view{display:none}.view.on{display:block}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 var(--texte);letter-spacing:.012em;overflow-x:clip}
+h1,h2,h3{font-family:var(--titre);font-weight:700;line-height:1.25;letter-spacing:0;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,42px)}
+a{color:var(--nuit-texte);text-decoration-color:var(--ocre);text-decoration-thickness:2px;text-underline-offset:5px}
+a:hover{text-decoration-color:currentColor}
+button,input,textarea{font:inherit;letter-spacing:inherit;border-radius:3px;border:1px solid var(--bord);background:var(--card);color:var(--ink)}
+button{min-height:46px;padding:7px 18px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--nuit-texte);outline-offset:3px}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+input,textarea{width:100%;min-height:48px;padding:8px 12px}
+label{display:block;font-size:18px;color:var(--mute);margin-bottom:4px}
+small{font-size:18px}
 small,.mute{color:var(--mute)}
-/* accueil (règles limitées à cette vue) : le sable domine, le bleu nuit vient en second, le rouge est réservé à l'action principale et aux repères */
-#accueil{background:var(--bg);font-size:17px;}
-#accueil h1{font-size:clamp(38px,6vw,60px);font-weight:500;letter-spacing:-.02em}
-#accueil h2{font-size:clamp(30px,4.5vw,42px);font-weight:500;letter-spacing:-.01em}
-#accueil h3{font-size:21px;font-weight:500;margin-bottom:10px}
-#accueil h1,#accueil h2,#accueil h3{text-wrap:balance}
-#accueil p{margin:12px 0;max-width:62ch}
-#accueil a{color:var(--rt);text-underline-offset:3px}
-#accueil .band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
-#accueil .in{max-width:1120px;margin:auto}
-#accueil .two{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
-#accueil .intro{color:var(--mute);margin-bottom:28px}
-#accueil .carte{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,30px)}
-#accueil .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-#accueil .btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;border:1.5px solid var(--red);border-radius:99px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
-#accueil .gros{min-height:64px;padding:14px 32px;font-size:21px}
-#accueil .btn:hover{background:#a51a15;border-color:#a51a15}
-#accueil .creux{background:none;border-color:currentColor;color:var(--nuit-texte)}
-#accueil .creux:hover{background:var(--nuit);border-color:var(--nuit);color:#fff}
-#accueil nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
-#accueil nav .in{display:flex;align-items:center;gap:clamp(12px,3vw,36px);padding:0 max(5vw,16px);max-width:calc(1120px + 10vw)}
-#accueil nav b{color:var(--nuit-texte);font:500 20px/1 Outfit,sans-serif;margin-right:auto}
-#accueil nav a{padding:18px 0;color:var(--ink);font-size:16px;line-height:1.2;text-decoration:none}
-#accueil nav a:hover{color:var(--rt);text-decoration:underline}
-#accueil .band[id]{scroll-margin-top:56px}
-#accueil .hero{position:relative;overflow:hidden;background:var(--sable);padding-bottom:clamp(150px,15vw,200px)}
-#accueil .hero .two{position:relative;z-index:1;align-items:center}
-#accueil .hero p{font-size:19px;max-width:44ch}
-#accueil .paysage{position:absolute;left:0;bottom:0;width:100%;height:clamp(150px,19vw,260px)}
-#accueil .time{background:var(--fiche);border-radius:24px;padding:clamp(20px,2.6vw,30px);box-shadow:0 18px 50px rgb(60 40 20/.14)}
-#accueil .time label{font:500 21px/1.2 Outfit,sans-serif;color:var(--ink);margin-bottom:10px}
-#accueil .time input{font:500 34px Outfit,sans-serif;height:60px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--soft)}
-#accueil .time ol{list-style:none;margin:14px 0 0;padding:0}
-#accueil .time li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}
-#accueil .time li b{color:var(--nuit-texte);font:500 20px/1.2 Outfit,sans-serif;font-variant-numeric:tabular-nums}
-#accueil .time li em{display:block;font-style:normal;font-weight:600;color:var(--rt)}
-#accueil .time small{display:block;font-size:14px;margin-top:12px}
-#accueil .soft{background:var(--soft)}
-#accueil .lnk,#accueil .chk{list-style:none;margin:0;padding:0}
-#accueil .lnk li{border-top:1px solid var(--line);padding:14px 0}
-#accueil .lnk a{font-weight:600}
-#accueil .lnk span{display:block;color:var(--mute);font-size:16px}
-#accueil .chk label{display:grid;grid-template-columns:26px 1fr;gap:14px;padding:10px 0;margin:0;font-size:16px;color:var(--ink);cursor:pointer}
-#accueil .chk input{width:24px;height:24px;min-height:0;padding:0;margin:0;accent-color:var(--nuit-texte)}
-#accueil .chk input:checked+span{color:var(--mute);text-decoration:line-through}
-#accueil .suite{margin-top:26px}
-#accueil button{font-weight:600;font-size:16px;border-color:var(--mute);border-radius:99px;background:none;padding:8px 20px;margin-top:12px}
-#accueil .choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:28px 0}
-#accueil .choix a{display:grid;grid-template-columns:60px 1fr;column-gap:20px;align-items:center;background:var(--nuit);border:1px solid var(--nuit);border-radius:20px;padding:26px;color:#fff;text-decoration:none}
-#accueil .choix a+a{background:var(--sable);border-color:var(--sable);color:var(--ink)}
-#accueil .choix a:hover{border-color:var(--red)}
-#accueil .choix svg{width:60px;grid-row:span 2}
-#accueil .choix b{font:500 28px/1.1 Outfit,sans-serif;align-self:end}
-#accueil .choix span{font-size:16px;line-height:1.4;align-self:start;margin-top:6px}
-#accueil .point{fill:var(--repere)}
-#accueil .choix a+a .point{fill:none;stroke:var(--rt)}
-#accueil .steps{margin:0;padding-left:26px;max-width:72ch}
-#accueil .steps li{padding:5px 0 5px 6px}
-#accueil .steps li::marker{font-weight:600;color:var(--mute)}
-#accueil .marche{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:0 clamp(20px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
-#accueil .marche li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;padding:18px 0;border-top:1px solid var(--line)}
-#accueil .marche li::before{content:counter(n);font:500 30px/1 Outfit,sans-serif;color:var(--rt)}
-#accueil .film{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);background:var(--nuit);color:#fff;border-radius:20px;overflow:hidden}
-#accueil .film li{padding:22px 14px;font-size:15px;line-height:1.4;border-left:1px solid rgb(255 255 255/.14)}
-#accueil .film li:first-child{border:0}
-#accueil .film b{display:block;font:500 24px/1.2 Outfit,sans-serif;margin-bottom:6px;color:#e4ded4;font-variant-numeric:tabular-nums}
-#accueil #bilan{font-weight:600}
-#accueil details{margin:0;border-top:1px solid var(--line)}
-#accueil summary{display:list-item;padding:13px 0}
-#accueil summary::marker{color:var(--mute)}
-#accueil details>:not(summary){margin:0 0 18px}
-#accueil .sos{background:var(--sable);border:0;align-self:start}
-#accueil .sos h3:not(:first-child){margin-top:22px;padding-top:22px;border-top:1px solid var(--filet)}
-#accueil .sos p{margin:0}
-#accueil footer.band{color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding-block:24px}
-@media(max-width:900px){
-  #accueil .film{grid-template-columns:1fr}
-  #accueil .film li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 18px;border-left:0;border-top:1px solid rgb(255 255 255/.14)}
-  #accueil .film b{margin:0;font-size:21px}
-}
-@media(max-width:600px){
-  #accueil nav b{display:none}
-  #accueil nav .in{justify-content:space-between;gap:8px}
-  #accueil nav a{font-size:15px}
-}
-#accueil .champs{display:grid;gap:14px}
-#accueil .champs label{margin-bottom:6px;font-size:15px}
-#accueil .msg{background:var(--soft);padding:16px;margin:0 0 4px;font-size:16px;white-space:pre-line;max-width:none}
-#accueil .inviter{margin-top:clamp(20px,3vw,40px)}
+summary{cursor:pointer;min-height:44px;padding:10px 0}
+details{margin-top:24px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+.view{display:none}.view.on{display:block}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [tabindex="-1"]:focus{outline:none}
-/* lecteur */
-.pret{list-style:none;margin:8px 0 0;padding:0}
-.pret li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;color:#ddd}
-.pret li>b{color:#9fd3a8}.pret .non>b{color:#f5b85c}
-#reprise{border-color:#f0a020}
-#lecteur{background:#1a1715;color:#eee;min-height:100vh}
-#prep{max-width:720px;margin:0 auto;padding:24px 16px}
-#prep h1{color:#fff;font-size:32px}
-#prep button{background:#262220;color:#fff;border-color:#453d37}
-#prep button.main{background:var(--red);border-color:var(--red)}
-#prep input{background:#262220;color:#fff;border-color:#453d37}
-#prep label,#prep small{color:#aaa}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:16px 0}
 .row>div{flex:1 1 200px}
+.msg{border-left:3px solid var(--ocre);padding:4px 0 4px 18px;margin:10px 0;white-space:pre-line;overflow-wrap:anywhere;word-break:break-word}
+.ok{color:var(--nuit-texte);font-size:17px;margin-left:8px}
+#rep,.rep,.texte{overflow-wrap:anywhere}
+
+/* accueil : une seule colonne, comme une page de livre */
+#accueil{font-size:20px;line-height:1.75}
+#accueil .in{max-width:820px;margin:auto}
+#accueil .band{padding:clamp(36px,5vw,60px) 22px}
+#accueil h1,#accueil h2{text-align:center;margin-bottom:34px}
+#accueil h2{font-size:clamp(28px,4vw,36px)}
+#accueil h1::after,#accueil h2::after,#lire h1::after{content:"";display:block;height:34px;max-width:380px;margin:22px auto 0;background:var(--filet) center/contain no-repeat}
+#accueil h2::after{max-width:270px;height:25px;margin-top:16px}
+#accueil h3{font-size:23px;margin:40px 0 8px}
+#accueil p{margin:14px 0}
+#accueil nav{padding:18px 22px 0}
+#accueil nav .in{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 34px}
+#accueil nav a{padding:8px 0;font-size:18px;line-height:1.6;text-decoration-color:transparent}
+#accueil nav a:hover{text-decoration-color:var(--ocre)}
+#accueil .actions{display:flex;flex-direction:column;align-items:center;gap:14px;margin:36px 0 52px;text-align:center}
+#accueil .btn{display:inline-block;padding:13px 30px;border-radius:3px;background:var(--red);color:#fff;text-decoration:none;line-height:1.5}
+#accueil .btn:hover{background:#86190f}
+#accueil #conclure .btn{background:var(--nuit)}
+#accueil #conclure .btn:hover{background:#0f2039}
+#accueil #raz{margin-top:34px}
+#accueil .gros{font-size:24px;padding:16px 42px}
+#accueil .time label{font:700 23px/1.3 var(--titre);color:var(--ink);margin-bottom:12px}
+#accueil .time input{width:auto;min-width:190px;font-size:26px}
+#accueil .time ol,#accueil .film{list-style:none;margin:18px 0;padding:0}
+#accueil .time li,#accueil .film li{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:5px 0}
+#accueil .time li b,#accueil .film b{font-weight:400;color:var(--rt);font-variant-numeric:tabular-nums}
+#accueil .time li em{display:block;font-style:normal;color:var(--rt)}
+#accueil .lnk,#accueil .chk{list-style:none;margin:0;padding:0}
+#accueil .lnk li{padding:6px 0}
+#accueil .lnk span{display:block;color:var(--mute)}
+#accueil .chk label{display:grid;grid-template-columns:24px 1fr;gap:16px;padding:7px 0;margin:0;font-size:20px;color:var(--ink);cursor:pointer}
+#accueil .chk input{width:22px;height:22px;min-height:0;padding:0;margin:7px 0 0;accent-color:var(--nuit-texte)}
+#accueil .chk input:checked+span{color:var(--mute);text-decoration:line-through}
+#accueil .choix{margin:26px 0}
+#accueil .choix p{margin:18px 0}
+#accueil .choix a{font:700 25px/1.4 var(--titre)}
+#accueil .choix span{display:block}
+#accueil .steps,#accueil .marche{margin:14px 0;padding-left:30px}
+#accueil .steps li,#accueil .marche li{padding:5px 0 5px 6px}
+#accueil .steps li::marker,#accueil .marche li::marker{color:var(--rt)}
+#accueil details{margin:0;border-bottom:1px solid var(--line)}
+#accueil summary{display:list-item;padding:12px 0}
+#accueil summary::marker{color:var(--rt)}
+#accueil details>:not(summary){margin:0 0 20px}
+#accueil .champs{display:grid;gap:16px;margin-top:14px}
+#accueil .champs label{font-size:19px}
+#accueil .champs input{max-width:480px}
+@media(max-width:480px){#accueil nav .in{gap:0 18px}#accueil nav a{font-size:17px}}
+#accueil footer.band{color:var(--mute);text-align:center;font-size:17px}
+
+/* lecteur : fond noir, il est partagé dans la réunion */
+#lecteur{background:#1c1917;color:#eee6da;min-height:100vh}
+#lecteur a{color:#c9bfb1!important}
+#prep{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+#prep h1{color:#fff}
+#prep button,#prep input,#prep textarea{background:#24201d;color:#fff;border-color:#8a7d6d}
+#prep button.main{background:var(--red);border-color:var(--red)}
+#prep label,#prep small{color:#c2b7a9}
+.pret{list-style:none;margin:8px 0 0;padding:0}
+.pret li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:4px 0}
+.pret li>b{color:#9fd3a8}.pret .non>b{color:#f3c872}
+.meetbox,.codebox{margin:28px 0;padding:24px 0 0;border-top:1px solid #4a4139}
+.meetbox h2{color:#fff;font-size:23px;margin:0 0 8px}.meetbox details{margin-top:8px}
+.codebox{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+#reprise{border-top:3px solid var(--ocre)}
+.code{font:700 38px/1.4 var(--titre);letter-spacing:.12em;color:#fff}
+.qr{background:#fff;padding:6px;line-height:0}.qr img{width:120px;height:120px}
+.etat-meet{color:#c9bfb1;margin:8px 0;overflow-wrap:anywhere}
+.stops{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0 0;padding:0;list-style:none}
 #scene{position:fixed;inset:0;background:#000;display:none}
 #scene.on{display:block}
 #scene video{width:100%;height:100%;object-fit:contain;background:#000}
-#aide{position:absolute;left:16px;bottom:16px;background:rgba(20,20,20,.92);color:#fff;border-radius:10px;padding:12px 16px;font-size:14px;display:none;max-width:420px}
+#aide{position:absolute;left:16px;bottom:16px;background:rgba(20,20,20,.92);color:#fff;padding:12px 16px;font-size:16px;display:none;max-width:440px}
 #aide.on{display:block}
-#aide b{color:#ff8a8a}
-.stops{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
-.stops li{background:#262220;border:1px solid #453d37;border-radius:8px;padding:4px 10px;font-size:14px}
+#aide b{color:#f3c872}
+#auto-prep{text-align:center;padding:12vh 0}
+#auto-prep button{min-height:110px;width:100%;font-size:30px}
+#auto-prep p{font-size:22px}
+.mode-auto>:not(#auto-prep){display:none}
+
 /* souffleur */
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
-.horloge{font-family:Outfit,sans-serif;font-size:40px;font-weight:700}
-#compte{font-size:15px}
-.etape{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px;border-left:6px solid var(--bord)}
-.etape .rep{font-family:Outfit,sans-serif;font-size:18px;color:var(--mute);font-weight:700}
-.etape h2{font-size:clamp(24px,4vw,32px);margin:6px 0 10px}
-.etape .faire{font-weight:600}
-.texte{font-size:calc(clamp(18px,2.4vw,21px)*var(--zoom,1));line-height:1.6;margin-top:14px;white-space:pre-line}
-.texte.vide{color:var(--mute);font-style:italic;font-size:16px}
-.nav{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:16px}
-.nav button{min-height:64px;font-size:18px}
-.nav button.main{background:var(--nuit);border-color:transparent;color:#fff}
-.taille{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
-.taille button{min-width:52px}
-.lien.perdu{border:2px solid #f0a020;background:var(--prepa);font-weight:600}
-.suivant{margin-top:12px;font-size:15px;color:var(--mute)}
-.barre{display:flex;gap:4px;margin-top:16px}
-.barre i{flex:1;height:8px;border-radius:4px;background:var(--line)}
-.barre i.fait{background:var(--blue)}.barre i.ici{background:var(--red)}
-.outils{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:24px}
-.boite{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.boite h3{font-size:19px;margin-bottom:10px}
-.cpt{display:flex;align-items:center;gap:12px}
-.cpt b{font-family:Outfit,sans-serif;font-size:40px;min-width:2ch;text-align:center}
-.cpt button{width:56px;font-size:22px}
-.msg{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;font-size:15px;overflow-wrap:anywhere;word-break:break-word}
-#rep,.rep,.texte,.carte{overflow-wrap:anywhere}
-button:disabled{opacity:.45;cursor:default}
-.meetbox{margin:16px 0;background:#262220;border:1px solid #453d37;border-radius:12px;padding:12px 16px}
-.meetbox h2{color:#fff;font-size:20px;margin:0 0 8px}.meetbox details{margin-top:8px}.meetbox .auto{color:#ddd}.meetbox textarea,.meetbox input[type=time]{background:#111;color:#fff;border-color:#5a5049}
-.etat-meet{color:#bbb;margin:8px 0;overflow-wrap:anywhere}
-.meet-s{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px}.meet-s button{margin-top:10px;width:100%}.meet-s.attention{border-color:#f0a020}
-.ok{color:var(--blue);font-size:14px;margin-left:8px}
-textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px}
-.lien{margin-top:12px;font-size:15px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
-.lien.on{border-color:var(--blue)}
-.auto{display:flex;gap:8px;align-items:center;margin:8px 0 0;color:var(--ink);font-size:15px;min-height:44px}
-.auto input{width:22px;height:22px;min-height:0;accent-color:var(--nuit-texte)}
-#souffleur .top a{color:var(--ink)}
-.telec{width:100%;min-height:72px;margin-top:16px;font-size:20px;font-weight:600;background:var(--red);border-color:var(--red);color:#fff}
-.rapides{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.rapides button{font-size:15px}
-.alerte{margin-top:16px;border-radius:16px;padding:16px 20px;background:var(--card);border:2px solid var(--line)}
-.alerte .gros{font-family:Outfit,sans-serif;font-size:clamp(26px,5vw,36px);font-weight:700;line-height:1.1}
-.alerte .det{margin-top:6px;font-size:17px}
+.horloge{font:700 38px/1.2 var(--titre)}
+#compte{font-size:17px}
+.lien{margin-top:12px;font-size:17px;color:var(--mute)}
+.lien.on{color:var(--nuit-texte)}
+.lien.perdu{border:2px solid #d9962a;background:var(--prepa);color:var(--ink);padding:10px 14px}
+.auto{display:flex;gap:10px;align-items:center;margin:6px 0 0;color:inherit;font-size:17px;min-height:44px}
+.auto input{flex:none;width:22px;height:22px;min-height:0;accent-color:var(--nuit-texte)}
+.alerte{margin-top:20px;padding:14px 20px;background:var(--card);border:2px solid var(--line)}
+.alerte .gros{font:700 clamp(26px,5vw,34px)/1.2 var(--titre)}
+.alerte .det{margin-top:6px}
+.alerte.calme{background:none;border:0;padding:0}
 .alerte.calme .gros{font-size:22px;color:var(--mute)}
-.alerte.prepa{border-color:#f0a020;background:var(--prepa)}
+.alerte.prepa{border-color:#d9962a;background:var(--prepa)}
 .alerte.urgent{border-color:var(--red);background:var(--urgent)}
 .alerte.urgent .gros{color:var(--rt)}
 .alerte.atoi{border-color:transparent;background:var(--nuit);color:#fff}
+.meet-s{margin-top:16px;padding-left:16px;border-left:3px solid var(--line);font-size:18px}.meet-s button{margin-top:10px;width:100%}.meet-s.attention{border-color:#d9962a}
+.barre{display:flex;gap:4px;margin-top:20px}
+.barre i{flex:1;height:4px;background:var(--line)}
+.barre i.fait{background:var(--ocre)}.barre i.ici{background:var(--red)}
+.taille{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.taille button{min-width:52px}
+.etape{margin-top:18px}
+.etape .rep{color:var(--rt)}
+.etape h2{font-size:clamp(26px,4vw,32px);margin:4px 0 10px}
+.texte{font-size:calc(clamp(21px,2.6vw,24px)*var(--zoom,1));line-height:1.7;margin-top:18px;white-space:pre-line}
+.texte.vide{color:var(--mute);font-size:18px}
+.telec{width:100%;min-height:70px;margin-top:20px;font-size:22px;background:var(--red);border-color:var(--red);color:#fff}
+.nav{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:16px}
+.nav button{min-height:62px}
+.nav button.main{background:var(--nuit);border-color:var(--nuit);color:#fff}
+.suivant{margin-top:12px;color:var(--mute)}
+.outils{margin-top:44px}
+.boite{border-top:1px solid var(--line);padding:26px 0}
+.boite h3{font-size:23px;margin-bottom:10px}
+.cpt{display:flex;align-items:center;gap:12px}
+.cpt b{font:700 38px/1.2 var(--titre);min-width:2ch;text-align:center}
+.cpt button{width:56px;font-size:22px}
+.rapides{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.rapides button{font-size:17px}
+.liste button{display:block;width:100%;text-align:left;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 0}
+.liste button.ici{color:var(--rt)}
 @media(prefers-reduced-motion:no-preference){.alerte.urgent{animation:pouls 1s ease-in-out infinite}@keyframes pouls{50%{transform:scale(1.015)}}}
-.codebox{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:16px 0 4px;background:#262220;border:1px solid #453d37;border-radius:12px;padding:12px 16px}
-.code{font-family:Outfit,monospace;font-size:40px;font-weight:700;letter-spacing:.12em;color:#fff}
-.qr{background:#fff;padding:6px;border-radius:8px;line-height:0}.qr img{width:120px;height:120px}
-/* lecture guidée : une seule chose à faire à la fois */
-#lire .wrap{max-width:820px;padding-top:20px}
-#lire h1{font-size:clamp(34px,7vw,52px);font-weight:500}
-#lire .grand{font-size:clamp(20px,3vw,24px);line-height:1.5;margin:14px 0}
-#lire .haut{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;color:var(--mute);font-size:18px;margin-bottom:18px}
-#lire .ecran{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,40px)}
-#lire .ecran.parle{border:4px solid var(--nuit-texte)}
-#lire .ecran.bientot{border:4px solid #f0a020}
-#lire .dire{font-size:calc(clamp(23px,3.4vw,28px)*var(--zoom,1));line-height:1.6;white-space:pre-line;margin:20px 0;overflow-wrap:anywhere}
-#lire .geste{color:var(--mute);font-style:italic}
-#lire .action{display:flex;align-items:center;justify-content:center;width:100%;min-height:84px;margin-top:20px;padding:14px 20px;border-radius:18px;background:var(--red);border:0;color:#fff;font-size:clamp(22px,4vw,28px);font-weight:600;text-decoration:none;text-align:center}
-#lire .action.second{background:none;border:2px solid var(--nuit-texte);color:var(--nuit-texte);min-height:68px;font-size:21px}
-#lire label{font-size:19px;color:var(--ink);margin:16px 0 6px}
-#lire .ecran input{min-height:58px;font-size:21px}
-#lire .bas button,#lire summary{font-size:19px}
-#lire .bas details p,#lire .bas li{font-size:19px}
-#lire .consignes{font-size:clamp(19px,2.8vw,22px);line-height:1.45;padding-left:1.4em;margin:14px 0}
-#lire .consignes li{padding:7px 0}
-#lire .etape-n{color:var(--mute);font-size:18px;margin:0 0 6px}
-#lire .dessin{display:block;width:100%;max-width:420px;margin:14px 0;border-radius:12px}
+
+/* parcours guidé : une seule chose à faire à la fois */
+#lire .wrap{max-width:780px;padding-top:20px}
+#lire h1{font-size:clamp(33px,6.5vw,44px);text-align:center;margin-bottom:26px}
+#lire .haut{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;color:var(--mute);margin-bottom:26px}
+#lire .grand{font-size:clamp(22px,3vw,25px);line-height:1.6;margin:16px 0}
+#lire .ecran.parle,#lire .ecran.bientot{background:var(--card);border:3px solid var(--nuit-texte);padding:clamp(20px,4vw,38px)}
+#lire .ecran.bientot{border-color:#d9962a}
+#lire .dire{font-size:calc(clamp(25px,3.6vw,30px)*var(--zoom,1));line-height:1.65;white-space:pre-line;margin:22px 0;overflow-wrap:anywhere}
+#lire .geste{color:var(--mute)}
+#lire .action{display:flex;align-items:center;justify-content:center;width:100%;min-height:80px;margin-top:24px;padding:14px 20px;border-radius:3px;background:var(--red);border:0;color:#fff;font-size:clamp(23px,4vw,28px);line-height:1.35;text-decoration:none;text-align:center}
+#lire .action.second{background:none;border:1px solid var(--nuit-texte);color:var(--nuit-texte);min-height:64px;font-size:22px}
+#lire label{font-size:21px;color:var(--ink);margin:18px 0 6px}
+#lire .ecran input{min-height:58px;font-size:22px}
+#lire .bas{margin-top:34px}
+#lire .bas button,#lire summary,#lire .bas details p,#lire .bas li{font-size:20px}
+#lire .bas button{margin:6px 6px 0 0}
+#lire .consignes{font-size:clamp(21px,2.9vw,24px);line-height:1.55;padding-left:1.4em;margin:16px 0}
+#lire .consignes li{padding:6px 0}
+#lire .consignes li::marker{color:var(--rt)}
+#lire .etape-n{color:var(--mute);font-size:19px;text-align:center;margin:0 0 8px}
+#lire .dessin{display:block;width:100%;max-width:440px;margin:18px auto}
 #lire progress{width:100%;height:22px;accent-color:var(--nuit-texte)}
 #lire .ecran input[type=file]{height:auto;padding:14px}
-#lire input::file-selector-button,#auto-prep input::file-selector-button{font:inherit;font-weight:600;min-height:48px;margin-right:14px;padding:8px 18px;border:0;border-radius:12px;background:#1d3352;color:#fff;cursor:pointer}
-#auto-prep{text-align:center;padding:12vh 0}
-#auto-prep button{min-height:120px;width:100%;font-size:30px;border-radius:20px}
-#auto-prep p{font-size:20px}
-.mode-auto>:not(#auto-prep){display:none}
-#lire .micro{display:inline-block;background:var(--nuit);color:#fff;border-radius:12px;padding:10px 18px;font-size:20px;font-weight:600}
-details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}
-.liste button{display:block;width:100%;text-align:left;margin:6px 0;border-radius:10px}
-.liste button.ici{border-color:var(--red)}
-@media(prefers-reduced-motion:no-preference){.etape{transition:border-color .2s}}
+#lire input::file-selector-button,#auto-prep input::file-selector-button{font:inherit;min-height:48px;margin-right:14px;padding:8px 18px;border:0;border-radius:3px;background:#1d3352;color:#fff;cursor:pointer}
+#lire .micro{display:table;margin:20px auto;background:var(--nuit);color:#fff;padding:9px 20px;font-size:22px}
 </style>
 </head>
 <body>
 
 <noscript><p style="padding:16px">Cette page a besoin de JavaScript. Ouvre-la dans Chrome, pas dans l'aperçu de WhatsApp.</p></noscript>
 <section id="accueil" class="view on">
-<nav aria-label="Étapes"><div class="in"><b>Boum Buddy</b><a href="#preparer">Préparer</a><a href="#animer">Animer</a><a href="#conclure">Conclure</a><a href="#depannage">Ça bloque ?</a></div></nav>
+<nav aria-label="Étapes"><div class="in"><a href="#preparer">Préparer</a><a href="#animer">Animer</a><a href="#conclure">Conclure</a><a href="#depannage">Ça bloque ?</a></div></nav>
 <main>
-<header class="hero band"><div class="in two">
-<div>
+<header class="band"><div class="in">
 <h1>Bienvenue, Boum Buddy</h1>
 <p>Tout pour offrir une séance de méditation Miracle of Mind en ligne, au même endroit : préparer, animer, conclure, et savoir quoi faire si quelque chose bloque.</p>
 <p><b>Laisse-toi guider : une seule chose à faire à la fois.</b> Il te faut un ordinateur avec Chrome et un compte Google.</p>
-<div class="actions"><a class="btn gros" href="#seance" target="_blank" data-seance>Commencer ma séance</a><a class="btn creux" href="#animer">Je connais déjà : lecteur et souffleur</a></div>
-</div>
+<div class="actions"><a class="btn gros" href="#seance" target="_blank" data-seance>Commencer ma séance</a><a href="#animer">Je connais déjà : lecteur et souffleur</a></div>
 <div class="time">
 <label for="h-seance">À quelle heure est ta séance ?</label>
 <input type="time" id="h-seance" value="19:30">
@@ -252,22 +213,15 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;p
 <small id="coupe"></small>
 </div>
 </div>
-<svg class="paysage" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<circle cx="640" cy="128" r="52" fill="#d3352b"/>
-<path d="M0 150C200 96 380 104 590 146S1010 196 1440 92V260H0Z" style="fill:var(--d1)"/>
-<path d="M0 196C260 150 470 226 760 200S1210 130 1440 168V260H0Z" style="fill:var(--d2)"/>
-<path d="M0 226C330 200 610 262 900 236S1290 200 1440 222V260H0Z" style="fill:var(--d3)"/>
-</svg></header>
+</header>
 
-<section class="band soft" id="preparer"><div class="in">
+<section class="band" id="preparer"><div class="in">
 <h2>Préparer</h2>
-<p class="intro">Il te faut un ordinateur avec Chrome. Coche au fur et à mesure : tes coches restent sur cet appareil.</p>
-<div class="two">
-<div class="carte"><h3>Quelques jours avant</h3><ul class="chk" id="c1"></ul></div>
-<div class="carte"><h3>Le jour même, 45 minutes avant</h3><ul class="chk" id="c2"></ul>
-<h3 class="suite">Dans Meet, avec le cadenas « Commandes de l'organisateur »</h3><ul class="chk" id="c3"></ul></div>
-</div>
-<div class="carte inviter two">
+<p>Il te faut un ordinateur avec Chrome. Coche au fur et à mesure : tes coches restent sur cet appareil.</p>
+<div><h3>Quelques jours avant</h3><ul class="chk" id="c1"></ul>
+<h3>Le jour même, 45 minutes avant</h3><ul class="chk" id="c2"></ul>
+<h3>Dans Meet, avec le cadenas « Commandes de l'organisateur »</h3><ul class="chk" id="c3"></ul></div>
+<div>
 <div><h3>Inviter</h3><div class="champs">
 <div><label for="jour">Jour de la séance</label><input type="date" id="jour"></div>
 <div><label for="lien-invit">Lien de ta réunion Google Meet</label><input id="lien-invit" type="url" autocomplete="off" placeholder="https://meet.google.com/abc-defg-hij"></div>
@@ -283,31 +237,27 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;p
 <h2>Animer</h2>
 <p>Sadhguru guide la méditation dans la vidéo. Ton rôle : lancer la vidéo, puis dire le texte du script à chaque écran noir. La vidéo se met en pause toute seule au bon moment et ton texte s'affiche.</p>
 <div class="choix">
-<a href="#lecteur" target="_blank">
-<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="10" width="48" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path class="point" d="M24 18v14l12-7z"/><path d="M18 48h20M28 40v8" stroke="currentColor" stroke-width="3"/></svg>
-<b>Lecteur</b><span>Sur l'ordinateur. C'est l'onglet que tu partages dans Meet, avec le son.</span></a>
-<a href="#souffleur" target="_blank" data-souffleur>
-<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="4" width="24" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path class="point" d="M22 16h12M22 24h12M22 32h8" stroke-width="3"/></svg>
-<b>Souffleur</b><span>Pour toi seulement, dans une autre fenêtre ou sur ton téléphone. Ton texte, les alertes et la télécommande.</span></a>
+<p><a href="#lecteur" target="_blank">Ouvrir le lecteur</a><span>Sur l'ordinateur. C'est l'onglet que tu partages dans Meet, avec le son.</span></p>
+<p><a href="#souffleur" target="_blank" data-souffleur>Ouvrir le souffleur</a><span>Pour toi seulement, dans une autre fenêtre ou sur ton téléphone. Ton texte, les alertes et la télécommande.</span></p>
 </div>
 <ol class="marche">
-<li><span>Ouvre le <b>Lecteur</b>, choisis la vidéo sur ton ordinateur, puis clique sur <b>Prêt : afficher la vidéo</b>.</span></li>
-<li><span>Ouvre le <b>Souffleur</b> sur le même ordinateur : il se relie tout seul. Sur ton téléphone, scanne une fois le QR code affiché par le lecteur.</span></li>
-<li><span>Dans Meet, clique sur <b>Présenter</b>, puis <b>Onglet Chrome</b>. Choisis l'onglet du lecteur et coche <b>Partager aussi l'audio de l'onglet</b>. Dans le lecteur, la touche <b>F</b> met la vidéo en plein écran.</span></li>
-<li><span>15 minutes avant l'heure annoncée, lance la vidéo avec la touche <b>Espace</b> ou le bouton rouge du souffleur.</span></li>
-<li><span>À chaque pause, dis ton texte, puis relance la vidéo.</span></li>
+<li>Ouvre le <b>Lecteur</b>, choisis la vidéo sur ton ordinateur, puis clique sur <b>Prêt : afficher la vidéo</b>.</li>
+<li>Ouvre le <b>Souffleur</b> sur le même ordinateur : il se relie tout seul. Sur ton téléphone, scanne une fois le QR code affiché par le lecteur.</li>
+<li>Dans Meet, clique sur <b>Présenter</b>, puis <b>Onglet Chrome</b>. Choisis l'onglet du lecteur et coche <b>Partager aussi l'audio de l'onglet</b>. Dans le lecteur, la touche <b>F</b> met la vidéo en plein écran.</li>
+<li>15 minutes avant l'heure annoncée, lance la vidéo avec la touche <b>Espace</b> ou le bouton rouge du souffleur.</li>
+<li>À chaque pause, dis ton texte, puis relance la vidéo.</li>
 </ol>
-<h3 class="suite">Les 7 écrans noirs de la vidéo</h3>
+<h3>Les 7 écrans noirs de la vidéo</h3>
 <ol class="film" id="film"></ol>
 <p>En France, pas de namaskar à l'ouverture, sauf si ton public connaît déjà Sadhguru. Le namaskar se fait à la fin. Suis la vidéo et le script dans l'ordre, sans rien ajouter.</p>
 </div></section>
 
-<section class="band soft" id="conclure"><div class="in two">
+<section class="band" id="conclure"><div class="in">
 <div><h2>Conclure</h2>
 <p>Remplis ton compte rendu juste après la séance. Il prend environ une minute. Garde sous la main le nombre de participants.</p>
 <p id="bilan" hidden></p>
 <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe9MUDAALwZAkYu1IFu5cuWLr26zYDxY2UqnkAjcudx4_lMsQ/viewform" target="_blank" rel="noopener">Remplir le compte rendu</a></div>
-<div class="carte"><h3>L'appli Miracle of Mind, pour tes participants</h3>
+<div><h3>L'appli Miracle of Mind, pour tes participants</h3>
 <ul class="lnk">
 <li><a href="https://apps.apple.com/fr/app/id6737795677" target="_blank" rel="noopener">Pour iPhone</a><span>Gratuite, sur l'App Store.</span></li>
 <li><a href="https://play.google.com/store/apps/details?id=org.sadhguru.miracleofmind" target="_blank" rel="noopener">Pour Android</a><span>Gratuite, sur Google Play.</span></li>
@@ -317,8 +267,8 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;p
 
 <section class="band" id="depannage"><div class="in">
 <h2>Ça bloque ?</h2>
-<p class="intro">Pas de panique : mets la vidéo en pause avec la touche Espace, puis cherche ton problème ici.</p>
-<div class="two">
+<p>Pas de panique : mets la vidéo en pause avec la touche Espace, puis cherche ton problème ici.</p>
+<div>
 <div>
 <details open><summary>Les participants n'entendent pas la vidéo</summary><ol class="steps"><li>Mets la vidéo en pause.</li><li>Dans Meet, clique sur <b>Arrêter le partage</b>.</li><li>Partage de nouveau l'onglet du lecteur en cochant <b>Partager aussi l'audio de l'onglet</b>.</li><li>Relance : la vidéo reprend au même endroit.</li></ol></details>
 <details><summary>La vidéo ne se télécharge pas</summary><p>Ouvre le lien sur un ordinateur et clique sur la flèche <b>Télécharger</b>, en haut à droite. Le fichier pèse environ 280 Mo. Si Google dit qu'il ne peut pas l'analyser, c'est à cause de sa taille : choisis <b>Télécharger quand même</b>.</p></details>
@@ -331,7 +281,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;p
 <details><summary>Un lien de cette page ne marche pas</summary><p>Écris-le dans le groupe WhatsApp des Boum Buddies, avec le nom du lien. Un coordinateur le corrigera.</p></details>
 <details><summary>Quelles informations passent par internet ?</summary><p>Seulement la position de la vidéo, l'état de Meet et les commandes de lecture ou de pause, pour relier ton téléphone. Elles passent par deux services gratuits et publics, HiveMQ et EMQX. Aucun nom ni message n'y circule.</p></details>
 </div>
-<div class="carte sos">
+<div>
 <h3>Quelqu'un ne se sent pas bien</h3><p>Arrête la vidéo. La personne peut s'arrêter, rien ne l'oblige à continuer. Si elle a besoin d'une aide urgente en France, appelez le <b>15</b> ou le <b>112</b>.</p>
 <h3>Une question sur la pratique</h3><p>N'y réponds pas toi-même. Donne cette adresse : <a href="mailto:miracleofmind@sadhguru.org">miracleofmind@sadhguru.org</a></p>
 <h3>Une question de santé</h3><p>Oriente la personne vers son médecin.</p>
@@ -363,7 +313,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;p
       <small style="display:block;margin-top:8px">L'essai rapide démarre à 12:55 : la première pause arrive 30 secondes plus tard.</small>
     </div>
     <div class="codebox">
-      <div><small>Code de séance : à scanner une seule fois, il reste le même ensuite</small><div class="code" id="code-l">------</div><button id="nouveau-code" style="font-size:14px;margin-top:6px">Changer de code</button></div>
+      <div><small>Code de séance : à scanner une seule fois, il reste le même ensuite</small><div class="code" id="code-l">------</div><button id="nouveau-code" style="margin-top:6px">Changer de code</button></div>
       <div id="qr" class="qr" hidden></div>
     </div>
     <label class="auto" style="color:#ddd"><input type="checkbox" id="net-l" checked> Relier aussi par internet (souffleur sur téléphone)</label>
@@ -380,6 +330,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;p
           <li><b>Ta caméra et ton micro</b> : coupés pendant les vidéos et la méditation à partir de 17:33, rallumés aux pauses.</li>
           <li><b>Message de bienvenue</b> : envoyé au lancement de la vidéo, puis à 13:24 pour les personnes arrivées après.</li>
           <li><b>Message de fin</b> : envoyé tout seul quand tu relances la vidéo après le namaskar (pause 40:54), ou plus tôt avec le bouton du souffleur.</li>
+          <li><b>Liens de l'appli</b> : envoyés quand le code QR s'affiche, à 40:57.</li>
           <li><b>Caméras des participants</b> : jamais touchées.</li>
         </ul>
       </details>
@@ -426,7 +377,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;p
     <div class="taille"><button id="petit" aria-label="A− Texte plus petit">A−</button><button id="grand" aria-label="A+ Texte plus grand">A+</button></div>
     <div class="etape" id="etape"></div>
     <button class="telec" id="telec" hidden>▶ Reprendre la vidéo</button>
-    <p id="telec-txt" role="status" style="margin:8px 0 0;font-weight:600"></p>
+    <p id="telec-txt" role="status" style="margin:8px 0 0"></p>
     <div class="nav"><button id="prec">← Précédent</button><button class="main" id="suiv">Étape suivante →</button></div>
     <div class="suivant" id="apres"></div>
 
@@ -3376,7 +3327,7 @@ const PREPA=[
 const largeurGuide=()=>Math.round(Math.min(560,Math.max(420,screen.availWidth*.36)));
 const fenetre=(u,nom,guide)=>{const g=largeurGuide(),L=screen.availWidth,x=screen.availLeft||0;return window.open(u,nom,`popup,top=${screen.availTop||0},height=${screen.availHeight},left=${guide?x+L-g:x},width=${guide?g:L-g}`);};
 const urlMeet=()=>{const u=$('lien-meet').value.match(/[?&]authuser=(\d+)/);return 'https://meet.google.com/'+codeMeet()+(u?'?authuser='+u[1]:'');};
-const DESSIN=`<svg class="dessin" viewBox="0 0 420 210" role="img" aria-label="Fenêtre de Chrome : choisir Onglet Chrome, puis Lecteur (à partager), puis Partager"><rect width="420" height="210" rx="12" fill="#fff" stroke="#cbc2b4" stroke-width="2"/><g font-family="Inter,Arial,sans-serif" font-size="14" fill="#2a2421"><text x="20" y="32" font-weight="600">1. Onglet Chrome</text><path d="M20 41h112" stroke="#1d3352" stroke-width="3"/><text x="160" y="32" fill="#6a6057">Fenêtre</text><text x="250" y="32" fill="#6a6057">Écran entier</text><rect x="20" y="58" width="380" height="42" rx="8" fill="#e4ded4" stroke="#1d3352" stroke-width="2"/><text x="36" y="84" font-weight="600">2. Lecteur (à partager) · Boum Buddy</text><rect x="20" y="112" width="380" height="32" rx="8" fill="#f5f1ea"/><text x="36" y="133" fill="#6a6057">Autre onglet</text><rect x="20" y="163" width="34" height="20" rx="10" fill="#1d3352"/><circle cx="44" cy="173" r="7" fill="#fff"/><text x="62" y="178">3. Audio de l'onglet</text><rect x="288" y="156" width="112" height="36" rx="18" fill="#1d3352"/><text x="304" y="179" fill="#fff" font-weight="600">4. Partager</text></g></svg>`;
+const DESSIN=`<svg class="dessin" viewBox="0 0 420 210" role="img" aria-label="Fenêtre de Chrome : choisir Onglet Chrome, puis Lecteur (à partager), puis Partager"><rect width="420" height="210" rx="12" fill="#fff" stroke="#cbc2b4" stroke-width="2"/><g font-family="Ruluko,Arial,sans-serif" font-size="14" fill="#2a2421"><text x="20" y="32" font-weight="600">1. Onglet Chrome</text><path d="M20 41h112" stroke="#1d3352" stroke-width="3"/><text x="160" y="32" fill="#6a6057">Fenêtre</text><text x="250" y="32" fill="#6a6057">Écran entier</text><rect x="20" y="58" width="380" height="42" rx="8" fill="#e4ded4" stroke="#1d3352" stroke-width="2"/><text x="36" y="84" font-weight="600">2. Lecteur (à partager) · Boum Buddy</text><rect x="20" y="112" width="380" height="32" rx="8" fill="#f5f1ea"/><text x="36" y="133" fill="#6a6057">Autre onglet</text><rect x="20" y="163" width="34" height="20" rx="10" fill="#1d3352"/><circle cx="44" cy="173" r="7" fill="#fff"/><text x="62" y="178">3. Audio de l'onglet</text><rect x="288" y="156" width="112" height="36" rx="18" fill="#1d3352"/><text x="304" y="179" fill="#fff" font-weight="600">4. Partager</text></g></svg>`;
 function ecranSolo(btn){
   const petit=(id,t)=>btn(id,t,'second');
   if(screen.width<800&&!matchMedia('(hover:hover)').matches)return{c:'',a:'',h:`<h1>Il te faut un ordinateur</h1><p class="grand">Un téléphone ne peut pas partager la vidéo dans la réunion. Ouvre cette page dans Chrome, sur un ordinateur.</p>`};
