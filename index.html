@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f5f2,#121214);--card:light-dark(#fff,#1c1c20);--ink:light-dark(#16161a,#f1f0ee);--mute:light-dark(#5d5d66,#a9a9b2);--line:light-dark(#e3e0db,#2c2c33);--red:#ef1e1e;--blue:light-dark(#1f5fbf,#6ea3f0)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f1ea,#1a1715);--card:light-dark(#fff,#262220);--ink:light-dark(#2a2421,#f3eee6);--mute:light-dark(#6a6057,#b5aaa0);--line:light-dark(#e2dacd,#3b342f);--red:#c9281f;--blue:light-dark(#7a5a34,#d8bd97)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -22,98 +22,100 @@ label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
 .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
 .view{display:none}.view.on{display:block}
 small,.mute{color:var(--mute)}
-/* accueil (règles limitées à cette vue) */
+/* accueil (règles limitées à cette vue) : sable et encre dominent, le rouge est réservé à l'action principale et aux repères */
 #accueil{
-  --bg:light-dark(#fff,#141416);--mute:light-dark(#5a5a63,#adadb6);--line:light-dark(#dedbd6,#34343b);--red:#d51717;--rt:light-dark(#c41212,#ff8078);--soft:light-dark(#fdeeec,#2b1918);
+  --bg:light-dark(#fffdfa,#1a1715);--card:light-dark(#fff,#262220);--rt:light-dark(#b3201a,#f39a8c);--soft:light-dark(#f5f1ea,#211d1a);--sable:light-dark(#e4ded4,#2b2622);--encre:light-dark(#2a2421,#36302c);
   background:var(--bg);font-size:17px;
-  h1{font-size:clamp(34px,6vw,52px)}
-  h2{font-size:clamp(30px,4.5vw,42px)}
-  h3{font-size:22px;margin-bottom:10px}
+  h1{font-size:clamp(38px,6vw,60px);font-weight:500;letter-spacing:-.02em}
+  h2{font-size:clamp(30px,4.5vw,42px);font-weight:500;letter-spacing:-.01em}
+  h3{font-size:21px;font-weight:500;margin-bottom:10px}
   h1,h2,h3{text-wrap:balance}
-  .suite{margin-top:32px}
-  p{margin:12px 0;max-width:64ch}
+  p{margin:12px 0;max-width:62ch}
   a{color:var(--rt);text-underline-offset:3px}
-  .band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+  .band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
   .in{max-width:1120px;margin:auto}
-  .two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
-  p+.two{margin-top:24px}
-  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-  .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border:2px solid transparent;border-radius:12px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
-  .btn:hover{background:#b01010}
-  .hero{background:var(--red);color:#fff}
-  .hero .two{align-items:center}
-  .hero p{font-size:18px}
-  .hero .btn{background:#fff;color:#b81010}
-  .hero .btn:hover{background:#ffe9e6}
-  .hero .creux{background:none;border-color:#fff;color:#fff}
-  .hero .creux:hover{background:#b01010}
-  .hero .btn:focus-visible,.sos a:focus-visible{outline-color:#fff}
-  .time{background:var(--bg);color:var(--ink);border-radius:20px;padding:24px}
-  .time label{font:500 22px/1.2 Outfit,sans-serif;color:var(--ink);margin-bottom:10px}
-  .time input{font:700 34px Outfit,sans-serif;height:60px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
-  .time ol{list-style:none;margin:16px 0 0;padding:0}
-  .time li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
-  .time li b{font:700 20px/1.2 Outfit,sans-serif;color:var(--rt);font-variant-numeric:tabular-nums}
-  .time li em{display:block;font-style:normal;font-weight:600;color:var(--rt)}
-  .time small{display:block;font-size:14px;margin-top:8px}
-  nav{border-bottom:1px solid var(--line)}
-  nav .in{display:grid;grid-template-columns:repeat(4,1fr);padding:0 max(5vw,16px);max-width:none}
-  nav a{padding:18px 8px;color:var(--ink);font:500 18px/1.2 Outfit,sans-serif;text-decoration:none;text-align:center}
+  .two{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+  .intro{color:var(--mute);margin-bottom:28px}
+  .carte{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,30px)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;border:1.5px solid var(--red);border-radius:99px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+  .btn:hover{background:#a51a15;border-color:#a51a15}
+  .creux{background:none;border-color:currentColor;color:var(--ink)}
+  .creux:hover{background:var(--encre);border-color:var(--encre);color:#fff}
+  nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav .in{display:flex;align-items:center;gap:clamp(12px,3vw,36px);padding:0 max(5vw,16px);max-width:calc(1120px + 10vw)}
+  nav b{font:500 20px/1 Outfit,sans-serif;margin-right:auto}
+  nav a{padding:18px 0;color:var(--ink);font-size:16px;line-height:1.2;text-decoration:none}
   nav a:hover{color:var(--rt);text-decoration:underline}
-  nav a:last-child{color:var(--rt)}
+  .band[id]{scroll-margin-top:56px}
+  .hero{position:relative;overflow:hidden;background:var(--sable);padding-bottom:clamp(150px,15vw,200px)}
+  .hero .two{position:relative;z-index:1;align-items:center}
+  .hero p{font-size:19px;max-width:44ch}
+  .paysage{position:absolute;left:0;bottom:0;width:100%;height:clamp(150px,19vw,260px)}
+  .time{background:light-dark(#fff,#1a1715);border-radius:24px;padding:clamp(20px,2.6vw,30px);box-shadow:0 18px 50px rgb(60 40 20/.14)}
+  .time label{font:500 21px/1.2 Outfit,sans-serif;color:var(--ink);margin-bottom:10px}
+  .time input{font:500 34px Outfit,sans-serif;height:60px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--soft)}
+  .time ol{list-style:none;margin:14px 0 0;padding:0}
+  .time li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}
+  .time li b{font:500 20px/1.2 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+  .time li em{display:block;font-style:normal;font-weight:600;color:var(--rt)}
+  .time small{display:block;font-size:14px;margin-top:12px}
   .soft{background:var(--soft)}
   .lnk,.chk{list-style:none;margin:0;padding:0}
   .lnk li{border-top:1px solid var(--line);padding:14px 0}
   .lnk a{font-weight:600}
   .lnk span{display:block;color:var(--mute);font-size:16px}
-  .chk label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:11px 0;margin:0;font-size:17px;color:var(--ink);cursor:pointer}
-  .chk input{width:26px;height:26px;min-height:0;padding:0;margin:0;accent-color:var(--red)}
+  .chk label{display:grid;grid-template-columns:26px 1fr;gap:14px;padding:10px 0;margin:0;font-size:16px;color:var(--ink);cursor:pointer}
+  .chk input{width:24px;height:24px;min-height:0;padding:0;margin:0;accent-color:light-dark(#2a2421,#e4ded4)}
   .chk input:checked+span{color:var(--mute);text-decoration:line-through}
-  button{font-weight:600;font-size:16px;border-color:var(--mute);border-radius:12px;background:none}
-  .choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:24px 0}
-  .choix a{display:grid;grid-template-columns:64px 1fr;column-gap:18px;align-items:center;background:var(--red);border-radius:20px;padding:22px;color:#fff;text-decoration:none}
-  .choix a+a{background:#1f4f9e}
-  .choix a:hover{background:#b01010}
-  .choix a+a:hover{background:#183f80}
-  .choix svg{width:64px;grid-row:span 2}
-  .choix b{font:700 28px/1.1 Outfit,sans-serif;align-self:end}
+  .suite{margin-top:26px}
+  button{font-weight:600;font-size:16px;border-color:var(--mute);border-radius:99px;background:none;padding:8px 20px;margin-top:12px}
+  .choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:28px 0}
+  .choix a{display:grid;grid-template-columns:60px 1fr;column-gap:20px;align-items:center;background:var(--encre);border:1px solid var(--encre);border-radius:20px;padding:26px;color:#fff;text-decoration:none}
+  .choix a+a{background:var(--sable);border-color:var(--sable);color:var(--ink)}
+  .choix a:hover{border-color:var(--red)}
+  .choix svg{width:60px;grid-row:span 2}
+  .choix b{font:500 28px/1.1 Outfit,sans-serif;align-self:end}
   .choix span{font-size:16px;line-height:1.4;align-self:start;margin-top:6px}
-  .steps{margin:0;padding-left:26px;max-width:76ch}
+  .point{fill:light-dark(#e8574c,#f39a8c)}
+  .choix a+a .point{fill:none;stroke:var(--rt)}
+  .steps{margin:0;padding-left:26px;max-width:72ch}
   .steps li{padding:5px 0 5px 6px}
-  .steps li::marker{font-weight:700;color:var(--rt)}
-  .film{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:3px;grid-template-columns:repeat(7,1fr)}
-  .film li{background:#0c0c0e;color:#fff;padding:16px 14px;font-size:15px;line-height:1.4}
-  .film li:first-child{border-radius:14px 0 0 14px}
-  .film li:last-child{border-radius:0 14px 14px 0}
-  .film b{display:block;font:700 24px/1.2 Outfit,sans-serif;margin-bottom:6px;font-variant-numeric:tabular-nums}
+  .steps li::marker{font-weight:600;color:var(--mute)}
+  .marche{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:0 clamp(20px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+  .marche li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;padding:18px 0;border-top:1px solid var(--line)}
+  .marche li::before{content:counter(n);font:500 30px/1 Outfit,sans-serif;color:var(--rt)}
+  .film{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);background:var(--encre);color:#fff;border-radius:20px;overflow:hidden}
+  .film li{padding:22px 14px;font-size:15px;line-height:1.4;border-left:1px solid rgb(255 255 255/.14)}
+  .film li:first-child{border:0}
+  .film b{display:block;font:500 24px/1.2 Outfit,sans-serif;margin-bottom:6px;color:#e4ded4;font-variant-numeric:tabular-nums}
   #bilan{font-weight:600}
   details{margin:0;border-top:1px solid var(--line)}
-  summary{display:list-item;padding:12px 0}
+  summary{display:list-item;padding:13px 0}
+  summary::marker{color:var(--mute)}
   details>:not(summary){margin:0 0 18px}
-  .sos{background:var(--red);color:#fff;border-radius:20px;padding:24px;align-self:start}
-  .sos a{color:#fff}
-  .sos h3:not(:first-child){margin-top:22px}
+  .sos{background:var(--sable);border:0;align-self:start}
+  .sos h3:not(:first-child){margin-top:22px;padding-top:22px;border-top:1px solid light-dark(#cbc2b4,#453d37)}
   .sos p{margin:0}
   footer.band{color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding-block:24px}
   @media(max-width:900px){
     .film{grid-template-columns:1fr}
-    .film li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 16px}
+    .film li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 18px;border-left:0;border-top:1px solid rgb(255 255 255/.14)}
     .film b{margin:0;font-size:21px}
-    .film li:first-child{border-radius:14px 14px 0 0}
-    .film li:last-child{border-radius:0 0 14px 14px}
   }
-  @media(max-width:560px){
-    nav .in{grid-template-columns:repeat(2,1fr);padding-block:8px}
-    nav a{padding:12px 4px;text-align:left}
+  @media(max-width:600px){
+    nav b{display:none}
+    nav .in{justify-content:space-between;gap:8px}
+    nav a{font-size:15px}
   }
 }
 /* lecteur */
-#lecteur{background:#000;color:#eee;min-height:100vh}
+#lecteur{background:#1a1715;color:#eee;min-height:100vh}
 #prep{max-width:720px;margin:0 auto;padding:24px 16px}
 #prep h1{color:#fff;font-size:32px}
-#prep button{background:#1c1c20;color:#fff;border-color:#333}
+#prep button{background:#262220;color:#fff;border-color:#453d37}
 #prep button.main{background:var(--red);border-color:var(--red)}
-#prep input{background:#1c1c20;color:#fff;border-color:#333}
+#prep input{background:#262220;color:#fff;border-color:#453d37}
 #prep label,#prep small{color:#aaa}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
 .row>div{flex:1 1 200px}
@@ -124,19 +126,20 @@ small,.mute{color:var(--mute)}
 #aide.on{display:block}
 #aide b{color:#ff8a8a}
 .stops{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
-.stops li{background:#1c1c20;border:1px solid #333;border-radius:8px;padding:4px 10px;font-size:14px}
+.stops li{background:#262220;border:1px solid #453d37;border-radius:8px;padding:4px 10px;font-size:14px}
 /* souffleur */
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
 .horloge{font-family:Outfit,sans-serif;font-size:40px;font-weight:700}
 #compte{font-size:15px}
-.etape{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px;border-left:6px solid var(--red)}
-.etape .rep{font-family:Outfit,sans-serif;font-size:18px;color:var(--red);font-weight:700}
+.etape{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px;border-left:6px solid light-dark(#cdbfa9,#6b5d50)}
+.etape .rep{font-family:Outfit,sans-serif;font-size:18px;color:var(--mute);font-weight:700}
 .etape h2{font-size:clamp(24px,4vw,32px);margin:6px 0 10px}
 .etape .faire{font-weight:600}
 .texte{font-size:clamp(18px,2.4vw,21px);line-height:1.6;margin-top:14px;white-space:pre-line}
 .texte.vide{color:var(--mute);font-style:italic;font-size:16px}
 .nav{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:16px}
 .nav button{min-height:64px;font-size:18px}
+.nav button.main{background:light-dark(#2a2421,#e4ded4);border-color:transparent;color:light-dark(#fff,#2a2421)}
 .suivant{margin-top:12px;font-size:15px;color:var(--mute)}
 .barre{display:flex;gap:4px;margin-top:16px}
 .barre i{flex:1;height:8px;border-radius:4px;background:var(--line)}
@@ -150,8 +153,8 @@ small,.mute{color:var(--mute)}
 .msg{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;font-size:15px;overflow-wrap:anywhere;word-break:break-word}
 #rep,.rep,.texte,.carte{overflow-wrap:anywhere}
 button:disabled{opacity:.45;cursor:default}
-.meetbox{margin:16px 0;background:#1c1c20;border:1px solid #333;border-radius:12px;padding:12px 16px}
-.meetbox h3{color:#fff;font-size:20px;margin:0 0 8px}.meetbox details{margin-top:8px}.meetbox .auto{color:#ddd}.meetbox textarea,.meetbox input[type=time]{background:#111;color:#fff;border-color:#444}
+.meetbox{margin:16px 0;background:#262220;border:1px solid #453d37;border-radius:12px;padding:12px 16px}
+.meetbox h3{color:#fff;font-size:20px;margin:0 0 8px}.meetbox details{margin-top:8px}.meetbox .auto{color:#ddd}.meetbox textarea,.meetbox input[type=time]{background:#111;color:#fff;border-color:#5a5049}
 .etat-meet{color:#bbb;margin:8px 0;overflow-wrap:anywhere}
 .meet-s{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px}.meet-s button{margin-top:10px;width:100%}.meet-s.attention{border-color:#f0a020}
 .ok{color:var(--blue);font-size:14px;margin-left:8px}
@@ -159,8 +162,9 @@ textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:1px so
 .lien{margin-top:12px;font-size:15px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
 .lien.on{border-color:var(--blue)}
 .auto{display:flex;gap:8px;align-items:center;margin:8px 0 0;color:var(--ink);font-size:15px;min-height:44px}
-.auto input{width:22px;height:22px;min-height:0}
-.telec{width:100%;min-height:72px;margin-top:16px;font-size:20px;font-weight:600;background:var(--blue);border-color:var(--blue);color:#fff}
+.auto input{width:22px;height:22px;min-height:0;accent-color:var(--blue)}
+#souffleur .top a{color:var(--ink)}
+.telec{width:100%;min-height:72px;margin-top:16px;font-size:20px;font-weight:600;background:var(--red);border-color:var(--red);color:#fff}
 .rapides{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .rapides button{font-size:15px}
 .alerte{margin-top:16px;border-radius:16px;padding:16px 20px;background:var(--card);border:2px solid var(--line)}
@@ -169,11 +173,10 @@ textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:1px so
 .alerte.calme .gros{font-size:22px;color:var(--mute)}
 .alerte.prepa{border-color:#f0a020;background:light-dark(#fff6e0,#2b2412)}
 .alerte.urgent{border-color:var(--red);background:light-dark(#ffe9e9,#2e1416)}
-.alerte.urgent .gros{color:var(--red)}
-.alerte.atoi{border-color:var(--red);background:var(--red);color:#fff}
-.alerte.atoi .det{color:#fff}
+.alerte.urgent .gros{color:light-dark(#b3201a,#f39a8c)}
+.alerte.atoi{border-color:transparent;background:light-dark(#2a2421,#e4ded4);color:light-dark(#fff,#2a2421)}
 @media(prefers-reduced-motion:no-preference){.alerte.urgent{animation:pouls 1s ease-in-out infinite}@keyframes pouls{50%{transform:scale(1.015)}}}
-.codebox{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:16px 0 4px;background:#1c1c20;border:1px solid #333;border-radius:12px;padding:12px 16px}
+.codebox{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:16px 0 4px;background:#262220;border:1px solid #453d37;border-radius:12px;padding:12px 16px}
 .code{font-family:Outfit,monospace;font-size:40px;font-weight:700;letter-spacing:.12em;color:#fff}
 .qr{background:#fff;padding:6px;border-radius:8px;line-height:0}.qr img{width:120px;height:120px}
 details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
@@ -185,6 +188,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <body>
 
 <section id="accueil" class="view">
+<nav aria-label="Étapes"><div class="in"><b>Boum Buddy</b><a href="#preparer">Préparer</a><a href="#animer">Animer</a><a href="#conclure">Conclure</a><a href="#depannage">Ça bloque ?</a></div></nav>
 <header class="hero band"><div class="in two">
 <div>
 <h1>Bienvenue, Boum Buddy</h1>
@@ -198,18 +202,22 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <ol id="plan"></ol>
 <small id="coupe"></small>
 </div>
-</div></header>
-
-<nav aria-label="Étapes"><div class="in"><a href="#preparer">Préparer</a><a href="#animer">Animer</a><a href="#conclure">Conclure</a><a href="#depannage">Ça bloque ?</a></div></nav>
+</div>
+<svg class="paysage" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="640" cy="128" r="52" fill="#d3352b"/>
+<path d="M0 150C200 96 380 104 590 146S1010 196 1440 92V260H0Z" fill="light-dark(#d6cab8,#3a332d)"/>
+<path d="M0 196C260 150 470 226 760 200S1210 130 1440 168V260H0Z" fill="light-dark(#c4b39c,#2f2925)"/>
+<path d="M0 226C330 200 610 262 900 236S1290 200 1440 222V260H0Z" fill="light-dark(#f5f1ea,#211d1a)"/>
+</svg></header>
 
 <main>
 <section class="band soft" id="preparer"><div class="in">
 <h2>Préparer</h2>
-<p>Il te faut un ordinateur avec Chrome. Coche au fur et à mesure : tes coches restent sur cet appareil.</p>
+<p class="intro">Il te faut un ordinateur avec Chrome. Coche au fur et à mesure : tes coches restent sur cet appareil.</p>
 <div class="two">
-<div><h3>Quelques jours avant</h3><ul class="chk" id="c1"></ul></div>
-<div><h3>Le jour même, 45 minutes avant</h3><ul class="chk" id="c2"></ul>
-<h3 class="suite">Dans Meet, avec le cadenas « Commandes de l'organisateur »</h3><ul class="chk" id="c3"></ul></div>
+<div class="carte"><h3>Quelques jours avant</h3><ul class="chk" id="c1"></ul></div>
+<div class="carte"><h3>Le jour même, 45 minutes avant</h3><ul class="chk" id="c2"></ul>
+<h3 class="suite">Dans Meet, avec le cadenas « Commandes de l'organisateur »</h3><ul class="chk" id="c3"></ul></div>
 </div>
 <p><button id="raz" type="button">Tout remettre à zéro pour une nouvelle séance</button></p>
 </div></section>
@@ -219,18 +227,18 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <p>Sadhguru guide la méditation dans la vidéo. Ton rôle : lancer la vidéo, puis dire le texte du script à chaque écran noir. La vidéo se met en pause toute seule au bon moment et ton texte s'affiche.</p>
 <div class="choix">
 <a href="#lecteur" target="_blank">
-<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="10" width="48" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 18v14l12-7z" fill="currentColor"/><path d="M18 48h20M28 40v8" stroke="currentColor" stroke-width="3"/></svg>
+<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="10" width="48" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path class="point" d="M24 18v14l12-7z"/><path d="M18 48h20M28 40v8" stroke="currentColor" stroke-width="3"/></svg>
 <b>Lecteur</b><span>Sur l'ordinateur. C'est l'onglet que tu partages dans Meet, avec le son.</span></a>
 <a href="#souffleur" target="_blank" data-souffleur>
-<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="4" width="24" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 16h12M22 24h12M22 32h8" stroke="currentColor" stroke-width="3"/></svg>
+<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="4" width="24" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path class="point" d="M22 16h12M22 24h12M22 32h8" stroke-width="3"/></svg>
 <b>Souffleur</b><span>Pour toi seulement, dans une autre fenêtre ou sur ton téléphone. Ton texte, les alertes et la télécommande.</span></a>
 </div>
-<ol class="steps">
-<li>Ouvre le <b>Lecteur</b>, choisis la vidéo sur ton ordinateur, puis clique sur <b>Prêt : afficher la vidéo</b>.</li>
-<li>Ouvre le <b>Souffleur</b> sur le même ordinateur : il se relie tout seul. Sur ton téléphone, scanne une fois le QR code affiché par le lecteur.</li>
-<li>Dans Meet, clique sur <b>Présenter</b>, puis <b>Onglet Chrome</b>. Choisis l'onglet du lecteur et coche <b>Partager aussi l'audio de l'onglet</b>. Dans le lecteur, la touche <b>F</b> met la vidéo en plein écran.</li>
-<li>15 minutes avant l'heure annoncée, lance la vidéo avec la touche <b>Espace</b> ou le bouton bleu du souffleur.</li>
-<li>À chaque pause, dis ton texte, puis relance la vidéo.</li>
+<ol class="marche">
+<li><span>Ouvre le <b>Lecteur</b>, choisis la vidéo sur ton ordinateur, puis clique sur <b>Prêt : afficher la vidéo</b>.</span></li>
+<li><span>Ouvre le <b>Souffleur</b> sur le même ordinateur : il se relie tout seul. Sur ton téléphone, scanne une fois le QR code affiché par le lecteur.</span></li>
+<li><span>Dans Meet, clique sur <b>Présenter</b>, puis <b>Onglet Chrome</b>. Choisis l'onglet du lecteur et coche <b>Partager aussi l'audio de l'onglet</b>. Dans le lecteur, la touche <b>F</b> met la vidéo en plein écran.</span></li>
+<li><span>15 minutes avant l'heure annoncée, lance la vidéo avec la touche <b>Espace</b> ou le bouton rouge du souffleur.</span></li>
+<li><span>À chaque pause, dis ton texte, puis relance la vidéo.</span></li>
 </ol>
 <h3 class="suite">Les 7 écrans noirs de la vidéo</h3>
 <ol class="film" id="film"></ol>
@@ -242,7 +250,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <p>Remplis ton compte rendu juste après la séance. Il prend environ une minute. Garde sous la main le nombre de participants.</p>
 <p id="bilan" hidden></p>
 <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe9MUDAALwZAkYu1IFu5cuWLr26zYDxY2UqnkAjcudx4_lMsQ/viewform" target="_blank" rel="noopener">Remplir le compte rendu</a></div>
-<div><h3>L'appli Miracle of Mind, pour tes participants</h3>
+<div class="carte"><h3>L'appli Miracle of Mind, pour tes participants</h3>
 <ul class="lnk">
 <li><a href="https://apps.apple.com/fr/app/id6737795677" target="_blank" rel="noopener">Pour iPhone</a><span>Gratuite, sur l'App Store.</span></li>
 <li><a href="https://play.google.com/store/apps/details?id=org.sadhguru.miracleofmind" target="_blank" rel="noopener">Pour Android</a><span>Gratuite, sur Google Play.</span></li>
@@ -252,7 +260,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 
 <section class="band" id="depannage"><div class="in">
 <h2>Ça bloque ?</h2>
-<p>Pas de panique : mets la vidéo en pause avec la touche Espace, puis cherche ton problème ici.</p>
+<p class="intro">Pas de panique : mets la vidéo en pause avec la touche Espace, puis cherche ton problème ici.</p>
 <div class="two">
 <div>
 <details open><summary>Les participants n'entendent pas la vidéo</summary><ol class="steps"><li>Mets la vidéo en pause.</li><li>Dans Meet, clique sur <b>Arrêter le partage</b>.</li><li>Partage de nouveau l'onglet du lecteur en cochant <b>Partager aussi l'audio de l'onglet</b>.</li><li>Relance : la vidéo reprend au même endroit.</li></ol></details>
@@ -265,7 +273,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <details><summary>Un lien de cette page ne marche pas</summary><p>Écris-le dans le groupe WhatsApp des Boum Buddies, avec le nom du lien. Un coordinateur le corrigera.</p></details>
 <details><summary>Quelles informations passent par internet ?</summary><p>Seulement la position de la vidéo, l'état de Meet et les commandes de lecture ou de pause, pour relier ton téléphone. Elles passent par deux services gratuits et publics, HiveMQ et EMQX. Aucun nom ni message n'y circule.</p></details>
 </div>
-<div class="sos">
+<div class="carte sos">
 <h3>Quelqu'un ne se sent pas bien</h3><p>Arrête la vidéo. La personne peut s'arrêter, rien ne l'oblige à continuer. Si elle a besoin d'une aide urgente en France, appelez le <b>15</b> ou le <b>112</b>.</p>
 <h3>Une question sur la pratique</h3><p>N'y réponds pas toi-même. Donne cette adresse : <a href="mailto:miracleofmind@sadhguru.org">miracleofmind@sadhguru.org</a></p>
 <h3>Une question de santé</h3><p>Oriente la personne vers son médecin.</p>
@@ -3122,7 +3130,7 @@ function alerte(){
   let cls='calme',gros='',det='';
   const enPauseIci=lect.pa&&p>0&&Math.abs((lect.t|0)-STOPS[p-1])<=1;
   if(enPauseIci){
-    const e=E[2*(p-1)+1];cls='atoi';gros=e.t?`À toi : texte ${e.t}`:'À toi';det=`${e.titre}. Ensuite, bouton bleu pour reprendre.`;
+    const e=E[2*(p-1)+1];cls='atoi';gros=e.t?`À toi : texte ${e.t}`:'À toi';det=`${e.titre}. Ensuite, bouton rouge pour reprendre.`;
     unique('atoi'+p,()=>vibrer([300,120,300]));
   }else if(!lect.pa&&p<STOPS.length){
     const reste=Math.max(0,Math.ceil(STOPS[p]-est)),e=E[2*p+1];
