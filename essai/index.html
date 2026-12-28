@@ -329,8 +329,8 @@ button.second{min-height:52px}
 <details><summary>Le lecteur s'est fermé ou rechargé</summary><p>Rouvre le <b>Lecteur</b> : il te propose de reprendre là où tu en étais. Choisis de nouveau la vidéo, clique sur <b>Reprendre</b>, puis sur <b>Afficher la vidéo</b>, et partage de nouveau l'onglet dans Meet.</p></details>
 <details><summary>Le souffleur ne suit pas la vidéo</summary><p>Sur ton téléphone, vérifie que le code à 6 caractères est le même que dans le lecteur, et ouvre la page dans Chrome, pas dans l'aperçu de WhatsApp. Si rien ne change, continue à la main : <b>Étape suivante</b> dans le souffleur, <b>Espace</b> dans le lecteur.</p></details>
 <details><summary>Le lecteur ne marche pas</summary><p>Ouvre la vidéo dans un onglet Chrome en y glissant le fichier, et partage cet onglet. Garde le script à côté et mets toi-même en pause aux 7 temps indiqués <a href="#animer">dans la partie Animer</a>.</p></details>
-<details><summary>Un micro fait du bruit</summary><p>Dans Meet, ouvre <b>Commandes de l'organisateur</b> (le cadenas, en bas à droite) et désactive <b>Activer leur micro</b>. Réactive-le pour le partage d'expérience, à 40:08.</p></details>
-<details><summary>Des participants restent bloqués à l'entrée</summary><p>Dans <b>Commandes de l'organisateur</b>, active <b>Accès rapide</b> ou mets <b>Accès à la réunion</b> sur <b>Ouvert</b>. Tu dois être l'organisateur, connecté au compte Google qui a créé la réunion.</p></details>
+<details><summary>Un micro fait du bruit</summary><p>Dans Meet, ouvre <b>Commandes de l'organisateur</b> (le cadenas, en bas à droite) et désactive le micro des participants. Réactive-le pour le partage d'expérience, à 40:08.</p></details>
+<details><summary>Des participants attendent à l'entrée</summary><p>C'est normal : personne n'entre sans ton accord. Clique sur <b>Admettre</b> quand leur nom s'affiche dans Meet. Si rien ne s'affiche, ouvre la liste des participants. Tu dois être l'organisateur, connecté au compte Google qui a créé la réunion.</p></details>
 <details><summary>La réunion s'est coupée</summary><p>Avec un compte gratuit, Meet s'arrête au bout de 60 minutes à partir de 3 personnes. Rouvre la même réunion : les participants peuvent revenir avec le même lien. Pour l'éviter, n'ouvre pas la salle plus de 17 minutes avant l'heure annoncée.</p></details>
 </div>
 <h3>Avant la séance</h3>
@@ -3022,7 +3022,7 @@ Merci à tous de vous être joints à nous aujourd'hui ! C'était merveilleux de
 };
 const E=[
 {rep:'15 min avant',titre:'Ouverture en musique',faire:'Partager l\'onglet du lecteur avec le son, puis Espace. Coller le message d\'accueil dans le chat.'},
-{rep:'Pause 13:24',titre:'Accueil, à l\'heure pile',faire:'La musique s\'arrête. Vérifier son et vidéo. Micros : « Activer leur micro » doit être désactivé (cadenas). Puis dire le texte A.',t:'A'},
+{rep:'Pause 13:24',titre:'Accueil, à l\'heure pile',faire:'La musique s\'arrête. Vérifier son et vidéo. Le micro des participants doit être désactivé (cadenas). Puis dire le texte A.',t:'A'},
 {rep:'13:24 → 17:33',titre:'Écran d\'attente',faire:'Espace. Les retardataires arrivent.'},
 {rep:'Pause 17:33',titre:'Te présenter',faire:'Dire le texte B, puis Espace.',t:'B'},
 {rep:'17:33 → 20:40',titre:'Vidéo : Sadhguru et Isha',faire:'Compter les participants maintenant.'},
@@ -3032,7 +3032,7 @@ const E=[
 {rep:'26:27 → 37:43',titre:'Méditation guidée',faire:'Veiller à ce que la réunion ne soit pas perturbée.'},
 {rep:'Pause 37:43',titre:'Ouvrir les yeux',faire:'Dire le texte E, puis Espace.',t:'E'},
 {rep:'37:43 → 40:08',titre:'Vidéo : Sadhguru en noir et blanc',faire:'À la prochaine pause, tu réactiveras les micros pour le partage.'},
-{rep:'Pause 40:08',titre:'Partage d\'expérience',faire:'Cadenas : activer « Activer leur micro ». Dire le texte F, écouter. Puis recouper les micros et Espace.',t:'F'},
+{rep:'Pause 40:08',titre:'Partage d\'expérience',faire:'Cadenas : activer le micro des participants. Dire le texte F, écouter. Puis recouper les micros et Espace.',t:'F'},
 {rep:'40:08 → 40:54',titre:'Vidéo : l\'application',faire:'Rien à faire.'},
 {rep:'Pause 40:54',titre:'Appli, remerciements, namaskar',faire:'Dire le texte G, faire le namaskar, puis Espace. Coller le message de fin.',t:'G'},
 {rep:'40:54 → 46:47',titre:'QR code et musique de clôture',faire:'Coller les liens de l\'appli dans le chat. Laisser finir. Noter le nombre de participants pour le Bureau.'}
@@ -3297,7 +3297,8 @@ function voulu(){
     if(joue&&prochain>=7&&video.currentTime>=QR_ECRAN)enAttente.appli='appli';
   }
   let moiV=null;
-  if(joue)moiV=prochain>=2&&prochain<=6?'off':prochain<2?'on':null;
+  /* coupés seulement quand Sadhguru parle et pendant la méditation : vidéos 2 à 5 */
+  if(joue)moiV=prochain>=2&&prochain<=5?'off':'on';
   else if(ici>=0&&garder!==ici)moiV='on';
   return{auto:autoMeet(),seance,moi:moiV,part:ici===5?'ouvert':'ferme',msgs:Object.keys(enAttente).map(id=>({id,texte:$('txt-'+enAttente[id]).value}))};
 }
@@ -3306,7 +3307,7 @@ function suivreMeet(){if(!vueL())return;versExt('etat',voulu());dessinerMeet();}
 addEventListener('message',e=>{
   if(e.source!==window||!e.data||e.data.src!=='bbx-ext')return;
   extVersion=e.data.version;
-  if(e.data.type==='statut'&&e.data.statut){meetSt=e.data.statut;if(meetSt.verif){const o=meetSt.verif,l=[['cam','ta caméra'],['mic','ton micro'],['orga','les micros des participants'],['chat','le chat']];const k=l.filter(x=>!o[x[0]]).map(x=>x[1]);avertiVerif=k.length?`Introuvable dans Meet : ${k.join(', ')}. À faire à la main.`:'Tout est trouvé : ta caméra, ton micro, les micros des participants et le chat.';}const r=JSON.stringify(resumeMeet());if(r!==dernierResume){dernierResume=r;pousser();}}
+  if(e.data.type==='statut'&&e.data.statut){meetSt=e.data.statut;if(meetSt.verif){const o=meetSt.verif,l=[['cam','ta caméra'],['mic','ton micro'],['orga','les micros des participants'],['chat','le chat']];const k=l.filter(x=>!o[x[0]]).map(x=>x[1]);avertiVerif=k.length?`Introuvable dans Meet : ${k.join(', ')}. À faire à la main.${meetSt.vu&&meetSt.vu.length?` Réglages vus dans Meet : ${meetSt.vu.join(' ; ')}.`:''}`:'Tout est trouvé : ta caméra, ton micro, les micros des participants et le chat.';}const r=JSON.stringify(resumeMeet());if(r!==dernierResume){dernierResume=r;pousser();}}
   if(modeAuto()&&!autoFait&&codeMeet()){autoFait=true;$('auto-meet').checked=true;const n=performance.getEntriesByType('navigation')[0],a=sessionStorage.getItem('bbx-seance');if(n&&n.type==='reload'&&a)seance=a;else seance=moi+Date.now();sessionStorage.setItem('bbx-seance',seance);suivreMeet();}
   dessinerMeet();
 });
@@ -3338,12 +3339,12 @@ function meetSouffleur(){
   const est=joue?(lect.t||0)+(Date.now()-lectAt)/1000:0,reste=joue&&p<STOPS.length?STOPS[p]-est:99;
   let t='',g=false,fin=false,attention=false;
   if(!m){
-    t=joue&&p>=2&&p<=6?'Dans Meet, à la main : ta caméra (Ctrl+E) et ton micro (Ctrl+D) coupés.':ici>=2?'Dans Meet, à la main : rallume ta caméra (Ctrl+E) et ton micro (Ctrl+D).'+(ici===5?' Autorise les micros des participants.':ici===6?' Colle le message de fin après le namaskar.':''):'';
+    t=joue&&p>=2&&p<=5?'Dans Meet, à la main : ta caméra (Ctrl+E) et ton micro (Ctrl+D) coupés.':ici===6?'Dans Meet : colle le message de fin après le namaskar.':ici>=2?'Dans Meet, à la main : rallume ta caméra (Ctrl+E) et ton micro (Ctrl+D).'+(ici===5?' Autorise les micros des participants.':''):'';
   }else if(m.salle!=='dedans'){attention=true;t=SALLE[m.salle]||'Meet ne répond pas.';}
   else{
     const f=aLaMain({soucis:Object.fromEntries((m.f||[]).map(k=>[k,1]))});
     t=`Meet · ta caméra ${m.cam==='off'?'coupée':'allumée'} · ton micro ${m.mic==='off'?'coupé':'ouvert'} · participants : micros ${m.part==='ouvert'?'autorisés':m.part==='ferme'?'coupés':'?'}`;
-    if(joue&&p>=2&&p<=6&&reste<=15&&m.g!==p){t=`Ta caméra et ton micro se rallument dans ${Math.max(0,Math.ceil(reste))} s.`;g=true;}
+    if(joue&&p>=2&&p<=5&&reste<=15&&m.g!==p){t=`Ta caméra et ton micro se rallument dans ${Math.max(0,Math.ceil(reste))} s.`;g=true;}
     else if(joue&&m.g===p&&p>=2)t='Ta caméra et ton micro resteront coupés à la prochaine pause.';
     if(ici===6||p>=7){fin=!m.fin;if(m.fin)t+=m.fin==='ok'?' · Message de fin envoyé':m.fin==='ko'?'':' · Envoi du message de fin…';}
     if(f.length){attention=true;t+=' À faire à la main : '+f.join(', ')+'.';}
@@ -3469,7 +3470,7 @@ function ecranSolo(btn){
     const ouverte=lect.m&&lect.m.salle==='attente';
     return{...etape(2),k:'meet',a:'Entre dans la réunion.',h:`<h1>Entre dans la réunion</h1><ol class="consignes">${ouverte?'':'<li><p>Appuie sur le bouton rouge. La réunion s\'ouvre à gauche.</p></li>'}<li><p>À gauche, clique sur <b>Participer</b>.</p></li><li><p>Si on te le demande, autorise le micro et la caméra.</p></li></ol>${soucisSalle}<div class="plus">${second('l-s-dedans','Je suis dans la réunion')}</div>`,b:ouverte?'':btn('l-s-entrer','Ouvrir la réunion')};
   }
-  if(soloJ===3)return{...etape(3),r:dedans?null:()=>allerJ(2),h:`<h1>Ouvre la porte</h1><p class="grand">Ainsi, tes participants entrent sans attendre.</p><ol class="consignes"><li><p>${dedans?'Regarde à droite dans la réunion. Si tu ne vois pas <b>Accès à la réunion</b>, clique sur le <b>cadenas</b>, en bas à droite.':'En bas à droite de la réunion, clique sur le <b>cadenas</b>.'}</p></li><li><p>Sous <b>Accès à la réunion</b>, choisis <b>Ouvert</b>.</p></li>${dedans&&!(lect.m.f||[]).includes('part')?'':'<li><p>Désactive <b>Activer leur micro</b>.</p></li>'}</ol>${dedans&&(lect.m.f||[]).includes('part')?'<p class="grand">Tu ne trouves pas le cadenas ? Vérifie que tu es entré avec le compte Google qui a créé la réunion.</p>':''}`,b:btn('l-s-porte','C\'est fait')};
+  if(soloJ===3)return{...etape(3),r:dedans?null:()=>allerJ(2),h:`<h1>Règle l'entrée</h1><p class="grand">Ainsi, personne n'entre sans ton accord.</p><ol class="consignes"><li><p>${dedans?'Regarde à droite dans la réunion. Si tu ne vois pas <b>Accès à la réunion</b>, clique sur le <b>cadenas</b>, en bas à droite.':'En bas à droite de la réunion, clique sur le <b>cadenas</b>.'}</p></li><li><p>Si <b>Gestion par l'organisateur</b> est désactivée, active-la.</p></li><li><p>Sous <b>Accès à la réunion</b>, ne laisse pas <b>Ouvert</b> : prends l\'option juste en dessous.</p></li>${dedans&&!(lect.m.f||[]).includes('part')?'':'<li><p>Désactive le <b>micro</b> des participants (« Activer leur micro » ou « Allumer le micro »).</p></li>'}</ol>${dedans&&(lect.m.f||[]).includes('part')?'<p class="grand">Tu ne trouves pas le cadenas ? Vérifie que tu es entré avec le compte Google qui a créé la réunion.</p>':''}`,b:btn('l-s-porte','C\'est fait')};
   if(soloJ===4)return{...etape(4),r:()=>allerJ(3),h:`<h1>Montre la vidéo</h1><ol class="consignes"><li><p>En bas de la réunion, clique sur <b>Présenter</b> (un écran avec une flèche).</p></li><li><p>Dans la fenêtre qui s'ouvre, fais comme sur ce dessin. La case du bas s'appelle <b>Partager aussi l'audio de l'onglet</b>.</p></li></ol>${DESSIN}`,b:btn('l-s-partage','La vidéo est partagée')};
   return null;
 }
@@ -3477,7 +3478,7 @@ function ecranSolo(btn){
 function ecranDepart(btn,muet){
   if(essai())return{q:'live',h:`<h1>Lance l'essai</h1><p class="grand">La vidéo démarre, puis s'arrête au bout de 30 secondes. Ton premier texte s'affiche alors ici.</p>${muet}`,b:btn('l-s-lancer','Lancer l\'essai','bleu')};
   const d=debutSeance(),t=Date.now();
-  if(t<d-15*60e3)return{q:'live',c:'attend',a:'Tout est prêt. La vidéo démarrera toute seule.',h:`<h1>Tout est prêt</h1><p class="grand">La vidéo démarrera toute seule à <b>${heureDe(d-15*60e3)}</b>.<br>Tu n'as rien à faire.</p>`,b:''};
+  if(t<d-15*60e3)return{q:'live',c:'attend',a:'Tout est prêt. La vidéo démarrera toute seule.',h:`<h1>Tout est prêt</h1><p class="grand">La vidéo démarrera toute seule à <b>${heureDe(d-15*60e3)}</b>.</p>${ADMETTRE}`,b:''};
   return{q:'live',h:`<h1>On démarre</h1><p class="grand">Appuie sur le bouton bleu : la musique commence.</p>${muet}`,b:btn('l-s-lancer','Lancer la vidéo','bleu')};
 }
 function lancerVideo(){
@@ -3535,11 +3536,12 @@ const ACTIONS={
 
 /* l'extension ne rallume que ce qu'elle a coupé : si le bénévole avait coupé lui-même, on le lui dit */
 let parole={p:-1,t:0};
+const ADMETTRE='<p class="micro">Si quelqu\'un demande à entrer, clique sur <b>Admettre</b> dans la réunion.</p>';
 function consigneMicro(m,p,lis){
   if(parole.p!==p)parole={p,t:Date.now()};
   const off=[m.mic==='off'&&'ton micro',p>=3&&m.cam==='off'&&'ta caméra'].filter(Boolean),dit=x=>`<p class="micro">${x}${lis}</p>`;
   if(!off.length)return dit(m.mic==='on'?'Ton micro est allumé. ':'');
-  if(Date.now()-parole.t<(p>=3?7000:2500))return dit(p>=3?'Ta caméra et ton micro se rallument tout seuls. ':'');
+  const retour=p>=3&&p<=6;if(Date.now()-parole.t<(retour?7000:2500))return dit(retour?'Ta caméra et ton micro se rallument tout seuls. ':'');
   return `<p class="grand"><b>Dans la réunion, allume ${off.join(' et ')}.</b> Ensuite, lis ce texte :</p>`;
 }
 const BILAN='https://docs.google.com/forms/d/e/1FAIpQLSe9MUDAALwZAkYu1IFu5cuWLr26zYDxY2UqnkAjcudx4_lMsQ/viewform';
@@ -3550,14 +3552,14 @@ function ecranLire(){
   const main=autoM?aLaMain({soucis:Object.fromEntries((l.m.f||[]).map(k=>[k,1]))}):[],alerteExt=main.length?`<p class="grand"><b>À faire à la main dans la réunion : ${esc(main.join(', '))}.</b></p>`:'';
   if(!l)return dejaRelie||performance.now()>8000?{q,a:'La vidéo s\'est fermée.',h:`<h1>La vidéo s'est fermée</h1><p class="grand">Ce n'est pas grave. Elle reprendra au même endroit.</p><p class="grand">Ensuite, dans la réunion, présente de nouveau l'onglet <b>Lecteur (à partager)</b>.</p>`,b:btn('l-lecteur','Rouvrir la vidéo')}:{h:'<h1>Un instant…</h1>',b:''};
   const p=l.p|0,ici=l.pa&&p>0&&Math.abs((l.t|0)-STOPS[p-1])<=1,muet=$('telec-txt').textContent?`<p class="grand"><b>La vidéo ne répond pas. Clique une fois sur la page de la vidéo, puis appuie sur la barre d'espace.</b></p>`:'';
-  if(ici){const e=E[2*(p-1)+1],lis=p===6?'Lis à voix haute, puis laisse les personnes parler :':'Lis à voix haute :';return{q,c:'parle',a:`À toi. ${e.titre}`,k:'p'+p,h:`<h1>À toi</h1>${autoM?alerteExt+consigneMicro(l.m,p,lis):`<p class="micro"><b>Allume ton micro${p>=3?' et ta caméra':''}.</b> ${lis}</p>`}${p===6&&!autoM?'<p>Avant : dans la réunion, ouvre le cadenas et active <b>Activer leur micro</b>. Désactive-le quand le partage est terminé.</p>':''}${muet}<div class="dire">${texteALire(e.t)}</div>`,b:btn('l-fini',p===6?'Le partage est terminé':'J\'ai fini de lire','bleu')};}
+  if(ici){const e=E[2*(p-1)+1],lis=p===6?'Lis à voix haute, puis laisse les personnes parler :':'Lis à voix haute :';return{q,c:'parle',a:`À toi. ${e.titre}`,k:'p'+p,h:`<h1>À toi</h1>${autoM?alerteExt+consigneMicro(l.m,p,lis):`<p class="micro"><b>${p>=3&&p<=6?'Allume ton micro et ta caméra':'Vérifie que ton micro est allumé'}.</b> ${lis}</p>`}${p===6&&!autoM?'<p>Avant : dans la réunion, ouvre le cadenas et active le <b>micro des participants</b>. Désactive-le quand le partage est terminé.</p>':''}${muet}<div class="dire">${texteALire(e.t)}</div>`,b:btn('l-fini',p===6?'Le partage est terminé':'J\'ai fini de lire','bleu')};}
   if(l.pa&&p===0&&(l.t|0)<2)return ecranDepart(btn,muet);
   if(essai()&&p>=1&&!l.pa)return{q,a:'Essai réussi.',h:`<h1>Essai réussi, bravo !</h1><p class="grand">Le jour de la séance, ce sera pareil.</p>`,b:btn('l-fin-essai','Terminer l\'essai')};
   if(l.pa)return{q,a:'La vidéo est arrêtée.',h:`<h1>La vidéo est arrêtée</h1><p class="grand">Elle reprendra au même endroit.</p>${muet}`,b:btn('l-fini','Relancer la vidéo','bleu')};
   if(p>=STOPS.length)return{q,a:'La séance est terminée. Merci !',h:`<h1>C'est terminé, merci !</h1><ol class="consignes">${!autoM||(l.m.f||[]).includes('msg-appli')?`<li><p>Envoie les liens de l'appli : copie-les, puis colle-les dans le chat de la réunion.</p>${btn('l-s-appli','Copier les liens','second')}<p id="l-copie" role="status"></p></li>`:''}<li><p>Laisse la musique aller jusqu'au bout.</p></li><li><p>Dans la réunion, clique sur <b>Arrêter la présentation</b>, puis sur le téléphone rouge.</p></li><li><p>Raconte ta séance avec le bouton rouge. Cela prend une minute.</p></li></ol><div class="plus">${btn('l-prochaine','Préparer ma prochaine séance','lien')}</div>`,b:`<a class="bouton main" data-bilan href="${BILAN}" target="_blank" rel="noopener">Remplir le compte rendu</a>`};
   const reste=Math.max(0,STOPS[p]-((l.t||0)+(Date.now()-lectAt)/1000)),e=E[2*p+1];
   if(reste<=30)return{q,c:'attend',a:'Prépare-toi, tu parles bientôt.',k:'b'+p,h:`<h1>Prépare-toi</h1><p class="grand">Tu parles dans quelques secondes. Le texte va s'afficher ici.</p><p class="grand">Ensuite : <b>${esc(e.titre)}</b></p>`,b:''};
-  return{q,c:'attend',a:'La vidéo passe. Tu n\'as rien à faire.',k:'v'+p,h:`<h1>La vidéo passe</h1><p class="grand">Tu n'as rien à faire.<br>Tu parles dans <b>${dansMin(reste)}</b>.</p>${alerteExt}${autoM?(p>=2&&l.m.mic==='off'&&l.m.cam==='off'?'<p class="micro">Ta caméra et ton micro sont coupés tout seuls.</p>':''):`<p class="micro">Vérifie une seule chose : dans la réunion, <b>ton micro${p>=2?' et ta caméra sont coupés':' est coupé'}</b>.</p>`}`,b:''};
+  return{q,c:'attend',a:'La vidéo passe. Tu n\'as rien à faire.',k:'v'+p,h:`<h1>La vidéo passe</h1><p class="grand">Tu n'as rien à faire.<br>Tu parles dans <b>${dansMin(reste)}</b>.</p>${alerteExt}${autoM?(p>=2&&l.m.mic==='off'&&l.m.cam==='off'?'<p class="micro">Ta caméra et ton micro sont coupés tout seuls.</p>':''):(p>=2&&p<=5?'<p class="micro">Vérifie une seule chose : dans la réunion, <b>ton micro et ta caméra sont coupés</b>.</p>':'')}${ADMETTRE}`,b:''};
 }
 /* l'aide répond à l'étape en cours ; pendant la séance, la personne qui va mal passe en premier */
 const MALAISE='<h2>Quelqu\'un ne se sent pas bien</h2><p>Arrête la vidéo. La personne peut s\'arrêter. Pour une aide urgente en France, appelez le <b>15</b> ou le <b>112</b>.</p>';
@@ -3645,8 +3647,8 @@ c2:[
 ['tenue','S\'installer au calme, avec une tenue claire et neutre.'],
 ['assist','Ouvrir le lecteur et charger la vidéo.']],
 c3:[
-['acces','Activer <b>Accès rapide</b>, ou mettre <b>Accès à la réunion</b> sur <b>Ouvert</b> : personne n\'attend à la porte.'],
-['micros','Désactiver <b>Activer leur micro</b>. Le souffleur te dira quand le réactiver, à 40:08.'],
+['acces','Activer <b>Gestion par l\'organisateur</b>. Sous <b>Accès à la réunion</b>, ne pas laisser <b>Ouvert</b> : tu admets chaque personne.'],
+['micros','Désactiver le <b>micro</b> des participants. Le souffleur te dira quand le réactiver, à 40:08.'],
 ['chat','Laisser <b>Envoyer des messages dans le chat</b> activé.']]
 };
 let coches=store.get('coches',{});
