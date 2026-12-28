@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andada+Pro:wght@700&family=Ruluko&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{color-scheme:light;--bg:#f8f6f2;--card:#fffefb;--ink:#26221f;--mute:#5f574f;--line:#dcd3c4;--red:#a92a1f;--nuit:#1d3352;--nuit-texte:#1d3352;--rt:#a3261b;--ocre:#f3c872;--bord:#a89a86;--prepa:#fdf0cf;--urgent:#fbe3dd;
+/* deux couleurs, deux rôles : rouge pour afficher la vidéo dans le lecteur, bleu (--lecture) pour la lancer ou la relancer */
+:root{color-scheme:light;--lecture:#1f5fbf;--bg:#f8f6f2;--card:#fffefb;--ink:#26221f;--mute:#5f574f;--line:#dcd3c4;--red:#a92a1f;--nuit:#1d3352;--nuit-texte:#1d3352;--rt:#a3261b;--ocre:#f3c872;--bord:#a89a86;--prepa:#fdf0cf;--urgent:#fbe3dd;
 --titre:'Andada Pro',Georgia,serif;--texte:Ruluko,'Trebuchet MS',Verdana,sans-serif;
 --filet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 34' fill='none' stroke='%23efbf62' stroke-linecap='round'%3E%3Cpath stroke-width='2.6' d='M14 21C42 8 70 5 96 13s44 14 74 5 40-7 62 0 34 3 52-4 46 4 74 5'/%3E%3Cpath stroke-width='2' d='M95 30c4-14 13-23 28-19s34 17 60 15 32-15 52-11 20 12 40 7'/%3E%3Cpath stroke-width='2.4' d='M4 27h.1M9 24h.1M367 18h.1M375 17h.1'/%3E%3C/svg%3E")}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1c1917;--card:#24201d;--ink:#f1ebe1;--mute:#bdb2a5;--line:#453d35;--nuit:#2a4166;--nuit-texte:#bccfe8;--rt:#f0a395;--bord:#8a7d6d;--prepa:#33290f;--urgent:#3a1b17}}
@@ -148,10 +149,10 @@ details{margin-top:24px}
 .etape h2{font-size:26px;margin:4px 0 10px}
 .texte{font-size:calc(19px*var(--zoom,1));line-height:1.6;margin-top:18px;white-space:pre-line}
 .texte.vide{color:var(--mute);font-size:18px}
-.telec{width:100%;min-height:64px;margin-top:20px;background:var(--red);border-color:var(--red);color:#fff}
+.telec{width:100%;min-height:64px;margin-top:20px;background:var(--lecture);border-color:var(--lecture);color:#fff}
 .nav{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:16px}
 .nav button{min-height:62px}
-.nav button.main{background:var(--nuit);border-color:var(--nuit);color:#fff}
+.nav button.main{background:none;border-color:var(--nuit-texte);color:var(--nuit-texte)}
 .suivant{margin-top:12px;color:var(--mute)}
 .outils{margin-top:44px}
 .boite{border-top:1px solid var(--line);padding:26px 0}
@@ -176,6 +177,7 @@ details{margin-top:24px}
 #lire .dire{white-space:pre-line;margin:22px 0;overflow-wrap:anywhere}
 #lire .geste{color:var(--mute)}
 #lire .action{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;margin-top:24px;padding:14px 20px;border-radius:3px;background:var(--red);border:0;color:#fff;font-size:1em;line-height:1.35;text-decoration:none;text-align:center}
+#lire .action.bleu{background:var(--lecture)}
 #lire .action.second{background:none;border:1px solid var(--nuit-texte);color:var(--nuit-texte);min-height:56px}
 #lire label{font-size:1em;color:var(--ink);margin:18px 0 6px}
 #lire .ecran input{min-height:52px}
@@ -243,7 +245,7 @@ details{margin-top:24px}
 <li>Ouvre le <b>Lecteur</b>, choisis la vidéo sur ton ordinateur, puis clique sur <b>Prêt : afficher la vidéo</b>.</li>
 <li>Ouvre le <b>Souffleur</b> sur le même ordinateur : il se relie tout seul. Sur ton téléphone, scanne une fois le QR code affiché par le lecteur.</li>
 <li>Dans Meet, clique sur <b>Présenter</b>, puis <b>Onglet Chrome</b>. Choisis l'onglet du lecteur et coche <b>Partager aussi l'audio de l'onglet</b>. Dans le lecteur, la touche <b>F</b> met la vidéo en plein écran.</li>
-<li>15 minutes avant l'heure annoncée, lance la vidéo avec la touche <b>Espace</b> ou le bouton rouge du souffleur.</li>
+<li>15 minutes avant l'heure annoncée, lance la vidéo avec la touche <b>Espace</b> ou le bouton bleu du souffleur.</li>
 <li>À chaque pause, dis ton texte, puis relance la vidéo.</li>
 </ol>
 <h3>Les 7 écrans noirs de la vidéo</h3>
@@ -3279,7 +3281,7 @@ function alerte(){
   let cls='calme',gros='',det='';
   const enPauseIci=lect.pa&&p>0&&Math.abs((lect.t|0)-STOPS[p-1])<=1;
   if(enPauseIci){
-    const e=E[2*(p-1)+1];cls='atoi';gros=e.t?`À toi : texte ${e.t}`:'À toi';det=`${e.titre}. Ensuite, bouton rouge pour reprendre.`;
+    const e=E[2*(p-1)+1];cls='atoi';gros=e.t?`À toi : texte ${e.t}`:'À toi';det=`${e.titre}. Ensuite, bouton bleu pour reprendre.`;
     unique('atoi'+p,()=>vibrer([300,120,300]));
   }else if(!lect.pa&&p<STOPS.length){
     const reste=Math.max(0,Math.ceil(STOPS[p]-est)),e=E[2*p+1];
@@ -3362,10 +3364,10 @@ function ecranSolo(btn){
 }
 /* avant le lancement : la vidéo part toute seule 15 minutes avant l'heure, et rattrape un petit retard */
 function ecranDepart(btn,muet){
-  if(essai())return{c:'',a:'',h:`<h1>Lance l'essai</h1><p class="grand">La vidéo démarre, puis s'arrête au bout de 30 secondes. Ton premier texte s'affiche alors ici.</p>${muet}${btn('l-s-lancer','Lancer l\'essai')}`};
+  if(essai())return{c:'',a:'',h:`<h1>Lance l'essai</h1><p class="grand">La vidéo démarre, puis s'arrête au bout de 30 secondes. Ton premier texte s'affiche alors ici.</p>${muet}${btn('l-s-lancer','Lancer l\'essai','bleu')}`};
   const d=debutSeance(),t=Date.now();
   if(t<d-15*60e3)return{c:'',a:'Tout est prêt. La vidéo démarrera toute seule.',h:`<h1>Tout est prêt</h1><p class="grand">La vidéo démarrera toute seule à <b>${heureDe(d-15*60e3)}</b>. Tu n'as rien à faire.</p>`};
-  return{c:'bientot',a:'',h:`<h1>On démarre</h1>${muet}${btn('l-s-lancer','Lancer la vidéo')}`};
+  return{c:'bientot',a:'',h:`<h1>On démarre</h1>${muet}${btn('l-s-lancer','Lancer la vidéo','bleu')}`};
 }
 function lancerVideo(){
   const d=debutSeance(),t=essai()?775:Math.max(0,Math.floor((Date.now()-(d-15*60e3))/1000));
@@ -3430,10 +3432,10 @@ function ecranLire(){
   const main=autoM?aLaMain({soucis:Object.fromEntries((l.m.f||[]).map(k=>[k,1]))}):[],alerteExt=main.length?`<p class="grand"><b>À faire à la main dans la réunion : ${esc(main.join(', '))}.</b></p>`:'';
   if(!l)return dejaRelie||performance.now()>8000?{c:'bientot',a:'La vidéo s\'est fermée.',h:`<h1>La vidéo s'est fermée</h1><p class="grand">Ce n'est pas grave. Elle reprendra au même endroit.</p>${btn('l-lecteur','Rouvrir la vidéo')}<p class="grand">Ensuite, dans la réunion, présente de nouveau l'onglet <b>Lecteur (à partager)</b>.</p>`}:{c:'',a:'',h:'<h1>Un instant…</h1>'};
   const p=l.p|0,ici=l.pa&&p>0&&Math.abs((l.t|0)-STOPS[p-1])<=1,muet=$('telec-txt').textContent?`<p class="grand"><b>La vidéo ne répond pas. Clique une fois sur la page de la vidéo, puis appuie sur la barre d'espace.</b></p>`:'';
-  if(ici){const e=E[2*(p-1)+1];return{c:'parle',a:`À toi de parler. ${e.titre}`,k:'p'+p,h:`<h1>À toi de parler</h1>${autoM?alerteExt||consigneMicro(l.m,p):`<p class="micro">1. Allume ton micro${p>=3?' et ta caméra':''}</p>`}<p class="grand"><b>${autoM?'':'2. '}Lis ce texte à voix haute${p===6?', puis laisse les personnes parler':''}</b></p>${p===6&&!autoM?'<p class="grand">Avant : dans la réunion, ouvre le cadenas et active <b>Activer leur micro</b>. Désactive-le quand le partage est terminé.</p>':''}<div class="dire">${texteALire(e.t)}</div>${muet}${btn('l-fini',p===6?'Le partage est terminé':'J\'ai fini de lire')}`};}
+  if(ici){const e=E[2*(p-1)+1];return{c:'parle',a:`À toi de parler. ${e.titre}`,k:'p'+p,h:`<h1>À toi de parler</h1>${autoM?alerteExt||consigneMicro(l.m,p):`<p class="micro">1. Allume ton micro${p>=3?' et ta caméra':''}</p>`}<p class="grand"><b>${autoM?'':'2. '}Lis ce texte à voix haute${p===6?', puis laisse les personnes parler':''}</b></p>${p===6&&!autoM?'<p class="grand">Avant : dans la réunion, ouvre le cadenas et active <b>Activer leur micro</b>. Désactive-le quand le partage est terminé.</p>':''}<div class="dire">${texteALire(e.t)}</div>${muet}${btn('l-fini',p===6?'Le partage est terminé':'J\'ai fini de lire','bleu')}`};}
   if(l.pa&&p===0&&(l.t|0)<2)return ecranDepart(btn,muet);
   if(essai()&&p>=1&&!l.pa)return{c:'',a:'Essai réussi.',h:`<h1>Essai réussi, bravo !</h1><p class="grand">Le jour de la séance, ce sera pareil.</p>${btn('l-fin-essai','Terminer l\'essai')}`};
-  if(l.pa)return{c:'bientot',a:'La vidéo est arrêtée.',h:`<h1>La vidéo est arrêtée</h1>${muet}${btn('l-fini','Relancer la vidéo')}`};
+  if(l.pa)return{c:'bientot',a:'La vidéo est arrêtée.',h:`<h1>La vidéo est arrêtée</h1>${muet}${btn('l-fini','Relancer la vidéo','bleu')}`};
   if(p>=STOPS.length)return{c:'',a:'La séance est terminée. Merci !',h:`<h1>C'est terminé, merci !</h1><p class="grand">Tu n'as plus rien à lire. Laisse la musique aller jusqu'au bout.</p>${!autoM||l.m.f.includes('msg-appli')?`<p class="grand">Envoie les liens de l'appli : copie-les, puis colle-les dans le chat de la réunion.</p>${btn('l-s-appli','Copier les liens','second')}<p class="grand" id="l-copie" role="status"></p>`:''}<p class="grand">Ensuite, dans la réunion, clique sur <b>Arrêter la présentation</b>, puis sur le téléphone rouge.</p><a class="action second" href="https://docs.google.com/forms/d/e/1FAIpQLSe9MUDAALwZAkYu1IFu5cuWLr26zYDxY2UqnkAjcudx4_lMsQ/viewform" target="_blank" rel="noopener">Remplir le compte rendu</a>${btn('l-prochaine','Préparer ma prochaine séance','second')}`};
   const reste=Math.max(0,STOPS[p]-((l.t||0)+(Date.now()-lectAt)/1000)),e=E[2*p+1];
   if(reste<=30)return{c:'bientot',a:'Prépare-toi, tu parles bientôt.',k:'b'+p,h:`<h1>Prépare-toi</h1><p class="grand">Tu parles dans quelques secondes. Le texte va s'afficher ici.</p><p class="grand">Ensuite : <b>${esc(e.titre)}</b></p>`};
