@@ -212,6 +212,8 @@ input::file-selector-button{font:inherit;font-weight:700;min-height:48px;margin-
 #lire .socle .lien{display:flex;margin:4px auto -4px}
 /* la vidéo passe : rien à faire, le fil en bas dit combien il reste */
 #lire.sombre .corps{padding-bottom:28px}
+.deux{display:flex;flex-wrap:wrap;gap:14px}
+.deux>*{flex:1 1 240px}
 #lire.sombre .grand{font-size:2.4rem;line-height:1.4}
 #lire.sombre .grand+.micro{margin-top:32px;padding-top:20px;border-top:1px solid var(--trait);color:var(--ink)}
 #lire.sombre .fil{order:3;margin-top:auto}
@@ -3189,7 +3191,7 @@ const recevoir=(m,net)=>{
     if(m.pour&&m.pour!==moi)return;
     if(vus.has(m.id))return;vus.add(m.id);
     if(m.a==='play'){if(Number.isFinite(m.t)&&prochain===0&&video.currentTime<2){video.currentTime=Math.min(m.t,STOPS[0]-10);}video.play().catch(()=>{});}
-    else if(m.a==='debut'){video.pause();video.currentTime=0;recaler();store.set('reprise',null);}
+    else if(m.a==='debut'){video.pause();video.currentTime=0;recaler();store.set('reprise',null);if(autoMeet()){demarrerAuto();sessionStorage.setItem('bbx-seance',seance);}}
     else if(m.a==='pause')video.pause();else if(m.a==='garder'||m.a==='fin')ordreMeet(m.a,m.n);
   }else if(m.type==='qui'&&vueL()){vuSouffleur=Date.now();verifierPret();if(!m.la)pousser();}
 };
@@ -3434,20 +3436,25 @@ const largeurGuide=()=>Math.round(Math.min(560,Math.max(420,screen.availWidth*.3
 const fenetre=(u,nom,guide)=>{const g=largeurGuide(),L=screen.availWidth,x=screen.availLeft||0;return window.open(u,nom,`popup,top=${screen.availTop||0},height=${screen.availHeight},left=${guide?x+L-g:x},width=${guide?g:L-g}`);};
 const urlMeet=()=>{const u=$('lien-meet').value.match(/[?&]authuser=(\d+)/);return 'https://meet.google.com/'+codeMeet()+(u?'?authuser='+u[1]:'');};
 const DESSIN=`<svg class="dessin" viewBox="0 0 420 210" role="img" aria-label="Fenêtre de Chrome : choisir Onglet Chrome, puis Lecteur (à partager), puis Partager"><rect width="420" height="210" rx="12" fill="#fff" stroke="#cbc2b4" stroke-width="2"/><g font-family="Ruluko,Arial,sans-serif" font-size="14" fill="#2a2421"><text x="20" y="32" font-weight="600">1. Onglet Chrome</text><path d="M20 41h112" stroke="#1d3352" stroke-width="3"/><text x="160" y="32" fill="#6a6057">Fenêtre</text><text x="250" y="32" fill="#6a6057">Écran entier</text><rect x="20" y="58" width="380" height="42" rx="8" fill="#e4ded4" stroke="#1d3352" stroke-width="2"/><text x="36" y="84" font-weight="600">2. Lecteur (à partager) · Boum Buddy</text><rect x="20" y="112" width="380" height="32" rx="8" fill="#f5f1ea"/><text x="36" y="133" fill="#6a6057">Autre onglet</text><rect x="20" y="163" width="34" height="20" rx="10" fill="#1d3352"/><circle cx="44" cy="173" r="7" fill="#fff"/><text x="62" y="178">3. Partager aussi l'audio…</text><rect x="288" y="156" width="112" height="36" rx="18" fill="#1d3352"/><text x="304" y="179" fill="#fff" font-weight="600">4. Partager</text></g></svg>`;
-let modifDirect=false,veutEssai=false,copie='';
+let modifDirect=false,veutEssai=false,nouvelle=false,copie='';
 const surTelephone=()=>screen.width<800&&!matchMedia('(hover:hover)').matches;
-/* demandes venues de l'accueil : #seance=essai, #seance=date, #seance=prochaine */
+/* demandes venues de l'accueil : #seance=essai, #seance=date, #seance=prochaine, #seance=nouvelle */
 function demande(q){
   history.replaceState(null,'','#seance');
   if(q==='prochaine')ACTIONS['l-prochaine']();
+  else if(q==='nouvelle')nouvelle=true;
   else if(soloJ===0&&q==='essai')veutEssai=true;
   else if(soloJ===0&&q==='date')ACTIONS['l-s-changer']();
 }
 const avant=k=>{let i=PREPA.findIndex(x=>x[0]===k)-1;if(i>=0&&PREPA[i][0]==='extension'&&extVersion)i--;return i>=0?PREPA[i][0]:'';};
 /* un écran : h = contenu, b = action du bas, c = ambiance (attend : sombre, parle : clair), s = où l'on en est, r = retour, q = aide */
+const deux=(a,b)=>`<div class="deux">${a}${b}</div>`;
+const autreSeance=btn=>essai()?btn('l-fin-essai','Arrêter l\'essai','second'):btn('l-nouvelle','Commencer une nouvelle séance','second');
 function ecranSolo(btn){
   const second=(id,t)=>btn(id,t,'second');
   if(surTelephone())return{h:`<h1>Continue sur ton ordinateur</h1><p class="grand">Pendant la séance, la vidéo doit partir d'un ordinateur. Envoie-toi le lien, puis ouvre-le là-bas, dans Chrome.</p>`,b:btn('l-s-envoyer','M\'envoyer le lien'),q:'infos'};
+  /* toujours une confirmation : un clic de trop ne doit pas arrêter une séance en cours */
+  if(nouvelle)return{q:'pret',s:'',k:'nouvelle',h:`<h1>Commencer une nouvelle séance ?</h1><p class="grand">${$('heure').value?`Ta séance de <b>${heureDite($('heure').value)}</b> sera terminée`:'Ta séance sera terminée'}, et la vidéo repartira du début.</p><p class="grand">Ta réunion et ta vidéo restent prêtes. Tu choisiras un nouveau jour et une nouvelle heure.</p><div class="plus"><a data-bilan href="${BILAN}" target="_blank" rel="noopener">Raconter d'abord la séance terminée</a></div>`,b:deux(btn('l-s-nouvelle','Oui, nouvelle séance'),second('l-s-garder','Non, garder ma séance'))};
   const k=soloModif||(PREPA.find(([,ok])=>!ok())||[])[0];
   if(soloJ===0&&k){
     const p=avant(k),x={q:k,s:`Préparation, ${PREPA.findIndex(x=>x[0]===k)+1} sur ${PREPA.length}`,r:soloModif&&modifDirect?()=>{soloModif='';}:p?()=>{soloModif=p;}:null};
@@ -3542,11 +3549,14 @@ const ACTIONS={
   'l-s-porte':()=>allerJ(4),
   'l-s-partage':()=>allerJ(5),
   'l-s-lancer':()=>{if(Date.now()-lancement>3000)lancerVideo();},
-  'l-fin-essai':()=>{envoyerLocal({type:'cmd',de:moi,pour:lectDe,id:moi+Date.now()+'d',a:'debut'});store.set('soloEssai',false);allerJ(0);},
+  'l-fin-essai':()=>{envoyerLocal({type:'cmd',de:moi,pour:lectDe,id:moi+Date.now()+'d',a:'debut'});store.set('reprise',null);store.set('soloEssai',false);allerJ(0);},
+  'l-nouvelle':()=>{nouvelle=true;},
+  'l-s-garder':()=>{nouvelle=false;},
+  'l-s-nouvelle':()=>{nouvelle=false;if(lect)envoyerLocal({type:'cmd',de:moi,pour:lectDe,id:moi+Date.now()+'n',a:'debut'});store.set('reprise',null);oublierLect();ACTIONS['l-prochaine']();},
   'lire-meet':()=>ACTIONS['l-s-entrer'](),
   'lire-debut':()=>{allerJ(lect&&lect.pr?2:1);aideOuverte=false;},
   'lire-stop':()=>{if(lect&&!lect.pa){lireAttente=0;$('telec').click();}},
-  'l-prochaine':()=>{$('jour').value='';store.set('jour','');store.set('soloDate','');store.set('soloLance','');store.set('soloEssai',false);store.set('soloTot',false);allerJ(0);}
+  'l-prochaine':()=>{$('jour').value='';store.set('jour','');store.set('soloDate','');store.set('soloInvite','');store.set('soloLance','');store.set('soloEssai',false);store.set('soloTot',false);allerJ(0);}
 };
 
 /* l'extension ne rallume que ce qu'elle a coupé : si le bénévole avait coupé lui-même, on le lui dit */
@@ -3565,12 +3575,12 @@ function ecranLire(){
   const r=ecranSolo(btn);if(r)return r;
   const l=lect&&lect.pr?lect:null,autoM=!!(l&&l.m&&l.m.salle==='dedans'),q='live';
   const main=autoM?aLaMain({soucis:Object.fromEntries((l.m.f||[]).map(k=>[k,1]))}):[],alerteExt=main.length?`<p class="grand"><b>À faire à la main dans la réunion : ${esc(main.join(', '))}.</b></p>`:'';
-  if(!l)return dejaRelie||performance.now()>8000?{q,a:'La vidéo s\'est fermée.',h:`<h1>La vidéo s'est fermée</h1><p class="grand">Ce n'est pas grave. Elle reprendra au même endroit.</p><p class="grand">Ensuite, dans la réunion, présente de nouveau l'onglet <b>Lecteur (à partager)</b>.</p>`,b:btn('l-lecteur','Rouvrir la vidéo')}:{h:'<h1>Un instant…</h1>',b:''};
+  if(!l)return dejaRelie||performance.now()>8000?{q,a:'La vidéo s\'est fermée.',h:`<h1>La vidéo s'est fermée</h1><p class="grand">Ce n'est pas grave. Elle reprendra au même endroit.</p><p class="grand">Ensuite, dans la réunion, présente de nouveau l'onglet <b>Lecteur (à partager)</b>.</p>`,b:deux(btn('l-lecteur','Rouvrir la vidéo'),autreSeance(btn))}:{h:'<h1>Un instant…</h1>',b:''};
   const p=l.p|0,ici=l.pa&&p>0&&Math.abs((l.t|0)-STOPS[p-1])<=1,muet=$('telec-txt').textContent?`<p class="grand"><b>La vidéo ne répond pas. Clique une fois sur la page de la vidéo, puis appuie sur la barre d'espace.</b></p>`:'';
   if(ici){const e=E[2*(p-1)+1],lis=p===6?'Lis à voix haute, puis laisse les personnes parler :':'Lis à voix haute :';return{q,c:'parle',a:`À toi. ${e.titre}`,k:'p'+p,h:`<h1>À toi</h1>${autoM?alerteExt+consigneMicro(l.m,p,lis):`<p class="micro"><b>${p>=3&&p<=6?'Allume ton micro et ta caméra':'Vérifie que ton micro est allumé'}.</b> ${lis}</p>`}${p===6&&!autoM?'<p>Avant : dans la réunion, ouvre le cadenas et allume <b>Allumer le micro</b>. Désactive-le quand le partage est terminé.</p>':''}${muet}<div class="dire">${texteALire(e.t)}</div>`,b:btn('l-fini',p===6?'Le partage est terminé':'J\'ai fini de lire','bleu')};}
   if(l.pa&&p===0&&(l.t|0)<2)return ecranDepart(btn,muet);
   if(essai()&&p>=1&&!l.pa)return{q,a:'Essai réussi.',h:`<h1>Essai réussi, bravo !</h1><p class="grand">Le jour de la séance, ce sera pareil.</p>`,b:btn('l-fin-essai','Terminer l\'essai')};
-  if(l.pa)return{q,a:'La vidéo est arrêtée.',h:`<h1>La vidéo est arrêtée</h1><p class="grand">Elle reprendra au même endroit.</p>${muet}`,b:btn('l-fini','Relancer la vidéo','bleu')};
+  if(l.pa)return{q,a:'La vidéo est arrêtée.',h:`<h1>La vidéo est arrêtée</h1><p class="grand">Elle reprendra au même endroit.</p>${muet}`,b:deux(btn('l-fini','Relancer la vidéo','bleu'),autreSeance(btn))};
   if(p>=STOPS.length)return{q,a:'La séance est terminée. Merci !',h:`<h1>C'est terminé, merci !</h1><ol class="consignes">${!autoM||(l.m.f||[]).includes('msg-appli')?`<li><p>Envoie les liens de l'appli : copie-les, puis colle-les dans le chat de la réunion.</p>${btn('l-s-appli','Copier les liens','second')}<p id="l-copie" role="status"></p></li>`:''}<li><p>Laisse la musique aller jusqu'au bout.</p></li><li><p>Dans la réunion, clique sur <b>Arrêter la présentation</b>, puis sur le téléphone rouge.</p></li><li><p>Raconte ta séance avec le bouton rouge. Cela prend une minute.</p></li></ol><div class="plus">${btn('l-prochaine','Préparer ma prochaine séance','lien')}</div>`,b:`<a class="bouton main" data-bilan href="${BILAN}" target="_blank" rel="noopener">Remplir le compte rendu</a>`};
   const reste=Math.max(0,STOPS[p]-((l.t||0)+(Date.now()-lectAt)/1000)),e=E[2*p+1];
   const sec=Math.max(1,Math.ceil(reste));
@@ -3741,7 +3751,7 @@ function situation(){
   if(d&&t>fin&&t<d+7*864e5&&store.get('soloRaconte','')!==sd)return['Raconte ta séance',`Merci pour ta séance de ${new Date(d).toLocaleDateString('fr-FR',{weekday:'long'})}. Le compte rendu prend une minute.`,`<a class="bouton main" data-bilan href="${BILAN}" target="_blank" rel="noopener">Remplir le compte rendu</a>${versSeance('prochaine','Préparer ma prochaine séance','')}`];
   const prete=store.get('soloInfos',false)&&codeMeet()&&store.get('videoOk','')&&d&&store.get('soloInvite','')===sd.slice(0,10);
   if(prete&&t<=fin){
-    if(t>=d)return['Ta séance a commencé','Reprends là où tu en étais.',versSeance('','Reprendre','bouton main')];
+    if(t>=d)return['Ta séance a commencé','Reprends là où tu en étais.',versSeance('','Reprendre','bouton main')+versSeance('nouvelle','Commencer une nouvelle séance','bouton')];
     const titre=`Ta séance est ${jourCourt(d)} à ${heureDe(d)}`;
     return t<d-45*60e3?[titre,`Tout est prêt. Reviens sur cette page ${new Date(d).toDateString()===new Date(t).toDateString()?'':'ce jour-là '}à ${heureDe(d-45*60e3)}. D'ici là, tu peux faire un essai.`,versSeance('essai','Faire un essai','bouton main')+versSeance('date','Changer le jour ou l\'heure','')]
       :[titre,'Installe-toi au calme. On ouvre la vidéo et la réunion ensemble, une étape après l\'autre.',versSeance('','Commencer','bouton main')];
