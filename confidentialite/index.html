@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité de l'extension Boum Buddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andada+Pro:wght@700&family=Ruluko&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fafaf8;color:#1c1a18;font:19px/1.5 Ruluko,'Trebuchet MS',Verdana,sans-serif;letter-spacing:.02em}
+main{max-width:760px;margin:0 clamp(22px,8vw,112px);padding:40px 0 64px}
+h1,h2{font-family:'Andada Pro',Georgia,serif;letter-spacing:0;line-height:1.14;text-wrap:balance}
+h1{font-size:min(46px,11vw);margin:28px 0 16px}
+h2{font-size:28px;margin:44px 0 12px}
+p,ul{margin:0 0 16px}
+ul{padding-left:24px}
+li{margin-bottom:8px}
+a{color:#1d3352;font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px}
+a:focus-visible{outline:4px solid #1d3352;outline-offset:3px}
+.date{color:#57514b}
+</style>
+</head>
+<body>
+<main>
+<a href="../">← Boum Buddy</a>
+<h1>Confidentialité de l'extension Boum Buddy</h1>
+<p class="date">Extension Chrome « Boum Buddy pour Google Meet™ ». Mise à jour le 28 décembre 2026.</p>
+<p>L'extension relie l'assistant de séance Boum Buddy à ta réunion Google Meet. Elle ne crée pas de compte, n'affiche pas de publicité, ne mesure pas ton usage et n'enregistre rien.</p>
+
+<h2>Ce qu'elle lit et ce qu'elle fait</h2>
+<p>Elle fonctionne seulement sur deux sites : l'assistant Boum Buddy et Google Meet.</p>
+<ul>
+<li><b>Le code de ta réunion</b>, pour trouver le bon onglet Meet.</li>
+<li><b>Les boutons et les réglages de Meet</b> : ta caméra, ton micro, les micros des participants, l'entrée dans la réunion et le chat. Elle regarde s'ils sont allumés ou coupés, et clique dessus à ta place quand le mode automatique est en marche.</li>
+<li><b>Les messages que tu as préparés</b> dans l'assistant, pour les envoyer en ton nom dans le chat de ta réunion.</li>
+</ul>
+
+<h2>Ce qu'elle ne fait jamais</h2>
+<ul>
+<li>Elle n'enregistre ni le son, ni l'image, ni la réunion.</li>
+<li>Elle ne relève pas les noms des participants et ne lit pas leurs messages.</li>
+<li>Elle ne touche pas aux caméras des participants.</li>
+</ul>
+
+<h2>Où vont ces informations</h2>
+<p>L'extension n'envoie rien sur internet elle-même. Elle transmet l'état de Meet à la page de l'assistant, ouverte dans ton navigateur.</p>
+<p>Si l'option « Relier aussi par internet » est cochée dans le lecteur, la page envoie cet état à ton téléphone, avec la position de la vidéo. C'est le cas au départ. Cet état dit par exemple « caméra coupée » ou « micros des participants coupés ». Il ne contient ni nom, ni message, ni lien de réunion.</p>
+<p>Il passe par deux relais publics, HiveMQ (broker.hivemq.com) et EMQX (broker.emqx.io), sous un code de séance de 6 caractères tiré au hasard. Une personne qui connaîtrait ce code pourrait lire cet état. Pour ne rien envoyer, décoche l'option.</p>
+<p>Les messages envoyés dans le chat sont visibles par les participants et traités par Google Meet, comme si tu les avais écrits toi-même.</p>
+
+<h2>Conservation et partage</h2>
+<p>L'extension ne garde aucune donnée. Le lien de ta réunion et tes messages sont gardés par la page de l'assistant, dans ton navigateur. Pour les effacer, supprime les données du site dans Chrome.</p>
+<p>Aucune donnée n'est vendue, ni utilisée pour de la publicité ou pour évaluer un crédit. L'utilisation des informations respecte les <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">règles du Chrome Web Store sur les données des utilisateurs</a>, y compris l'usage limité.</p>
+
+<h2>Arrêter ou supprimer</h2>
+<p>Décoche « Mode automatique » dans l'assistant pour que l'extension n'agisse plus. Pour la supprimer, ouvre <b>chrome://extensions</b> et clique sur « Supprimer ».</p>
+
+<h2>Nous contacter</h2>
+<p>Pose ta question dans l'onglet « Assistance » de la fiche de l'extension, sur le Chrome Web Store, ou sur <a href="https://github.com/MoM-France/boum-buddy/issues">la page publique du projet</a>. N'y mets pas d'information personnelle ni de lien de réunion. Si cette page change, la date en haut change aussi.</p>
+<p>L'extension est créée par des bénévoles. Elle n'est ni éditée ni approuvée par Google. Google Meet est une marque de Google LLC.</p>
+
+<section lang="en">
+<h2>Summary in English</h2>
+<p>This extension links the Boum Buddy session page to the host's own Google Meet tab. It reads the meeting code and the on/off state of Meet controls, clicks those controls for the host, and posts the host's prepared chat messages. It does not record audio or video, collect participants' names, or read their messages. It stores nothing and makes no network requests of its own.</p>
+<p>The Boum Buddy page may send the on/off states and the video position to the host's phone through two public relays (HiveMQ and EMQX). The host can turn this off. No data is sold or used for advertising. Use of information complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+</section>
+</main>
+</body>
+</html>
