@@ -386,6 +386,7 @@ details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;p
       <details><summary>Heure et messages envoyés en ton nom</summary>
         <label for="heure-l">Heure annoncée</label><input id="heure-l" type="time">
         <label for="txt-bienvenue">Message de bienvenue</label><textarea id="txt-bienvenue" rows="3" maxlength="480"></textarea>
+        <label for="txt-appli">Liens de l'appli, envoyés quand le code QR s'affiche</label><textarea id="txt-appli" rows="4" maxlength="480"></textarea>
         <label for="txt-fin">Message de fin</label><textarea id="txt-fin" rows="4" maxlength="480"></textarea>
       </details>
       <div class="row"><button id="verif-meet" disabled>Vérifier Meet</button></div>
@@ -2997,7 +2998,7 @@ const E=[
 {rep:'Pause 40:08',titre:'Partage d\'expérience',faire:'Cadenas : activer « Activer leur micro ». Dire le texte F, écouter. Puis recouper les micros et Espace.',t:'F'},
 {rep:'40:08 → 40:54',titre:'Vidéo : l\'application',faire:'Rien à faire.'},
 {rep:'Pause 40:54',titre:'Appli, remerciements, namaskar',faire:'Dire le texte G, faire le namaskar, puis Espace. Coller le message de fin.',t:'G'},
-{rep:'40:54 → 46:47',titre:'QR code et musique de clôture',faire:'Laisser finir. Noter le nombre de participants pour le Bureau.'}
+{rep:'40:54 → 46:47',titre:'QR code et musique de clôture',faire:'Coller les liens de l\'appli dans le chat. Laisser finir. Noter le nombre de participants pour le Bureau.'}
 ];
 const val=(id,d)=>{const v=($(id).value||'').trim();return v||d};
 const texte=k=>typeof T[k]==='function'?T[k]():T[k];
@@ -3006,7 +3007,8 @@ let idx=Date.now()-store.get('idxQuand',0)<6*3600e3?store.get('idx',0):0,nb=stor
 ['heure','prenom','metier','orga','annee'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>{store.set(id,$(id).value);rendre();});});
 const MSGS=[
 {t:'Accueil (15 min avant)',m:()=>`Bienvenue 🙏 La séance commence à ${$('heure').value.replace(':','h')}. Gardez votre micro coupé et mettez votre téléphone en mode silencieux.`},
-{t:'Fin (après le namaskar)',m:()=>`Merci d'avoir partagé ce moment 🙏 L'appli Miracle of Mind est gratuite : https://link.miracleofmind.org/Aoy32/pnp0/r_9542134daf. Pour vos questions sur la pratique : miracleofmind@sadhguru.org`}
+{t:'Fin (après le namaskar)',m:()=>`Merci d'avoir partagé ce moment 🙏 L'appli Miracle of Mind est gratuite : https://link.miracleofmind.org/Aoy32/pnp0/r_9542134daf. Pour vos questions sur la pratique : miracleofmind@sadhguru.org`},
+{t:'Liens de l\'appli (code QR à l\'écran)',m:()=>`Pour télécharger l'appli Miracle of Mind, gratuite :\niPhone : https://apps.apple.com/fr/app/id6737795677\nAndroid : https://play.google.com/store/apps/details?id=org.sadhguru.miracleofmind`}
 ];
 function rendre(){
   idx=Math.min(Math.max(idx,0),E.length-1);store.set('idx',idx);store.set('idxQuand',Date.now());
@@ -3227,10 +3229,12 @@ let autoFait=false,extVersion=null,meetSt=null,garder=-1,enAttente={},seance=nul
 const codeMeet=()=>{const m=$('lien-meet').value.trim().toLowerCase().match(/(?:^|meet\.google\.com\/)([a-z]{3}-[a-z]{4}-[a-z]{3})(?:$|[/?#])/);return m?m[1]:null;};
 const autoMeet=()=>$('auto-meet').checked;
 const pauseIci=()=>video.paused?STOPS.findIndex(s=>Math.abs((video.currentTime||0)-s)<=1):-1;
+/* le code QR apparaît à 40:57 dans la vidéo officielle */
+const QR_ECRAN=2458;
 const enCours=()=>scene.classList.contains('on');
 /* messages : modifiables par le bénévole, gardés sur son ordinateur */
-const TXT={bienvenue:()=>MSGS[0].m(),fin:()=>MSGS[1].m()};
-['bienvenue','fin'].forEach(k=>{const c=$('txt-'+k);c.value=store.get('txt-'+k,'')||TXT[k]();c.addEventListener('input',()=>store.set('txt-'+k,c.value===TXT[k]()?'':c.value));});
+const TXT={bienvenue:()=>MSGS[0].m(),fin:()=>MSGS[1].m(),appli:()=>MSGS[2].m()};
+['bienvenue','fin','appli'].forEach(k=>{const c=$('txt-'+k);c.value=store.get('txt-'+k,'')||TXT[k]();c.addEventListener('input',()=>store.set('txt-'+k,c.value===TXT[k]()?'':c.value));});
 $('heure-l').value=$('heure').value;
 $('heure-l').addEventListener('input',()=>{$('heure').value=$('heure-l').value;store.set('heure',$('heure').value);if(!store.get('txt-bienvenue',''))$('txt-bienvenue').value=TXT.bienvenue();horloge();});
 $('lien-meet').value=store.get('lienMeet','');
@@ -3246,6 +3250,7 @@ function voulu(){
     if(ici===0)enAttente.b2='bienvenue';
     /* message de fin : au bouton, sinon tout seul quand la vidéo repart après le namaskar */
     if(joue&&prochain>=7)enAttente.fin='fin';
+    if(joue&&prochain>=7&&video.currentTime>=QR_ECRAN)enAttente.appli='appli';
   }
   let moiV=null;
   if(joue)moiV=prochain>=2&&prochain<=6?'off':prochain<2?'on':null;
@@ -3264,7 +3269,7 @@ addEventListener('message',e=>{
 const demanderExt=()=>window.postMessage({src:'bbx-page',type:'bonjour'},location.origin);
 $('verif-meet').addEventListener('click',()=>{avertiVerif='Vérification en cours…';dessinerMeet();versExt('verifier');});
 const SALLE={lien:'Le lien Meet n\'est pas valable.',fermee:'Réunion pas encore ouverte : clique sur « Ouvrir mon Meet ».',double:'La réunion est ouverte dans deux onglets : fermes-en un.',recharger:'Recharge l\'onglet Meet pour que l\'extension s\'y connecte.',attente:'Meet est ouvert : clique sur « Participer » dans Meet.',dedans:'Tu es dans la réunion.',perdue:'Extension mise à jour : recharge cette page.'};
-const SOUCI={cam:'ta caméra (Ctrl+E dans Meet)',mic:'ton micro (Ctrl+D dans Meet)',part:'les micros des participants (Commandes de l\'organisateur)','msg-b1':'le message de bienvenue','msg-b2':'le message de bienvenue','msg-fin':'le message de fin'};
+const SOUCI={cam:'ta caméra (Ctrl+E dans Meet)',mic:'ton micro (Ctrl+D dans Meet)',part:'les micros des participants (Commandes de l\'organisateur)','msg-b1':'le message de bienvenue','msg-b2':'le message de bienvenue','msg-fin':'le message de fin','msg-appli':'les liens de l\'appli'};
 const aLaMain=s=>s&&s.soucis?[...new Set(Object.keys(s.soucis).map(k=>SOUCI[k]).filter(Boolean))]:[];
 function dessinerMeet(){
   const c=codeMeet(),s=meetSt;
@@ -3443,6 +3448,7 @@ const ACTIONS={
   'l-s-sans':()=>store.set('soloSansExt',aujourdhui()),
   'l-s-date':()=>{const j=$('l-jour').value,h=$('l-heure-s').value;if(!j||!h||j<aujourdhui())return false;$('jour').value=j;store.set('jour',j);reglerHeure(h);store.set('soloDate',j+h);soloModif='';},
   'l-s-copier':async()=>{let t='Copié. Colle-le dans WhatsApp.';try{await navigator.clipboard.writeText(texteInvit());}catch(e){t='Copie refusée : sélectionne le texte.';}if($('l-copie'))$('l-copie').textContent=t;},
+  'l-s-appli':async()=>{let t='Copié. Colle-le dans le chat de la réunion.';try{await navigator.clipboard.writeText($('txt-appli').value);}catch(e){t='Copie refusée. Les participants peuvent scanner le code à l\'écran.';}if($('l-copie'))$('l-copie').textContent=t;},
   'l-s-invite':()=>store.set('soloInvite',$('jour').value),
   'l-s-changer':()=>{soloModif='date';},
   'l-s-essai':()=>{store.set('soloEssai',true);allerJ(1);},
@@ -3478,7 +3484,7 @@ function ecranLire(){
   if(l.pa&&p===0&&(l.t|0)<2)return ecranDepart(btn,muet);
   if(essai()&&p>=1&&!l.pa)return{c:'',a:'Essai réussi.',h:`<h1>Essai réussi, bravo !</h1><p class="grand">Le jour de la séance, ce sera pareil.</p>${btn('l-fin-essai','Terminer l\'essai')}`};
   if(l.pa)return{c:'bientot',a:'La vidéo est arrêtée.',h:`<h1>La vidéo est arrêtée</h1>${muet}${btn('l-fini','Relancer la vidéo')}`};
-  if(p>=STOPS.length)return{c:'',a:'La séance est terminée. Merci !',h:`<h1>C'est terminé, merci !</h1><p class="grand">Tu n'as plus rien à lire. Laisse la musique aller jusqu'au bout.</p><p class="grand">Ensuite, dans la réunion, clique sur <b>Arrêter la présentation</b>, puis sur le téléphone rouge.</p><a class="action second" href="https://docs.google.com/forms/d/e/1FAIpQLSe9MUDAALwZAkYu1IFu5cuWLr26zYDxY2UqnkAjcudx4_lMsQ/viewform" target="_blank" rel="noopener">Remplir le compte rendu</a>${btn('l-prochaine','Préparer ma prochaine séance','second')}`};
+  if(p>=STOPS.length)return{c:'',a:'La séance est terminée. Merci !',h:`<h1>C'est terminé, merci !</h1><p class="grand">Tu n'as plus rien à lire. Laisse la musique aller jusqu'au bout.</p>${!autoM||l.m.f.includes('msg-appli')?`<p class="grand">Envoie les liens de l'appli : copie-les, puis colle-les dans le chat de la réunion.</p>${btn('l-s-appli','Copier les liens','second')}<p class="grand" id="l-copie" role="status"></p>`:''}<p class="grand">Ensuite, dans la réunion, clique sur <b>Arrêter la présentation</b>, puis sur le téléphone rouge.</p><a class="action second" href="https://docs.google.com/forms/d/e/1FAIpQLSe9MUDAALwZAkYu1IFu5cuWLr26zYDxY2UqnkAjcudx4_lMsQ/viewform" target="_blank" rel="noopener">Remplir le compte rendu</a>${btn('l-prochaine','Préparer ma prochaine séance','second')}`};
   const reste=Math.max(0,STOPS[p]-((l.t||0)+(Date.now()-lectAt)/1000)),e=E[2*p+1];
   if(reste<=30)return{c:'bientot',a:'Prépare-toi, tu parles bientôt.',k:'b'+p,h:`<h1>Prépare-toi</h1><p class="grand">Tu parles dans quelques secondes. Le texte va s'afficher ici.</p><p class="grand">Ensuite : <b>${esc(e.titre)}</b></p>`};
   return{c:'',a:'La vidéo passe. Tu n\'as rien à faire.',k:'v'+p,h:`<h1>La vidéo passe</h1><p class="grand">Tu n'as rien à faire. Tu parles dans ${dansMin(reste)}.</p>${alerteExt}${autoM?(p>=2&&l.m.mic==='off'&&l.m.cam==='off'?'<p class="micro">Ta caméra et ton micro sont coupés tout seuls</p>':''):`<p class="micro">Coupe ton micro${p>=2?' et ta caméra':''}</p>`}`};
