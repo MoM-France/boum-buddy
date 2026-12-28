@@ -161,6 +161,13 @@ input[type=checkbox]{flex:none;width:26px;height:26px;min-height:0;padding:0;mar
 .alerte{margin-top:16px}
 .alerte .gros{font:700 min(4.6rem,11.5vw)/1.1 var(--titre)}
 .alerte .det{margin-top:8px}
+/* compte à rebours avant l'arrêt de la vidéo : bleu, orange à 30 s, rouge à 15 s */
+.t-bleu,.t-orange,.t-rouge{padding:18px 22px}
+.t-bleu{background:#2559a8;color:#fff}
+.t-orange{background:#f2a33a;color:#1c1a18}
+.t-rouge{background:var(--red);color:#fff}
+@media (forced-colors:active){.t-bleu,.t-orange,.t-rouge{border:2px solid CanvasText}}
+#lire .ecran .compte{font-size:2.6rem;line-height:1.3;margin-top:24px}
 .meet-s{margin-top:16px}.meet-s button{margin-top:10px}.meet-s.attention{font-weight:700}
 .etape{margin-top:28px}
 .etape .rep,.etape .faire{color:var(--mute)}
@@ -3365,6 +3372,8 @@ let bip=store.get('bip',false),ac=null,dejaAlerte={},derniereAlerte='',derniereA
 $('bip').checked=bip;
 $('bip').addEventListener('change',()=>{bip=$('bip').checked;store.set('bip',bip);if(bip){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();sonner();}catch(e){}}});
 function sonner(){if(!bip||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;g.gain.setValueAtTime(0.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.15,ac.currentTime+0.02);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+0.35);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+0.4);}catch(e){}}
+/* un seul réglage pour les couleurs du compte à rebours */
+const couleurCompte=s=>s<=15?'t-rouge':s<=30?'t-orange':'t-bleu';
 const vibrer=m=>{try{navigator.vibrate&&navigator.vibrate(m)}catch(e){}};
 const unique=(k,f)=>{if(!dejaAlerte[k]){dejaAlerte[k]=1;f();}};
 function alerte(){
@@ -3373,7 +3382,7 @@ function alerte(){
   if(!location.hash.startsWith('#souffleur')||!lect||!lect.pr){a.hidden=true;placerFil($('fil-s'),null);return;}
   const p=lect.p|0,est=lect.pa?(lect.t||0):(lect.t||0)+(Date.now()-lectAt)/1000;
   placerFil($('fil-s'),est);
-  let cls='calme',gros='',det='';
+  let cls='calme',gros='',det='',teinte='';
   const enPauseIci=lect.pa&&p>0&&Math.abs((lect.t|0)-STOPS[p-1])<=1;
   if(enPauseIci){
     const e=E[2*(p-1)+1];cls='atoi';gros=e.t?`À toi : texte ${e.t}`:'À toi';det='Ensuite, relance avec le bouton bleu « Reprendre la vidéo ».';
@@ -3381,19 +3390,20 @@ function alerte(){
   }else if(!lect.pa&&p<STOPS.length){
     const reste=Math.max(0,Math.ceil(STOPS[p]-est)),e=E[2*p+1];
     const quoi=e.t?`texte ${e.t} · ${e.titre}`:e.titre;
-    if(reste<=10){cls='urgent';gros=`Pause dans ${reste} s`;det=`Prépare-toi : ${quoi}`;unique('u'+p,()=>{vibrer([200,100,200]);sonner();});}
-    else if(reste<=30){cls='prepa';gros=`Pause dans ${reste} s`;det=`Ensuite : ${quoi}`;unique('pr'+p,()=>vibrer(150));}
-    else{gros='La vidéo passe';det=`Prochaine pause dans ${fmt(reste)}. Ensuite : ${quoi}`;}
+    if(reste<=15){cls='urgent';gros=`Pause dans ${reste}\u00a0s`;det=`Prépare-toi : ${quoi}`;unique('u'+p,()=>{vibrer([200,100,200]);sonner();});}
+    else if(reste<=30){cls='prepa';gros=`Pause dans ${reste}\u00a0s`;det=`Ensuite : ${quoi}`;unique('pr'+p,()=>vibrer(150));}
+    else{cls='compte';gros='La vidéo passe';det=`Prochaine pause dans ${fmt(reste)}. Ensuite : ${quoi}`;}
+    teinte=couleurCompte(reste);
   }else if(lect.pa){cls='calme';gros='Vidéo en pause';det=p===0&&est<2?'Lance-la avec le bouton bleu « Lancer la vidéo ».':'Relance avec le bouton bleu « Reprendre la vidéo ».';}
   else{cls='calme';gros='Dernière partie : QR code et musique';det='Laisse finir, puis note le nombre de participants.';}
   if(!enPauseIci)dejaAlerte['atoi'+p]=0;
   if(lect.pa||p>=STOPS.length||STOPS[p]-est>30){dejaAlerte['pr'+p]=0;}
-  if(lect.pa||p>=STOPS.length||STOPS[p]-est>10){dejaAlerte['u'+p]=0;}
+  if(lect.pa||p>=STOPS.length||STOPS[p]-est>15){dejaAlerte['u'+p]=0;}
   a.hidden=false;
   const h=`<div class="gros">${esc(gros)}</div><div class="det">${esc(det)}</div>`;
-  if(h!==derniereAlerte){derniereAlerte=h;a.className='alerte '+cls;a.innerHTML=h;}
+  if(h!==derniereAlerte){derniereAlerte=h;a.className=`alerte ${cls} ${teinte}`;a.innerHTML=h;}
   /* lecteur d'écran : une annonce par changement d'état, pas une par seconde */
-  if(cls+p!==derniereAnnonce){derniereAnnonce=cls+p;$('annonce').textContent=cls==='calme'?'':`${gros}. ${det}`;}
+  if(cls+p!==derniereAnnonce){derniereAnnonce=cls+p;$('annonce').textContent=cls==='calme'||cls==='compte'?'':`${gros}. ${det}`;}
 }
 setInterval(alerte,250);
 
@@ -3563,8 +3573,9 @@ function ecranLire(){
   if(l.pa)return{q,a:'La vidéo est arrêtée.',h:`<h1>La vidéo est arrêtée</h1><p class="grand">Elle reprendra au même endroit.</p>${muet}`,b:btn('l-fini','Relancer la vidéo','bleu')};
   if(p>=STOPS.length)return{q,a:'La séance est terminée. Merci !',h:`<h1>C'est terminé, merci !</h1><ol class="consignes">${!autoM||(l.m.f||[]).includes('msg-appli')?`<li><p>Envoie les liens de l'appli : copie-les, puis colle-les dans le chat de la réunion.</p>${btn('l-s-appli','Copier les liens','second')}<p id="l-copie" role="status"></p></li>`:''}<li><p>Laisse la musique aller jusqu'au bout.</p></li><li><p>Dans la réunion, clique sur <b>Arrêter la présentation</b>, puis sur le téléphone rouge.</p></li><li><p>Raconte ta séance avec le bouton rouge. Cela prend une minute.</p></li></ol><div class="plus">${btn('l-prochaine','Préparer ma prochaine séance','lien')}</div>`,b:`<a class="bouton main" data-bilan href="${BILAN}" target="_blank" rel="noopener">Remplir le compte rendu</a>`};
   const reste=Math.max(0,STOPS[p]-((l.t||0)+(Date.now()-lectAt)/1000)),e=E[2*p+1];
-  if(reste<=30)return{q,c:'attend',a:'Prépare-toi, tu parles bientôt.',k:'b'+p,h:`<h1>Prépare-toi</h1><p class="grand">Tu parles dans quelques secondes. Le texte va s'afficher ici.</p><p class="grand">Ensuite : <b>${esc(e.titre)}</b></p>`,b:''};
-  return{q,c:'attend',a:'La vidéo passe. Tu n\'as rien à faire.',k:'v'+p,h:`<h1>La vidéo passe</h1><p class="grand">Tu n'as rien à faire.<br>Tu parles dans <b>${dansMin(reste)}</b>.</p>${alerteExt}${autoM?(p>=2&&l.m.mic==='off'&&l.m.cam==='off'?'<p class="micro">Ta caméra et ton micro sont coupés tout seuls.</p>':''):(p>=2&&p<=5?'<p class="micro">Vérifie une seule chose : dans la réunion, <b>ton micro et ta caméra sont coupés</b>.</p>':'')}${ADMETTRE}`,b:''};
+  const sec=Math.max(1,Math.ceil(reste));
+  if(sec<=30)return{q,c:'attend',a:'Prépare-toi, tu parles bientôt.',k:'b'+p,h:`<h1>Prépare-toi</h1><p class="compte ${couleurCompte(sec)}">Tu parles dans <b>${sec} seconde${sec>1?'s':''}</b>.</p><p class="grand">Le texte va s'afficher ici.</p><p class="grand">Ensuite : <b>${esc(e.titre)}</b></p>`,b:''};
+  return{q,c:'attend',a:'La vidéo passe. Tu n\'as rien à faire.',k:'v'+p,h:`<h1>La vidéo passe</h1><p class="grand">Tu n'as rien à faire.</p><p class="compte ${couleurCompte(sec)}">Tu parles dans <b>${dansMin(reste)}</b>.</p>${alerteExt}${autoM?(p>=2&&l.m.mic==='off'&&l.m.cam==='off'?'<p class="micro">Ta caméra et ton micro sont coupés tout seuls.</p>':''):(p>=2&&p<=5?'<p class="micro">Vérifie une seule chose : dans la réunion, <b>ton micro et ta caméra sont coupés</b>.</p>':'')}${ADMETTRE}`,b:''};
 }
 /* l'aide répond à l'étape en cours ; pendant la séance, la personne qui va mal passe en premier */
 const MALAISE='<h2>Quelqu\'un ne se sent pas bien</h2><p>Arrête la vidéo. La personne peut s\'arrêter. Pour une aide urgente en France, appelez le <b>15</b> ou le <b>112</b>.</p>';
