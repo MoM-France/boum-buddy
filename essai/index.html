@@ -39,6 +39,7 @@ details{margin-top:24px}
 .row{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:16px 0}
 .row>div{flex:1 1 200px}
 .msg{border-left:3px solid var(--ocre);padding:4px 0 4px 18px;margin:10px 0;white-space:pre-line;overflow-wrap:anywhere;word-break:break-word}
+.photo{display:block;width:100%;max-width:420px;height:auto;margin:16px 0}
 .ok{color:var(--nuit-texte);font-size:17px;margin-left:8px}
 #rep,.rep,.texte{overflow-wrap:anywhere}
 
@@ -224,7 +225,9 @@ details{margin-top:24px}
 <div><label for="lien-invit">Lien de ta réunion Google Meet</label><input id="lien-invit" type="url" autocomplete="off" placeholder="https://meet.google.com/abc-defg-hij"></div>
 </div></div>
 <div><h3>Ton message, prêt à coller dans WhatsApp</h3>
+<img class="photo" src="invitation/photo.jpg" alt="Photo de l'invitation : Miracle of Mind, méditez pendant 7 minutes" width="1600" height="900" onerror="this.hidden=true">
 <p class="msg" id="invit"></p>
+<p>Dans WhatsApp, la photo s'ajoute toute seule. Colle le message et attends de la voir avant d'envoyer. Si elle ne vient pas, <a href="invitation/photo.jpg" download="Miracle-of-Mind.jpg">enregistre-la</a> et joins-la au message.</p>
 <button id="copier-invit" type="button">Copier l'invitation</button> <span class="ok" id="ok-invit" role="status"></span></div>
 </div>
 <p><button id="raz" type="button">Tout remettre à zéro pour une nouvelle séance</button></p>
@@ -3335,7 +3338,7 @@ function ecranSolo(btn){
     if(k==='extension')return{c:'',a:'',h:performance.now()<2500?'<h1>Un instant…</h1>':`${n}<h1>Ton assistant pour la réunion</h1><p class="grand">L'extension <b>Boum Buddy</b> n'est pas installée dans ce Chrome. C'est elle qui coupe et rallume ta caméra et ton micro, et qui gère les micros des participants.</p><p class="grand">Demande à ton coordinateur de l'installer avec toi. Ensuite, appuie sur le bouton rouge.</p>${btn('l-s-ext','C\'est installé')}${petit('l-s-sans','Continuer sans')}`};
     if(k==='video')return importer!==null?{c:'',a:'',h:`${n}<h1>Je garde la vidéo</h1><p class="grand">Ne ferme pas cette page. Cela prend une minute environ.</p><progress id="l-avance" max="1" value="0" aria-label="Copie de la vidéo"></progress>`}:{c:'',a:importErreur,h:`${n}<h1>La vidéo</h1><p class="grand">À faire une seule fois. Ensuite, elle s'ouvrira toute seule.</p><p class="grand"><b>1. Télécharge la vidéo.</b> Dans la page qui s'ouvre, clique sur la flèche en haut à droite. Si Google affiche un avertissement, choisis <b>Télécharger quand même</b>. Attends la fin : elle est lourde.</p><a class="action second" href="${esc(LIENS.video)}" target="_blank" rel="noopener">Télécharger la vidéo</a><p class="grand"><b>2. Donne-moi la vidéo.</b> Elle est dans le dossier <b>Téléchargements</b>.</p><label for="l-video">Choisir la vidéo</label><input id="l-video" type="file" accept="video/*">${importErreur?`<p class="grand"><b>${esc(importErreur)}</b></p>`:''}`};
     if(k==='date')return{c:'',a:'',h:`${n}<h1>Quand est ta séance ?</h1><label for="l-jour">Le jour</label><input id="l-jour" type="date" min="${aujourdhui()}" value="${esc($('jour').value)}"><label for="l-heure-s">L'heure d'accueil des participants</label><input id="l-heure-s" type="time" value="${esc($('heure').value)}">${btn('l-s-date','C\'est bon, je continue')}`};
-    return{c:'',a:'',h:`${n}<h1>Invite tes participants</h1><p class="grand">Voici ton message. Copie-le, puis colle-le dans WhatsApp ou dans un e-mail.</p><p class="msg grand" style="white-space:pre-line">${esc(texteInvit())}</p>${btn('l-s-copier','Copier le message')}<p class="grand" id="l-copie" role="status"></p>${petit('l-s-invite','C\'est fait, je continue')}`};
+    return{c:'',a:'',h:`${n}<h1>Invite tes participants</h1><p class="grand">Voici ton message. Copie-le, puis colle-le dans WhatsApp.</p><img class="photo" src="invitation/photo.jpg" alt="Photo de l\'invitation" width="1600" height="900" onerror="this.hidden=true"><p class="msg grand" style="white-space:pre-line">${esc(texteInvit())}</p>${btn('l-s-copier','Copier le message')}<p class="grand" id="l-copie" role="status"></p>${petit('l-s-invite','C\'est fait, je continue')}`};
   }
   const d=debutSeance(),t=Date.now(),e=essai(),titre=(i)=>`<p class="etape-n">${e?'Essai':'Séance'} : étape ${i} sur 4</p>`;
   if(soloJ===0){
@@ -3395,7 +3398,7 @@ const ACTIONS={
   'l-s-ext':()=>{location.reload();return false;},
   'l-s-sans':()=>store.set('soloSansExt',aujourdhui()),
   'l-s-date':()=>{const j=$('l-jour').value,h=$('l-heure-s').value;if(!j||!h||j<aujourdhui())return false;$('jour').value=j;store.set('jour',j);reglerHeure(h);store.set('soloDate',j+h);soloModif='';},
-  'l-s-copier':async()=>{let t='Copié. Colle-le dans WhatsApp.';try{await navigator.clipboard.writeText(texteInvit());}catch(e){t='Copie refusée : sélectionne le texte.';}if($('l-copie'))$('l-copie').textContent=t;},
+  'l-s-copier':async()=>{let t='Copié. Colle-le dans WhatsApp et attends de voir la photo avant d\'envoyer.';try{await navigator.clipboard.writeText(texteInvit());}catch(e){t='Copie refusée : sélectionne le texte.';}if($('l-copie'))$('l-copie').textContent=t;},
   'l-s-appli':async()=>{let t='Copié. Colle-le dans le chat de la réunion.';try{await navigator.clipboard.writeText($('txt-appli').value);}catch(e){t='Copie refusée. Les participants peuvent scanner le code à l\'écran.';}if($('l-copie'))$('l-copie').textContent=t;},
   'l-s-invite':()=>store.set('soloInvite',$('jour').value),
   'l-s-changer':()=>{soloModif='date';},
@@ -3505,10 +3508,12 @@ $('raz').addEventListener('click',()=>{
 
 /* invitation : l'heure et le lien Meet sont les mêmes que dans le lecteur */
 const aujourdhui=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+/* le lien passe par notre page d'invitation : WhatsApp y trouve la photo et l'ajoute au message. Hors du site en ligne, lien Meet direct */
+const lienInvit=c=>location.hostname==='mom-france.github.io'?new URL('invitation/',location.href.split('#')[0]).href+'#'+c:'https://meet.google.com/'+c;
 function texteInvit(){
   const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec($('jour').value),c=codeMeet();
   const jour=m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(' 1 ',' 1er '):'[jour]';
-  return `Bonjour 🙏\nJe t'invite à une séance de méditation Miracle of Mind en ligne, le ${jour} à ${$('heure').value.replace(':','h')}. Elle est gratuite et dure environ 45 minutes.\n\nPour nous rejoindre : ${c?'https://meet.google.com/'+c:'[lien de ta réunion]'}`;
+  return `Bonjour 🙏\nJe t'invite à une séance de méditation Miracle of Mind en ligne, le ${jour} à ${$('heure').value.replace(':','h')}. Elle est gratuite et dure environ 45 minutes.\n\nPour nous rejoindre : ${c?lienInvit(c):'[lien de ta réunion]'}`;
 }
 const majInvit=()=>{$('invit').textContent=texteInvit();$('copier-invit').disabled=!$('jour').value||!codeMeet();};
 const jourGarde=store.get('jour','');$('jour').value=jourGarde>=aujourdhui()?jourGarde:'';

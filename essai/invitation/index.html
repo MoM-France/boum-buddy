@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance de méditation Miracle of Mind</title>
+<meta name="robots" content="noindex">
+<!-- WhatsApp lit ces lignes pour afficher la photo au-dessus de l'invitation -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Séance de méditation Miracle of Mind">
+<meta property="og:description" content="En ligne et gratuite, environ 45 minutes.">
+<meta property="og:image" content="https://mom-france.github.io/boum-buddy/essai/invitation/photo.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Miracle of Mind, Sadhguru. Méditez pendant 7 minutes.">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Andada+Pro:wght@700&family=Ruluko&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--filet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 34' fill='none' stroke='%23efbf62' stroke-linecap='round'%3E%3Cpath stroke-width='2.6' d='M14 21C42 8 70 5 96 13s44 14 74 5 40-7 62 0 34 3 52-4 46 4 74 5'/%3E%3Cpath stroke-width='2' d='M95 30c4-14 13-23 28-19s34 17 60 15 32-15 52-11 20 12 40 7'/%3E%3Cpath stroke-width='2.4' d='M4 27h.1M9 24h.1M367 18h.1M375 17h.1'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f8f6f2;color:#26221f;font:19px/1.6 Ruluko,'Trebuchet MS',Verdana,sans-serif;letter-spacing:.02em;text-align:center}
+main{max-width:750px;margin:auto;padding:28px 22px 60px}
+img{display:block;width:100%;height:auto}
+h1{font:700 32px/1.25 'Andada Pro',Georgia,serif;letter-spacing:0;margin:36px 0 26px;text-wrap:balance}
+h1::after{content:"";display:block;height:27px;max-width:300px;margin:26px auto 0;background:var(--filet) center/contain no-repeat}
+a.btn{display:inline-block;margin:14px 0;padding:15px 38px;border-radius:3px;background:#a92a1f;color:#fff;text-decoration:none}
+a.btn:hover{background:#86190f}
+a.btn:focus-visible{outline:3px solid #1d3352;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<img src="photo.jpg" width="1600" height="900" alt="Miracle of Mind, Sadhguru. Méditez pendant 7 minutes.">
+<h1>Séance de méditation Miracle of Mind</h1>
+<div id="ok" hidden>
+<p>À l'heure de la séance, appuie sur ce bouton pour nous rejoindre.</p>
+<p><a class="btn" id="aller" rel="noreferrer">Rejoindre la séance</a></p>
+<p>La réunion s'ouvre dans Google Meet.</p>
+</div>
+<p id="non">Ce lien est incomplet. Demande à la personne qui t'invite de te renvoyer son message.</p>
+</main>
+<script>
+/* le code de la réunion est après le # : il n'est écrit nulle part dans le site, ni envoyé à son serveur */
+const lire=()=>{const c=/^#([a-z]{3}-[a-z]{4}-[a-z]{3})$/.exec(location.hash.toLowerCase());document.getElementById('ok').hidden=!c;document.getElementById('non').hidden=!!c;if(c)document.getElementById('aller').href='https://meet.google.com/'+c[1];};
+lire();addEventListener('hashchange',lire);
+</script>
+</body>
+</html>
