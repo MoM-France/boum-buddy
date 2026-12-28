@@ -3007,7 +3007,7 @@ let idx=Date.now()-store.get('idxQuand',0)<6*3600e3?store.get('idx',0):0,nb=stor
 ['heure','prenom','metier','orga','annee'].forEach(id=>{const v=store.get(id,null);if(v!==null)$(id).value=v;$(id).addEventListener('input',()=>{store.set(id,$(id).value);rendre();});});
 const MSGS=[
 {t:'Accueil (15 min avant)',m:()=>`Bienvenue 🙏 La séance commence à ${$('heure').value.replace(':','h')}. Gardez votre micro coupé et mettez votre téléphone en mode silencieux.`},
-{t:'Fin (après le namaskar)',m:()=>`Merci d'avoir partagé ce moment 🙏 L'appli Miracle of Mind est gratuite : https://link.miracleofmind.org/Aoy32/pnp0/r_9542134daf. Pour vos questions sur la pratique : miracleofmind@sadhguru.org`},
+{t:'Fin (après le namaskar)',m:()=>`Merci d'avoir partagé ce moment 🙏 Pour vos questions sur la pratique : miracleofmind@sadhguru.org`},
 {t:'Liens de l\'appli (code QR à l\'écran)',m:()=>`Pour télécharger l'appli Miracle of Mind, gratuite :\niPhone : https://apps.apple.com/fr/app/id6737795677\nAndroid : https://play.google.com/store/apps/details?id=org.sadhguru.miracleofmind`}
 ];
 function rendre(){
