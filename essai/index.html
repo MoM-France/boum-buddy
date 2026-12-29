@@ -3295,6 +3295,15 @@ $('lien-meet').addEventListener('input',()=>{store.set('lienMeet',$('lien-meet')
 $('ouvrir-meet').addEventListener('click',()=>{const c=codeMeet();if(!c)return dessinerMeet();const u=$('lien-meet').value.match(/[?&]authuser=(\d+)/);window.open('https://meet.google.com/'+c+(u?'?authuser='+u[1]:''),'bbx-meet','popup,width=1100,height=750');if(extVersion&&!autoMeet()){$('auto-meet').checked=true;demarrerAuto();}});
 const demarrerAuto=()=>{seance=autoMeet()?moi+Date.now():null;enAttente={};garder=-1;suivreMeet();};
 $('auto-meet').addEventListener('change',demarrerAuto);
+/* Meet ignore parfois le clic qui rallume la caméra ou le micro, et l'extension n'essaie qu'une fois par ordre.
+   « on1 », « on2 »... valent « on » pour elle : elle réessaie, et ne rallume que ce qu'elle a coupé elle-même. */
+let essaiOn=0,quandOn=0;
+function rallumer(){
+  const s=meetSt||{},f=s.soucis||{},t=Date.now();
+  if(!quandOn)quandOn=t;
+  else if(essaiOn<5&&t-quandOn>=6000&&s.salle==='dedans'&&(f.cam&&s.cam==='off'||f.mic&&s.mic==='off')){essaiOn++;quandOn=t;}
+  return essaiOn?'on'+essaiOn:'on';
+}
 function voulu(){
   const joue=!video.paused&&enCours(),ici=enCours()?pauseIci():-1;
   if(joue&&garder>=0&&prochain!==garder)garder=-1;
@@ -3309,6 +3318,7 @@ function voulu(){
   /* coupés seulement quand Sadhguru parle et pendant la méditation : vidéos 2 à 5 */
   if(joue)moiV=prochain>=2&&prochain<=5?'off':'on';
   else if(ici>=0&&garder!==ici)moiV='on';
+  if(moiV==='on')moiV=rallumer();else essaiOn=quandOn=0;
   return{auto:autoMeet(),seance,moi:moiV,part:ici===5?'ouvert':'ferme',msgs:Object.keys(enAttente).map(id=>({id,texte:$('txt-'+enAttente[id]).value}))};
 }
 const versExt=(type,v)=>{if(extVersion&&codeMeet())window.postMessage({src:'bbx-page',type,code:codeMeet(),voulu:v},location.origin);};
